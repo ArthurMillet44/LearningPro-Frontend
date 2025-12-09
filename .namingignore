@@ -1,0 +1,41 @@
+# .namingignore
+# This file contains patterns for files and folders to ignore
+# when checking naming conventions with the check-naming-convention hook
+
+# Common files that don't follow conventions
+README.md
+LICENSE
+CHANGELOG.md
+CONTRIBUTING.md
+
+# Configuration files
+*.config.js
+*.config.ts
+.env
+.env.*
+.pre-commit-hooks.yaml
+.namingignore
+
+# Build and dependencies
+node_modules/*
+dist/*
+build/*
+__pycache__/*
+__init__.py
+*.pyc
+
+# IDE and system files
+.vscode/*
+.idea/*
+.DS_Store
+
+# Git files
+.gitignore
+.gitattributes
+
+# Examples of wildcard patterns:
+# - Use * to match any characters within a path segment
+# - Use ** to match any number of path segments
+# - Exact filenames: README.md
+# - Extensions: *.config.js
+# - Folders: node_modules/*

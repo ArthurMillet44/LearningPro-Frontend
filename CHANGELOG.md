@@ -1,0 +1,13 @@
+# [XX/XX/XXXX - Version]
+
+### Added
+- ...
+
+### Fixed
+- ...
+
+### Updated
+- ...
+
+### Removed
+- ...
