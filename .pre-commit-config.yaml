@@ -1,0 +1,9 @@
+repos:
+  - repo: https://github.com/ArthurMillet44/Custom-Hooks
+    rev: v0.4.0
+    hooks:
+      - id: check-protected-branch
+      - id: check-changelog-modification
+      - id: check-branch-name
+      - id: check-commit-message
+      - id: check-naming-convention
