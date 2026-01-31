@@ -170,3 +170,8 @@ a:hover {
     font-size: 2rem;
   }
 }
+pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  line-height: 1.6;
+}

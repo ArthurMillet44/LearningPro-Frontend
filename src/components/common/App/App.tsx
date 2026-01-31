@@ -4,6 +4,8 @@ import '../../../style/index.css';
 import ContactPage from '../../../pages/contact/ContactPage';
 import CgvPage from '../../../pages/cgv/CgvPage';
 import { CguPage } from '../../../pages/cgu/CguPage';
+import MentionsLegales from '../../../pages/mentions-legales/MentionsLegales';
+
 
 /**
  * Composant racine de l'application LearningPro
@@ -16,6 +18,7 @@ export const App: FC = () => {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cgv" element={<CgvPage />} />
         <Route path="/cgu" element={<CguPage />} />
+        <Route path="/mentions-legales" element={<MentionsLegales />} />
         {/* Routes à ajouter : Home, Courses, Services, Shop, Blog, About */}
         <Route
           path="/"
@@ -29,6 +32,8 @@ export const App: FC = () => {
                 <a href="/cgv">CGV</a>
                 {' | '}
                 <a href="/cgu">CGU</a>
+                {' | '}
+                <a href="/mentions-legales">Mentions Légales</a>
               </nav>
             </main>
           }
