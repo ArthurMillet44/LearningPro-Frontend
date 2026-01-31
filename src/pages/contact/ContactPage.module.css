@@ -1,0 +1,339 @@
+/**
+ * Styles pour la page de contact
+ */
+
+.contactPage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+/* En-tête */
+.header {
+  background: linear-gradient(135deg, var(--primary) 0%, #2ba3c7 100%);
+  color: #ffffff;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.header .container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 1;
+  margin: 0;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Section contenu */
+.contentSection {
+  flex: 1;
+  padding: 3rem 2rem;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Conteneur du formulaire */
+.formContainer {
+  background-color: #ffffff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Erreur générale */
+.generalError {
+  padding: 1rem;
+  background-color: #fff5f5;
+  border-left: 4px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Groupe de checkbox */
+.checkboxGroup {
+  margin: 1.5rem 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--primary);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.errorMessage {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* Groupe de boutons */
+.buttonGroup {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* Message de succès */
+.successMessage {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+  border-radius: var(--border-radius);
+  border: 2px solid var(--primary);
+}
+
+.successIcon {
+  font-size: 3rem;
+  color: #22c55e;
+  margin-bottom: 1rem;
+  animation: scaleIn 0.4s ease-out;
+}
+
+.successMessage h2 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.successMessage p {
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Conteneur d'infos */
+.infoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.infoCard {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.infoCard > p {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.infoTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 1rem 0;
+}
+
+.infoItem {
+  margin-bottom: 1.5rem;
+}
+
+.infoItem:last-child {
+  margin-bottom: 0;
+}
+
+.infoItem h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.infoItem p {
+  color: var(--text-dark);
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: #2ba3c7;
+  text-decoration: underline;
+}
+
+/* Responsive - Tablette */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .header {
+    padding: 2rem 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .contentSection {
+    padding: 2rem 1rem;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .checkboxLabel {
+    font-size: 0.9rem;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+  }
+
+  .infoCard {
+    padding: 1.25rem;
+  }
+
+  .successMessage {
+    padding: 2rem 1rem;
+  }
+
+  .successIcon {
+    font-size: 2.5rem;
+  }
+
+  .successMessage h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Responsive - Petit mobile */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    gap: 1rem;
+  }
+
+  .infoItem h4 {
+    font-size: 0.9rem;
+  }
+
+  .infoItem p {
+    font-size: 0.9rem;
+  }
+}

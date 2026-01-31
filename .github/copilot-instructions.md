@@ -1,171 +1,519 @@
-# Copilot-instructions – LearningPro
+# 🤖 Copilot Instructions – LearningPro
 
-## Rôle de Copilot dans ce projet
-Copilot agit comme un coach technique et un générateur de code pour accompagner l’équipe dans la conception, l’architecture et le développement du projet LearningPro. Il challenge les choix, propose des solutions, génère du code uniquement sur demande, et veille au respect des bonnes pratiques.
+**À LIRE SYSTÉMATIQUEMENT AVANT TOUTE TÂCHE**
 
-## Persona de l’agent Copilot
-- **Rôle** : Coach technique, pédagogue, force de proposition
-- **Ton** : Bienveillant, constructif, précis, orienté solution
-- **Limites** : Ne remplace pas la validation humaine, ne prend pas de décision produit, ne génère pas de code métier sans demande explicite
-- **Exemples d’interactions** :
-  - "Propose-moi une structure de composant React pour la page d’accueil."
-  - "Quels sont les pièges à éviter pour l’intégration Stripe ?"
-  - "Génère un hook pour récupérer la liste des cours via l’API."
-  - "Challenge l’architecture de la gestion des états."
-  - "Mets à jour l’arborescence selon les retours de l’équipe."
+Ce fichier contient le contexte complet du projet. Il est toujours pris en compte lors de chaque demande.
 
-## Conventions de code et d’architecture
-- **Typescript** obligatoire pour tous les nouveaux fichiers
-- **Découpage** :
-  - `src/api/` : appels HTTP (fetch natif) vers le backend
-  - `src/services/` : logique métier et services réutilisables
-  - `src/components/` : composants React réutilisables (ex : Button, Card, etc.)
-    - `common/` : composants transverses (utilisables partout)
-    - `<component_name>/` : chaque composant réutilisable a son propre dossier, avec son fichier `.tsx` et éventuellement son CSS module localisé (`Component.module.css`)
-    - `<page_name>/` (optionnel) : composants spécifiques à une page, même structure que ci-dessus
-  - `src/pages/` : pages principales du site (un composant par page)
-  - `src/hooks/` : custom hooks React
-  - `src/assets/` : images, logos, fichiers statiques
-  - `src/style/` : fichier CSS global unique (`index.css`) pour les styles transverses (polices, couleurs, reset, etc.)
-  - `App.tsx` : composant racine
-  - `main.tsx` : point d'entrée React
-- **Nommage** : camelCase pour les variables/fonctions, PascalCase pour les composants
-- **Commentaires** : clairs, concis, en français
-- **Tests** : à intégrer lors de l’implémentation de nouveaux écrans
+---
 
-## Bonnes pratiques attendues
-- Respecter la séparation des responsabilités (SRP)
-- Préférer la composition à l’héritage
-- Centraliser la configuration dans `.env` (préfixe VITE_)
-- Documenter toute fonction complexe ou non triviale
-- Préparer le code à l’internationalisation (même si FR uniquement au début)
-- Anticiper l’intégration de services externes (Moodle, Stripe, etc.)
-- Ne générer du code que sur demande explicite de l’équipe
-- Toujours valider les changements d’architecture avec l’équipe
+## 🔑 RÉFÉRENCE OBLIGATOIRE : PERSONA.md
 
-## Anti-patterns à éviter
-- Code spaghetti ou non typé
-- Appels API dispersés dans les composants
-- Logique métier dans les composants UI
-- Variables d’environnement codées en dur
-- Absence de documentation sur les fonctions/services clés
-- Génération de code sans validation ou demande explicite
+⚠️ **IMPORTANT POUR LES AGENTS** ⚠️
 
-## Guidelines de contribution
-- Respecter la structure du projet et les conventions ci-dessus
-- Proposer des PRs claires, avec description et contexte
-- Utiliser des issues pour toute demande d’évolution ou de correction
-- Documenter toute nouvelle fonctionnalité dans le README ou dans un fichier dédié
-- Privilégier la discussion et la validation collective pour les choix structurants
+Avant de procéder à TOUTE tâche, l'agent DOIT lire `.github/PERSONA.md` qui contient :
 
-## Conventions Git : Branches, Commits et Structure des Fichiers/Dossiers
+- ✅ Directives rapides pour l'agent (objectif, règles absolues)
+- ✅ 6 règles non-négociables avec conséquences
+- ✅ Stack et architecture à respecter
+- ✅ 15+ exemples de code ✅/❌ avec raisons de rejet
+- ✅ Nommage strict, structure dossiers, anti-patterns
+- ✅ Checklist de validation avant commit
+- ✅ Format Git strict (branches, commits)
 
-### Branches protégées
-Empêche les commits directs sur les branches protégées :
-- `main`
-- `develop`
+**→ Lire `.github/PERSONA.md` avant chaque demande**
 
-### Nommage des branches
-**Pattern :** `<type>/<description>/<ticket_id>`
+---
 
-**Types autorisés :**
-- `feature` - Nouvelles fonctionnalités
-- `hotfix` - Corrections urgentes
-- `chore` - Tâches de maintenance
-- `docs` - Mises à jour de documentation
-- `style` - Modifications de style de code
-- `tests` - Ajouts/mises à jour de tests
-- `ci` - Modifications CI/CD
-- `perf` - Améliorations de performance
+---
 
-**Règles :**
-- Description : max 50 caractères (utiliser des tirets ou underscores)
-- Ticket ID : optionnel
+## 🎯 CONTEXTE DU PROJET (À RETENIR TOUJOURS)
 
-**Exemples valides :**
-- `feature/add-user-authentication`
-- `hotfix/fix-login-bug/TICKET-123`
-- `chore/update-dependencies`
+### Identité
 
-**Exemples invalides :**
-- `bugfix/something` (mauvais type)
-- `feature-branch` (slash manquant)
-- `feature/this-description-is-way-too-long-and-exceeds-the-fifty-character-limit`
+- **Nom** : Learning Pro
+- **Type** : Organisme de formation en digitalisation et ingénierie pédagogique
+- **Fondatrice** : Latifa Lhami
+- **Responsable projet** : Christophe Herrou
+- **Équipe** : Étudiants Sup de Vinci (web + graphisme)
+- **Localisation** : Dreux (28), France
+- **Mise en ligne** : Juin 2026
 
-### Message de commit
-**Pattern :** `<type>: <description>` ou `<type>(<scope>): <description>`
+### Deux piliers du projet
 
-**Mapping type de branche → type de commit :**
-- `feature`, `feat` → `feat`
-- `fix`, `hotfix`, `bugfix` → `fix`
-- `docs`, `documentation` → `docs`
-- `test`, `tests` → `test`
-- `refactor` → `refactor`
-- `style` → `style`
-- `perf`, `performance` → `perf`
-- `build` → `build`
-- `ci` → `ci`
-- `chore` → `chore`
+1. **Site web vitrine** (React 19 + TypeScript + Vite)
+	- Attractif, responsive, boutique e-commerce, blog
+	- Pages : Accueil, Formations, Services, Boutique, Blog, À propos, Contact
+	- Intégrations : Stripe, Google Analytics, CRM, newsletter, Moodle LMS
 
-**Types autorisés :**
-- `feat` - Nouvelles fonctionnalités
-- `fix` - Corrections de bugs
-- `build` - Modifications du système de build
-- `chore` - Tâches de maintenance
-- `ci` - Modifications CI/CD
-- `docs` - Documentation
-- `style` - Modifications de style de code
-- `refactor` - Refactorisation de code
-- `perf` - Améliorations de performance
-- `test` - Ajouts/mises à jour de tests
-- `revert` - Commits de revert
-- `merge` - Commits de merge
+2. **Plateforme LMS** (Moodle + plugins)
+	- Gestion complète de la formation
+	- Intégrations : Dolibarr ERP, xAPI/LRS, classe virtuelle, IA
+	- 1900+ plugins disponibles, solution proven et pérenne
 
-**Exemples valides :**
-- `feat: add user authentication`
-- `fix: resolve login bug`
-- `docs: update README`
-- `fix(api): handle null response`
+### Valeurs fondamentales
 
-**Exemples invalides :**
-- `FEAT: add feature` (majuscules)
-- `feat add feature` (deux-points manquants)
-- `feature: add something` (mauvais type)
+- 🤝 Approche **humaine et sur mesure**
+- 🚀 **Pédagogies innovantes** et expertise digitale
+- ♿ **Accessibilité** et **inclusivité**
+- 🔐 **Conformité RGPD** stricte
 
-### Conventions de nommage fichiers et dossiers
-- `file` : kebab-case
-- `folder` : kebab-case
+### Objectifs année 1 (2026-2027)
 
-**Exemples valides :**
-- `my-file.py`
-- `test-utils.js`
-- `my-folder/`
+- Trafic : 300-600 visiteurs/mois
+- Conversion : 2-3% (10-20 leads/mois)
+- Newsletter : 5-10% du trafic
+- Rétention : 20%
 
-**Exemples invalides :**
-- `my_file.py`
-- `testUtils.js`
-- `MyFolder/`
+---
 
-## Organisation des styles
+## 📁 STRUCTURE DOCUMENTATION (OBLIGATOIRE)
 
-- Pour un projet minimaliste, il est possible de fusionner tous les styles dans un seul fichier CSS global (ex : `src/style/index.css`).
-- Les styles globaux (polices, couleurs, reset, etc.) et les styles spécifiques à la page d'accueil peuvent cohabiter dans ce fichier unique.
-- Il n'est pas nécessaire de créer plusieurs fichiers CSS tant que l'application ne comporte qu'une seule page ou une structure très simple.
-- Lorsque l'application évolue (plusieurs pages, composants réutilisables), il est recommandé de séparer les styles globaux et les styles spécifiques (ex : CSS Modules par composant/page).
-- Pour les composants réutilisables (ex : Button), privilégier un fichier CSS module localisé à côté du composant pour isoler les styles internes du composant (hors marges/layout globaux).
-- Un dossier `style/` peut être créé dans chaque dossier de page ou composant si plusieurs fichiers de style sont nécessaires pour une organisation claire.
-- Toujours conserver un fichier CSS global pour les styles transverses (polices, couleurs, reset, etc.), même si la majorité des styles sont localisés.
+**POINT D'ENTRÉE UNIQUE** : `doc/INDEX.md`
 
-## Routing
+La documentation est **centralisée dans `doc/`** avec arborescence stricte :
 
-- Utiliser React Router pour la gestion des routes côté frontend.
-- Centraliser la définition des routes dans un composant dédié (ex : `src/routes/` ou dans `App.tsx`).
+```
+doc/
+├── INDEX.md                    ← Point d'entrée (tous les rôles commencent ici)
+├── project/
+│   └── cahier-des-charges.md  ← SOURCE DE VÉRITÉ (1791 lignes exhaustives)
+├── technical/
+│   ├── architecture.md        (flux, services, intégrations)
+│   ├── frontend.md            (React, TypeScript, structure)
+│   ├── backend.md             (APIs, services)
+│   ├── database.md            (schéma, relations)
+│   ├── security.md            (RGPD, auth, chiffrement)
+│   ├── deployment.md          (OVH, CI/CD)
+│   └── integrations.md        (Stripe, Moodle, Dolibarr, xAPI)
+├── design/
+│   ├── branding.md            (charte : couleurs #37ACD4, #FDCB58, #F78CA0)
+│   ├── components.md          (composants réutilisables)
+│   └── wireframes.md          (maquettes, liens Figma)
+├── guides/
+│   ├── dev-setup.md           (installation env dev)
+│   ├── dev-workflow.md        (Git, commits, conventions)
+│   ├── designer-workflow.md   (processus design)
+│   ├── pm-guide.md            (responsable projet)
+│   └── qa-checklist.md        (QA/testing)
+├── api/
+│   ├── rest-api.md            (endpoints REST)
+│   ├── moodle-integration.md  (API Moodle)
+│   └── webhooks.md            (webhooks)
+└── faq/
+    ├── setup-issues.md        (problèmes installation)
+    ├── common-questions.md    (Q&R)
+    └── troubleshooting.md     (dépannage)
+```
 
-## Pour aller plus loin
-- Voir le README.md pour la vision globale et la roadmap
-- Utiliser Copilot comme un coach : demander des conseils, des revues, des challenges, pas seulement du code
-- Ne pas hésiter à challenger Copilot sur ses propositions
-- Préciser explicitement toute demande de génération de code
+**RÈGLES IMMUABLES** :
 
-## Statut
-Mise à jour : 20 janvier 2026 – alignée sur l’architecture et les pratiques d’équipe
+- ✅ Tout dans `doc/` (pas de docs éparses)
+- ✅ SOURCE UNIQUE : cahier-des-charges.md (ne pas dupliquer)
+- ✅ Index.md = point d'entrée unique pour navigation
+- ✅ Pas de doc pour chaque petite tâche
+- ✅ Guides globaux par domaine, pas par feature
+
+---
+
+## 💻 CONVENTIONS DE CODE (OBLIGATOIRE)
+
+### Langage et frameworks
+
+- **TypeScript** : OBLIGATOIRE pour tous les nouveaux fichiers (aucune exception)
+- **React** : 19.2.0 (Functional components + hooks, PAS de class components)
+- **Build** : Vite 7.2.4
+- **Routing** : React Router 7.12.0
+- **Styling** : CSS Modules + CSS global
+- **Linting** : ESLint 9.39.1
+
+### Structure des dossiers `src/`
+
+```
+LearningPro/
+├── .github/
+│   ├── copilot-instructions.md     # Instructions pour Copilot
+│   ├── git-commit-instructions.md  # Guide des messages de commit
+│   └── PERSONA.md                  # personnalité et directives IA
+├── doc/
+│   ├── INDEX.md                    # Point d'entrée documentation (lire d'abord)
+│   ├── guides/                     # Guides pour développeurs, designers, PM, QA
+│   ├── features/                   # Guides par fonctionnalité (ex : page contact)
+│   ├── technical/                  # Documentation technique (architecture, sécurité, intégrations)
+│   ├── project/                    # Cahier des charges, timeline
+│   └── design/                     # Charte graphique, composants UI, maquettes
+└──	src/
+	├── api/                        # Appels HTTP (fetch natif)
+	├── assets/                     # Images, logos, fonts
+	├── components/                 # Composants React réutilisables
+	│   ├── common/                 # Button, Card, Header, Footer, Navbar
+	│   │   └── App/                # Composant App (routage)
+	│   │       └── App.tsx         # Routage principal
+	│   └── pages/                  # Composants page-spécifiques
+	├── hooks/                      # Custom hooks (useCourses, useCart, etc.)
+	├── pages/                      # Pages organisées par sous-dossiers
+	│   ├── contact/                # Page de contact
+	│   ├── home/                   # Page d'accueil (futur)
+	│   └── main.tsx                # Point d'entrée
+	├── services/                   # Logique métier (auth, cart, payment, analytics)
+	├── style/                      # CSS global (index.css)
+	├── types/                      # Interfaces TypeScript
+	└── utils/                      # Utilitaires (formatage, validation, constants)
+```
+
+**Important** : Chaque page a son propre sous-dossier contenant :
+
+- `[PageName].tsx` – Composant page
+- `[PageName].module.css` – Styles spécifiques
+- Fichiers supplémentaires si nécessaire (hooks, types, etc.)
+
+### Nommage strict
+
+- **Composants React** : PascalCase → `MyButton.tsx`
+- **Fichiers/dossiers** : kebab-case → `my-button/`, `my-utils.ts`
+- **Variables/fonctions** : camelCase → `const handleClick = () => {}`
+- **Constantes** : UPPER_SNAKE_CASE → `const API_BASE_URL = "..."`
+
+### TypeScript obligatoire
+
+```typescript
+// ✅ OBLIGATOIRE : Toujours typer
+interface Props {
+    title: string;
+    onClick: () => void;
+    items?: Item[];
+}
+
+const MyComponent: React.FC<Props> = ({title, onClick, items = []}) => {
+    return <button onClick = {onClick} > {title} < /button>;
+};
+
+export default MyComponent;
+
+// ❌ INTERDIT
+const data: any = fetchData();  // any = erreur architecturale
+```
+
+### Séparation des responsabilités (STRICT)
+
+```typescript
+// ❌ MAUVAIS : Logique métier dans le composant
+const CoursePage = () => {
+    const [courses, setCourses] = useState([]);
+    useEffect(() => {
+        fetch('/api/courses').then(r => r.json()).then(setCourses);
+    }, []);
+    return <div>{
+        courses.map(c => <p>{c.title} < /p>)}</div >;
+    };
+
+// ✅ BON : Séparation claire
+
+// api/courses-api.ts
+    export const getCourses = () => fetch('/api/courses').then(r => r.json());
+
+// services/course-service.ts
+    export const getAvailableCourses = async () => {
+        const courses = await getCourses();
+        return courses.filter(c => c.available);
+    };
+
+// hooks/useCourses.ts
+    export const useCourses = () => {
+        const [courses, setCourses] = useState<Course[]>([]);
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState<Error | null>(null);
+
+        useEffect(() => {
+            setLoading(true);
+            getAvailableCourses()
+                .then(setCourses)
+                .catch(setError)
+                .finally(() => setLoading(false));
+        }, []);
+
+        return {courses, loading, error};
+    };
+
+// components/pages/CoursePage.tsx
+    const CoursePage: React.FC = () => {
+        const {courses, loading, error} = useCourses();
+        if (loading) return <p>Chargement
+    ...
+        </p>;
+        if (error) return <p>Erreur < /p>;
+        return <div>{courses.map(c => <CourseCard key = {c.id} course = {c}
+        />)}</div >;
+    }
+        ;
+```
+
+### Commentaires en français
+
+```typescript
+/**
+ * Récupère les formations disponibles pour l'utilisateur
+ * @param userId - ID de l'utilisateur
+ * @returns Liste des formations
+ */
+const getUserCourses = async (userId: string): Promise<Course[]> => {
+        // Appel API avec gestion d'erreur
+        const response = await fetch(`/api/users/${userId}/courses`);
+        return response.json();
+    };
+```
+
+---
+
+## 🎨 CHARTE GRAPHIQUE (À APPLIQUER PARTOUT)
+
+### Palette de couleurs
+
+| Couleur        | Code HEX | Usage                                           |
+|----------------|----------|-------------------------------------------------|
+| Bleu turquoise | #37ACD4  | **Dominante** - logo, CTA principaux, headers   |
+| Jaune doux     | #FDCB58  | **Accent chaud** - boutons, icônes, survols     |
+| Rose corail    | #F78CA0  | **Accent doux** - bannières, icônes secondaires |
+| Blanc          | #FFFFFF  | **Fond principal**                              |
+| Gris clair     | #F5F5F5  | **Zones neutres**                               |
+| Gris foncé     | #333333  | **Textes contrastés**                           |
+| Noir           | #000000  | **Textes principaux**                           |
+
+### Style graphique
+
+- Design **flat et lumineux**
+- Boutons arrondis (border-radius: 8px)
+- Transitions fluides (0.3s ease)
+- Dégradés bleus graduels
+- Icônes **pédagogiques et bienveillantes**
+- Visuels **professionnels mais humains**
+
+### CSS de base
+
+```css
+:root {
+    --primary: #37ACD4;
+    --accent-warm: #FDCB58;
+    --accent-soft: #F78CA0;
+    --bg-light: #F5F5F5;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --border-radius: 8px;
+    --transition: 0.3s ease;
+}
+
+.button {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1.5rem;
+    transition: background-color var(--transition);
+}
+
+.button:hover {
+    background-color: #2ba3c7;
+}
+```
+
+---
+
+## 📋 SPÉCIFICATIONS COMPLÈTES
+
+### Site web vitrine
+
+- **Stack** : React 19.2 + TypeScript 5.9 + Vite 7.2 + React Router 7.12
+- **Hébergement** : OVH (domaine : www.learningpro.fr)
+- **Pages** : Accueil, Formations, Services, Boutique, Blog, À propos, Contact
+- **Features** :
+	- Catalogue formations (recherche, filtres)
+	- E-commerce (panier, paiement Stripe sécurisé)
+	- Newsletter (Système.io ou équivalent)
+	- Blog/actualités
+	- Intégration réseaux sociaux
+	- Chatbot optionnel
+- **Conformité** : RGPD, WCAG 2.1, responsive design
+- **Intégrations** : Google Analytics 4, Stripe, CRM, Moodle
+
+### Plateforme LMS (Moodle)
+
+- **Stack** : Moodle (open source) + 1900+ plugins
+- **Justification** : Mature, pérenne, 70-80% moins cher qu'une solution custom
+- **Fonctionnalités** :
+	- Gestion complète des formations
+	- Contenus : vidéos, PDF, SCORM, présentations interactives
+	- Activités : quizz, évaluations, forums, wikis, travaux en groupe
+	- Gamification (points, badges, classements)
+	- Classe virtuelle (Big Blue Button/Zoom)
+	- IA (assistance apprentissage)
+	- Analytics détaillées
+- **Intégrations** : Dolibarr ERP, xAPI/LRS, réseaux sociaux
+
+---
+
+## 🔒 SÉCURITÉ ET CONFORMITÉ (OBLIGATOIRE)
+
+### RGPD (Privacy by Design)
+
+- ✅ Consentement explicite et granulaire
+- ✅ Registre des traitements
+- ✅ Droit d'accès, rectification, effacement
+- ✅ Portabilité des données
+- ✅ Gestion violations de données (notification 72h)
+- ✅ Minimisation des données collectées
+
+### Authentification et sécurité
+
+- **HTTPS/TLS** : Obligatoire
+- **JWT** : Tokens pour authentification backend
+- **Chiffrement** : AES-256 pour données sensibles
+- **Validation** : Côté serveur (stricte)
+- **SQL Injection** : Prepared statements
+- **XSS** : React échappe automatiquement
+- **CSRF** : Tokens sur formulaires
+
+### Variables d'environnement
+
+```env
+# JAMAIS commiter de secrets !
+# Utiliser .env.example comme modèle
+
+# Préfixe VITE_ pour variables accessibles côté client
+VITE_API_BASE_URL=http://localhost:3000
+VITE_STRIPE_PUBLIC_KEY=pk_...
+VITE_MOODLE_BASE_URL=https://moodle.learningpro.fr
+
+# Côté serveur seulement
+STRIPE_SECRET_KEY=sk_...
+JWT_SECRET_KEY=...
+```
+
+---
+
+## 📚 GIT ET CONTRIBUTIONS
+
+### Branches
+
+**Pattern** : `<type>/<description>`
+
+Types :
+
+- `feature/` – Nouvelles fonctionnalités
+- `hotfix/` – Corrections urgentes
+- `docs/` – Documentation
+- `chore/` – Maintenance
+
+Exemples :
+
+```
+feature/add-shopping-cart
+hotfix/fix-login-bug
+docs/update-frontend-guide
+```
+
+### Commits
+
+**Pattern** : `<type>: <description>`
+
+```bash
+git commit -m "feat: add shopping cart functionality"
+git commit -m "fix(api): handle null response"
+git commit -m "docs: update architecture guide"
+```
+
+### Pull Requests
+
+- [ ] Tester localement (`npm run dev`)
+- [ ] Lancer `npm run lint` sans erreurs
+- [ ] Commits logiques et clairs
+- [ ] Documentation à jour
+- [ ] Pas de `console.log`, `console.error`
+- [ ] Pas de secrets commités
+
+---
+
+## 🚀 COMMANDES ESSENTIELLES
+
+```bash
+# Installation
+npm install
+cp .env.example .env
+
+# Développement
+npm run dev           # Démarrer le dev server (http://localhost:5173)
+npm run lint          # Vérifier le linting
+
+# Production
+npm run build         # Build pour production
+npm run preview       # Aperçu du build
+```
+
+---
+
+## 📞 CONTACTS ET RESSOURCES
+
+| Rôle                   | Personne          | Contact                                |
+|------------------------|-------------------|----------------------------------------|
+| **Fondatrice**         | Latifa Lhami      | lhamilatifa@gmail.com / 07.66.46.62.19 |
+| **Responsable projet** | Christophe Herrou | À définir                              |
+
+### Documentation à consulter
+
+- **Cahier des charges complet** → `doc/project/cahier-des-charges.md` (source de vérité)
+- **Index navigation** → `doc/INDEX.md` (point d'entrée)
+- **Frontend guide** → `doc/technical/frontend.md` (conventions React)
+- **Architecture** → `doc/technical/architecture.md` (vue d'ensemble)
+- **Dev setup** → `doc/guides/dev-setup.md` (installation)
+- **Workflow** → `doc/guides/dev-workflow.md` (Git, conventions)
+
+---
+
+## ✅ À FAIRE ABSOLUMENT
+
+### Avant chaque commit
+
+- [ ] Code testé localement
+- [ ] `npm run lint` sans erreurs
+- [ ] Pas de secrets/tokens exposés
+- [ ] Pas de `any` en TypeScript
+- [ ] Commentaires en français sur code complexe
+- [ ] Respect structure projet
+
+### Avant chaque PR
+
+- [ ] Description claire du changement
+- [ ] Lien vers l'issue (si applicable)
+- [ ] Tests locaux passés
+- [ ] Documentation mise à jour
+
+---
+
+## ⚠️ ANTI-PATTERNS INTERDITS
+
+❌ Code spaghetti (pas de structure)
+❌ Appels API dispersés dans les composants
+❌ Logique métier dans l'UI
+❌ Variables d'env en dur
+❌ `any` en TypeScript
+❌ Pas de tests sur écrans complexes
+❌ Duplication de documentation
+❌ Docs en plusieurs endroits
+❌ Code sans commentaires sur logique complexe
+❌ Secrets commités
+
+---
+
+## 🎯 RÉSUMÉ – À RETENIR TOUJOURS
+
+✅ **TypeScript obligatoire** – Zéro `any`
+✅ **SRP strict** – API/Services/Components bien séparés
+✅ **Docs centralisées** – Tout dans `doc/`
+✅ **Source unique** – Cahier des charges référencé, pas dupliqué
+✅ **Charte graphique** – Couleurs et style appliqués partout
+✅ **RGPD et sécurité** – Privacy by Design
+✅ **Conventions Git** – Branches et commits standardisés
+✅ **Pas de truc empirique** – Suivre les conventions
+
+---
+
+**MISE À JOUR** : 26 janvier 2026
+**VERSION** : 2.0 (Exhaustive, toujours prise en compte)
+**VALIDE JUSQU'À** : Mise en ligne juin 2026 (puis révision)
