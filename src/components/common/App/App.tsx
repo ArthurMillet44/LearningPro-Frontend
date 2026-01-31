@@ -1,12 +1,32 @@
-import '../../../style/index.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import type { FC } from 'react';
+import '../../../style/index.css';
+import ContactPage from '../../../pages/contact/ContactPage';
 
-function App() {
+/**
+ * Composant racine de l'application LearningPro
+ * Structure principale du site avec routage
+ */
+export const App: FC = () => {
   return (
-    <main>
-      <h1>LearningPro</h1>
-      <p>Bienvenue sur la plateforme MVP. Structure prête pour le développement.</p>
-    </main>
+    <Router>
+      <Routes>
+        <Route path="/contact" element={<ContactPage />} />
+        {/* Routes à ajouter : Home, Courses, Services, Shop, Blog, About */}
+        <Route
+          path="/"
+          element={
+            <main>
+              <h1>LearningPro</h1>
+              <p>Bienvenue sur la plateforme MVP. Structure prête pour le développement.</p>
+              <nav>
+                <a href="/contact">Page Contact</a>
+              </nav>
+            </main>
+          }
+        />
+      </Routes>
+    </Router>
   );
 }
 
-export default App
