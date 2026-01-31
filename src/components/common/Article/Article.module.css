@@ -1,0 +1,51 @@
+/**
+ * Styles du composant Article
+ * Section de contenu avec titre H2
+ */
+
+.article {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+}
+
+.article.bordered {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 1.5rem 0;
+  padding-top: 0.5rem;
+}
+
+.content {
+  /* Contenu de l'article */
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .article {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.35rem;
+  }
+}

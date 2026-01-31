@@ -1,0 +1,57 @@
+/**
+ * Styles pour ButtonGroup
+ * Gère l'alignement et l'espacement des boutons
+ */
+
+.buttonGroup {
+    display: flex;
+    margin-top: 2rem;
+}
+
+/* Direction */
+.direction-horizontal {
+    flex-direction: row;
+}
+
+.direction-vertical {
+    flex-direction: column;
+}
+
+/* Alignement */
+.align-left {
+    justify-content: flex-start;
+}
+
+.align-center {
+    justify-content: center;
+}
+
+.align-right {
+    justify-content: flex-end;
+}
+
+/* Espacement */
+.gap-small {
+    gap: 0.5rem;
+}
+
+.gap-medium {
+    gap: 1rem;
+}
+
+.gap-large {
+    gap: 1.5rem;
+}
+
+/* Responsive : passer en colonne sur mobile */
+@media (max-width: 768px) {
+    .direction-horizontal {
+        flex-direction: column;
+    }
+
+    .align-left,
+    .align-center,
+    .align-right {
+        align-items: stretch;
+    }
+}

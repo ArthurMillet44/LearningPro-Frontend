@@ -12,11 +12,13 @@ Bienvenue ! Ce fichier vous guide vers tous les documents selon **votre rôle**.
 1. **Démarrage** → [`guides/dev-setup.md`](guides/dev-setup.md)
 2. **Architecture** → [`technical/architecture.md`](technical/architecture.md)
 3. **Conventions React/TypeScript** → [`technical/frontend.md`](technical/frontend.md)
-4. **Workflow Git** → [`guides/dev-workflow.md`](guides/dev-workflow.md)
-5. **Page de Contact** → [`guides/contact-page-guide.md`](api/contact-page-guide.md)
-6. **Backend Contact** → [`guides/backend-contact-guide.md`](api/backend-contact-guide.md)
-7. **API REST** → [`api/rest-api.md`](api/rest-api.md)
-8. **Sécurité** → [`technical/security.md`](technical/security.md)
+4. **Composants réutilisables** → [`technical/components.md`](technical/components.md)
+5. **Workflow Git** → [`guides/dev-workflow.md`](guides/dev-workflow.md)
+6. **Page de Contact** → [`guides/contact-page-guide.md`](api/contact-page-guide.md)
+7. **Page CGV** → [`features/cgv-page.md`](features/cgv-page.md)
+8. **Backend Contact** → [`guides/backend-contact-guide.md`](api/backend-contact-guide.md)
+9. **API REST** → [`api/rest-api.md`](api/rest-api.md)
+10. **Sécurité** → [`technical/security.md`](technical/security.md)
 
 ### 🎨 Graphiste / Designer
 1. **Charte graphique** → [`design/branding.md`](design/branding.md)

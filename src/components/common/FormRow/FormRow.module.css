@@ -1,0 +1,22 @@
+/**
+ * Styles pour FormRow
+ * Organise les champs de formulaire en colonnes
+ */
+
+.twoColumns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.oneColumn {
+    display: block;
+}
+
+/* Responsive : passer en une colonne sur mobile */
+@media (max-width: 768px) {
+    .twoColumns {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
