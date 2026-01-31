@@ -1,16 +1,5 @@
 # Changelog
 
-## [31/01/2026 - v0.5.0]
-
-### Changed
-- **Refactorisation Page Mentions Légales** - Utilisation des composants réutilisables (PageHeader, ContentSection, Article, Paragraph, ExternalLink)
-  - Conversion en Functional Component typé (FC)
-  - Suppression du CSS personnalisé (`legal.css`)
-  - Amélioration de la structure sémantique avec composants
-  - Design et accessibilité garantis par les composants
-
----
-
 ## [29/01/2026 - v0.4.0]
 
 ### Changed
