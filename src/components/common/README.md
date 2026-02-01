@@ -149,8 +149,6 @@ import List from '@/components/common/List/List';
 
 ---
 
-### 🔗 Navigation
-
 #### ExternalLink
 **Fichier** : `ExternalLink/ExternalLink.tsx`  
 **Usage** : Lien externe avec style et sécurité
@@ -179,6 +177,23 @@ import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
 - `children` (ReactNode, requis) - Contenu du lien
 - `newTab` (boolean, défaut: true) - Ouvrir dans nouvel onglet
 - `variant` ('default' | 'email' | 'phone', défaut: 'default') - Type de lien
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+---
+
+#### InternalLink
+**Fichier** : `InternalLink/InternalLink.tsx`  
+**Usage** : Lien interne avec style uniforme
+
+```typescript
+import {InternalLink} from '@/components/common/InternalLink/InternalLink';
+
+<InternalLink to="/cgv">Conditions Générales de Vente</InternalLink>
+```
+
+**Props** :
+- `to` (string, requis) - URL interne
+- `children` (ReactNode, requis) - Contenu du lien
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 ---
@@ -457,6 +472,7 @@ Avant de créer un composant :
 | **Paragraph** | Paragraphe texte | `Paragraph/Paragraph.tsx` |
 | **List** | Liste puces/numérotée | `List/List.tsx` |
 | **ExternalLink** | Lien externe | `ExternalLink/ExternalLink.tsx` |
+| **InternalLink** | Lien interne | `InternalLink/InternalLink.tsx` |
 | **Button** | Bouton | `Button/Button.tsx` |
 | **FormField** | Champ formulaire | `FormField/FormField.tsx` |
 | **SelectField** | Select formulaire | `SelectField/SelectField.tsx` |
@@ -465,15 +481,15 @@ Avant de créer un composant :
 | **ButtonGroup** | Groupe de boutons | `ButtonGroup/ButtonGroup.tsx` |
 | **Navbar** | Navigation | `Navbar/Navbar.tsx` |
 
-**Total** : 14 composants réutilisables
+**Total** : 15 composants réutilisables
 
 ---
 
 ## 🔄 Mises à Jour
 
 **Dernière mise à jour** : 31 janvier 2026  
-**Version** : 1.2  
-**Composants ajoutés** : PageHeader, ContentSection, Article, Subsection, Paragraph, List, ExternalLink, CheckboxField, FormRow, ButtonGroup
+**Version** : 1.3  
+**Composants ajoutés** : PageHeader, ContentSection, Article, Subsection, Paragraph, List, ExternalLink, InternalLink, CheckboxField, FormRow, ButtonGroup
 
 ---
 
