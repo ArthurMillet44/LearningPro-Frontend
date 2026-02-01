@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import '../../../style/index.css';
 import ContactPage from '../../../pages/contact/ContactPage';
 import CgvPage from '../../../pages/cgv/CgvPage';
+import { CguPage } from '../../../pages/cgu/CguPage';
 
 /**
  * Composant racine de l'application LearningPro
@@ -14,6 +15,7 @@ export const App: FC = () => {
       <Routes>
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cgv" element={<CgvPage />} />
+        <Route path="/cgu" element={<CguPage />} />
         {/* Routes à ajouter : Home, Courses, Services, Shop, Blog, About */}
         <Route
           path="/"
@@ -25,6 +27,8 @@ export const App: FC = () => {
                 <a href="/contact">Page Contact</a>
                 {' | '}
                 <a href="/cgv">CGV</a>
+                {' | '}
+                <a href="/cgu">CGU</a>
               </nav>
             </main>
           }
@@ -33,4 +37,3 @@ export const App: FC = () => {
     </Router>
   );
 }
-
