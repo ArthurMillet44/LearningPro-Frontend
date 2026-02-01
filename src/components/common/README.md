@@ -149,6 +149,31 @@ import List from '@/components/common/List/List';
 
 ---
 
+### 🔗 Navigation
+
+#### InternalLink
+**Fichier** : `InternalLink/InternalLink.tsx`  
+**Usage** : Lien interne utilisant React Router (navigation sans rechargement)
+
+```typescript
+import InternalLink from '@/components/common/InternalLink/InternalLink';
+
+<InternalLink to="/cgv">
+  Conditions Générales de Vente
+</InternalLink>
+
+<InternalLink to="/politique-confidentialite">
+  Politique de confidentialité
+</InternalLink>
+```
+
+**Props** :
+- `to` (string, requis) - Chemin interne de la route (ex: `/cgv`, `/politiques/confidentialite`)
+- `children` (ReactNode, requis) - Contenu du lien
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+---
+
 #### ExternalLink
 **Fichier** : `ExternalLink/ExternalLink.tsx`  
 **Usage** : Lien externe avec style et sécurité
@@ -177,23 +202,6 @@ import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
 - `children` (ReactNode, requis) - Contenu du lien
 - `newTab` (boolean, défaut: true) - Ouvrir dans nouvel onglet
 - `variant` ('default' | 'email' | 'phone', défaut: 'default') - Type de lien
-- `className` (string, optionnel) - Classe CSS personnalisée
-
----
-
-#### InternalLink
-**Fichier** : `InternalLink/InternalLink.tsx`  
-**Usage** : Lien interne avec style uniforme
-
-```typescript
-import {InternalLink} from '@/components/common/InternalLink/InternalLink';
-
-<InternalLink to="/cgv">Conditions Générales de Vente</InternalLink>
-```
-
-**Props** :
-- `to` (string, requis) - URL interne
-- `children` (ReactNode, requis) - Contenu du lien
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 ---
@@ -471,8 +479,8 @@ Avant de créer un composant :
 | **Subsection** | Sous-section H3 | `Subsection/Subsection.tsx` |
 | **Paragraph** | Paragraphe texte | `Paragraph/Paragraph.tsx` |
 | **List** | Liste puces/numérotée | `List/List.tsx` |
+| **InternalLink** | Lien interne (React Router) | `InternalLink/InternalLink.tsx` |
 | **ExternalLink** | Lien externe | `ExternalLink/ExternalLink.tsx` |
-| **InternalLink** | Lien interne | `InternalLink/InternalLink.tsx` |
 | **Button** | Bouton | `Button/Button.tsx` |
 | **FormField** | Champ formulaire | `FormField/FormField.tsx` |
 | **SelectField** | Select formulaire | `SelectField/SelectField.tsx` |
@@ -487,9 +495,9 @@ Avant de créer un composant :
 
 ## 🔄 Mises à Jour
 
-**Dernière mise à jour** : 31 janvier 2026  
+**Dernière mise à jour** : 1er février 2026  
 **Version** : 1.3  
-**Composants ajoutés** : PageHeader, ContentSection, Article, Subsection, Paragraph, List, ExternalLink, InternalLink, CheckboxField, FormRow, ButtonGroup
+**Composants ajoutés** : PageHeader, ContentSection, Article, Subsection, Paragraph, List, InternalLink, ExternalLink, CheckboxField, FormRow, ButtonGroup
 
 ---
 

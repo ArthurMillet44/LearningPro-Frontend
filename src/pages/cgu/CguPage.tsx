@@ -4,7 +4,7 @@
  * Dernière mise à jour : 14/01/2026
  */
 import type {FC} from 'react';
-import {InternalLink} from '../../components/common/InternalLink/InternalLink';
+import InternalLink from '../../components/common/InternalLink/InternalLink';
 import PageHeader from '../../components/common/PageHeader/PageHeader';
 import ContentSection from '../../components/common/ContentSection/ContentSection';
 import Article from '../../components/common/Article/Article';

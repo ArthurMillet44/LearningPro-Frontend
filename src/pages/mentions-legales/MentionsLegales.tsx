@@ -10,6 +10,7 @@ import ContentSection from '../../components/common/ContentSection/ContentSectio
 import Article from '../../components/common/Article/Article';
 import Paragraph from '../../components/common/Paragraph/Paragraph';
 import ExternalLink from '../../components/common/ExternalLink/ExternalLink';
+import InternalLink from '../../components/common/InternalLink/InternalLink';
 
 const MentionsLegales: FC = () => {
   return (
@@ -63,9 +64,29 @@ const MentionsLegales: FC = () => {
 
         <Article title="Informations complémentaires">
           <Paragraph>
-            Pour plus d’informations, se reporter aux CGU / CGV et aux politiques du
-            site accessibles depuis les rubriques dédiées sur
-            <ExternalLink href="https://www.learning-pro.com">www.learning-pro.com</ExternalLink>.
+            Pour plus d'informations, se reporter aux{' '}
+            <InternalLink to="/cgu">CGU</InternalLink> du site{' '}
+            <ExternalLink href="https://www.learning-pro.com">www.learning-pro.com</ExternalLink>{' '}
+            accessibles depuis la rubrique "CGU".
+          </Paragraph>
+          <Paragraph>
+            Pour plus d'informations, se reporter aux{' '}
+            <InternalLink to="/cgv">CGV</InternalLink> du site{' '}
+            <ExternalLink href="http://www.learning-pro.com">www.learning-pro.com</ExternalLink>{' '}
+            accessibles depuis la rubrique "CGV".
+          </Paragraph>
+          <Paragraph>
+            Pour plus d'informations en matière de protection des données à caractère personnel, se reporter à la{' '}
+            <InternalLink to="/politique-confidentialite">Politique de confidentialité des données</InternalLink>{' '}
+            du site{' '}
+            <ExternalLink href="http://www.learning-pro.com">www.learning-pro.com</ExternalLink>{' '}
+            accessibles depuis la rubrique "Politique de confidentialité".
+          </Paragraph>
+          <Paragraph>
+            Pour plus d'informations en matière de cookies, se reporter à la{' '}
+            <InternalLink to="/politique-cookies">Politique de cookies</InternalLink> du site{' '}
+            <ExternalLink href="http://www.learning-pro.com">www.learning-pro.com</ExternalLink>{' '}
+            accessibles depuis la rubrique "Politique de cookies".
           </Paragraph>
         </Article>
       </ContentSection>
