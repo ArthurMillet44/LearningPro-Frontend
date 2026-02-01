@@ -1,0 +1,45 @@
+/**
+ * Styles du champ checkbox
+ */
+
+.group {
+  margin: 1.5rem 0;
+}
+
+.label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--primary);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.text {
+  display: inline-block;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .label {
+    font-size: 0.9rem;
+  }
+}

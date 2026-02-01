@@ -1,0 +1,45 @@
+/**
+ * Styles du composant List
+ * Liste à puces ou numérotée avec style uniforme
+ */
+
+.list {
+  margin: 1rem 0 1.5rem 1.5rem;
+  padding: 0;
+}
+
+.unordered {
+  list-style-type: disc;
+}
+
+.ordered {
+  list-style-type: decimal;
+}
+
+.item {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.item strong {
+  font-weight: 600;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .list {
+    margin-left: 1.25rem;
+  }
+
+  .item {
+    font-size: 0.95rem;
+  }
+}

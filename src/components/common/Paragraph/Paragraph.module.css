@@ -1,0 +1,52 @@
+/**
+ * Styles du composant Paragraph
+ * Paragraphe de texte avec style uniforme
+ */
+
+.paragraph {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin: 0 0 1rem 0;
+  line-height: 1.8;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* Alignements */
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.justify {
+  text-align: justify;
+}
+
+/* Strong dans le paragraphe */
+.paragraph strong {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .paragraph {
+    font-size: 0.95rem;
+  }
+
+  /* Sur mobile, texte à gauche au lieu de justifié */
+  .justify {
+    text-align: left;
+  }
+}

@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import type { FC } from 'react';
 import '../../../style/index.css';
 import ContactPage from '../../../pages/contact/ContactPage';
+import CgvPage from '../../../pages/cgv/CgvPage';
 
 /**
  * Composant racine de l'application LearningPro
@@ -12,6 +13,7 @@ export const App: FC = () => {
     <Router>
       <Routes>
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/cgv" element={<CgvPage />} />
         {/* Routes à ajouter : Home, Courses, Services, Shop, Blog, About */}
         <Route
           path="/"
@@ -21,6 +23,8 @@ export const App: FC = () => {
               <p>Bienvenue sur la plateforme MVP. Structure prête pour le développement.</p>
               <nav>
                 <a href="/contact">Page Contact</a>
+                {' | '}
+                <a href="/cgv">CGV</a>
               </nav>
             </main>
           }

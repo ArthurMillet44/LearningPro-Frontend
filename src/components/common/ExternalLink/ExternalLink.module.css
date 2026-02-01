@@ -1,0 +1,38 @@
+/**
+ * Styles du composant ExternalLink
+ * Lien externe avec style uniforme
+ */
+
+.link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: #2ba3c7;
+  text-decoration: underline;
+}
+
+.link:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Variantes */
+.email,
+.phone {
+  font-weight: 500;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .link {
+    /* Augmenter la zone cliquable sur mobile */
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+}

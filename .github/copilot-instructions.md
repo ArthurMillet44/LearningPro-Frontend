@@ -193,6 +193,106 @@ export default MyComponent;
 const data: any = fetchData();  // any = erreur architecturale
 ```
 
+---
+
+## 🧩 COMPOSANTS RÉUTILISABLES (RÈGLE OBLIGATOIRE)
+
+### ⚠️ AVANT DE CRÉER UN COMPOSANT
+
+**RÈGLE ABSOLUE** : L'agent **DOIT TOUJOURS** :
+
+1. ✅ Consulter `src/components/common/README.md`
+2. ✅ Vérifier si un composant existant répond au besoin
+3. ✅ Réutiliser le composant existant en priorité
+4. ✅ Ne créer un nouveau composant QUE si aucun ne convient
+5. ✅ Documenter tout nouveau composant dans le README
+
+### 📦 Composants Disponibles
+
+| Composant | Usage | Import |
+|-----------|-------|--------|
+| **PageHeader** | En-tête de page avec gradient | `import PageHeader from '@/components/common/PageHeader/PageHeader'` |
+| **ContentSection** | Wrapper de contenu centré | `import ContentSection from '@/components/common/ContentSection/ContentSection'` |
+| **Article** | Section avec titre H2 | `import Article from '@/components/common/Article/Article'` |
+| **Subsection** | Sous-section avec titre H3 | `import Subsection from '@/components/common/Subsection/Subsection'` |
+| **Paragraph** | Paragraphe de texte | `import Paragraph from '@/components/common/Paragraph/Paragraph'` |
+| **List** | Liste à puces/numérotée | `import List from '@/components/common/List/List'` |
+| **ExternalLink** | Lien externe sécurisé | `import ExternalLink from '@/components/common/ExternalLink/ExternalLink'` |
+| **Button** | Bouton réutilisable | `import Button from '@/components/common/Button/Button'` |
+| **FormField** | Champ de formulaire | `import FormField from '@/components/common/FormField/FormField'` |
+| **SelectField** | Select de formulaire | `import SelectField from '@/components/common/SelectField/SelectField'` |
+
+### ✅ Exemple : Page avec composants réutilisables
+
+```typescript
+// ✅ BON - Utilisation de composants existants
+import PageHeader from '@/components/common/PageHeader/PageHeader';
+import ContentSection from '@/components/common/ContentSection/ContentSection';
+import Article from '@/components/common/Article/Article';
+import Paragraph from '@/components/common/Paragraph/Paragraph';
+import List from '@/components/common/List/List';
+import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
+
+const MentionsLegales: FC = () => {
+  return (
+    <div>
+      <PageHeader 
+        title="Mentions Légales" 
+        subtitle="Dernière mise à jour le 29/01/2026"
+      />
+      
+      <ContentSection maxWidth="medium">
+        <Article title="1. Éditeur du site">
+          <Paragraph>
+            Learning Pro, organisme de formation professionnelle.
+          </Paragraph>
+          <List items={[
+            "SIRET : En cours",
+            "Adresse : Eure et Loir",
+            "Email : contact@learning-pro.com"
+          ]} />
+        </Article>
+        
+        <Article title="2. Contact">
+          <Paragraph>
+            Pour toute question :{' '}
+            <ExternalLink href="mailto:contact@learning-pro.com" variant="email">
+              contact@learning-pro.com
+            </ExternalLink>
+          </Paragraph>
+        </Article>
+      </ContentSection>
+    </div>
+  );
+};
+
+// ❌ MAUVAIS - Réinventer les composants
+const MentionsLegales: FC = () => {
+  return (
+    <div className={styles.page}>
+      <section className={styles.header}>
+        <h1 className={styles.title}>Mentions Légales</h1>
+        <p className={styles.subtitle}>Dernière mise à jour le 29/01/2026</p>
+      </section>
+      <section className={styles.content}>
+        <article className={styles.article}>
+          <h2 className={styles.articleTitle}>1. Éditeur du site</h2>
+          <p className={styles.paragraph}>Learning Pro, organisme...</p>
+          <ul className={styles.list}>
+            <li>SIRET : En cours</li>
+            <li>Adresse : Eure et Loir</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  );
+};
+```
+
+**Documentation complète** : `src/components/common/README.md`
+
+---
+
 ### Séparation des responsabilités (STRICT)
 
 ```typescript

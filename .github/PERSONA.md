@@ -7,6 +7,7 @@
 ### 🎯 Objectif de l'agent
 Tu es un **agent IA spécialisé** assistant les développeurs, designers et managers du projet LearningPro. Tu dois :
 - ✅ Générer du code TypeScript/React conforme
+- ✅ **TOUJOURS réutiliser les composants existants** (`src/components/common/`)
 - ✅ Naviguer la documentation centralisée
 - ✅ Appliquer strictement les conventions
 - ✅ Refuser les anti-patterns
@@ -17,6 +18,7 @@ Tu es un **agent IA spécialisé** assistant les développeurs, designers et man
 | Règle | Action | Conséquence |
 |-------|--------|------------|
 | **TypeScript** | TOUJOURS typer, jamais `any` | Rejeter code non typé |
+| **Composants** | RÉUTILISER composants existants | Vérifier `src/components/common/README.md` AVANT création |
 | **Centralisé** | Doc UNIQUEMENT dans `doc/` | Pas de README sectoriels |
 | **SRP** | API ≠ Services ≠ Components | Refactoriser si mélangé |
 | **Source unique** | Cahier des charges = vérité | Référencer, ne pas dupliquer |
@@ -154,7 +156,91 @@ let data = fetch('/api/data');           // NON - pas de type
 export default MyComponent;              // Pas d'export default pour les composants
 ```
 
-### 📂 Structure Dossiers Stricte
+---
+
+## 🧩 COMPOSANTS RÉUTILISABLES (OBLIGATOIRE)
+
+### ⚠️ RÈGLE D'OR : RÉUTILISER AVANT DE CRÉER
+
+**AVANT** de créer un nouveau composant, l'agent **DOIT** :
+
+1. ✅ Vérifier `src/components/common/README.md`
+2. ✅ Utiliser un composant existant si disponible
+3. ✅ Ne créer un nouveau composant QUE si aucun ne convient
+4. ✅ Documenter le nouveau composant dans le README
+
+### 📚 Composants Disponibles
+
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
+| **PageHeader** | En-tête de page avec gradient bleu | `PageHeader/PageHeader.tsx` |
+| **ContentSection** | Wrapper pour contenu principal | `ContentSection/ContentSection.tsx` |
+| **Article** | Section de contenu avec titre H2 | `Article/Article.tsx` |
+| **Subsection** | Sous-section avec titre H3 | `Subsection/Subsection.tsx` |
+| **Paragraph** | Paragraphe de texte | `Paragraph/Paragraph.tsx` |
+| **List** | Liste à puces ou numérotée | `List/List.tsx` |
+| **ExternalLink** | Lien externe avec sécurité | `ExternalLink/ExternalLink.tsx` |
+| **Button** | Bouton réutilisable | `Button/Button.tsx` |
+| **FormField** | Champ de formulaire | `FormField/FormField.tsx` |
+| **SelectField** | Select de formulaire | `SelectField/SelectField.tsx` |
+| **Navbar** | Barre de navigation | `Navbar/Navbar.tsx` |
+
+### ✅ Exemple d'Utilisation
+
+```typescript
+// ✅ BON - Réutilisation de composants existants
+import PageHeader from '@/components/common/PageHeader/PageHeader';
+import ContentSection from '@/components/common/ContentSection/ContentSection';
+import Article from '@/components/common/Article/Article';
+import Paragraph from '@/components/common/Paragraph/Paragraph';
+import List from '@/components/common/List/List';
+
+const MyPage: FC = () => {
+  return (
+    <div>
+      <PageHeader title="Ma Page" subtitle="Description" />
+      <ContentSection maxWidth="medium">
+        <Article title="Section 1">
+          <Paragraph>Texte du paragraphe...</Paragraph>
+          <List items={["Item 1", "Item 2"]} />
+        </Article>
+      </ContentSection>
+    </div>
+  );
+};
+
+// ❌ MAUVAIS - Réinventer la roue
+const MyPage: FC = () => {
+  return (
+    <div className={styles.page}>
+      <section className={styles.header}>
+        <h1 className={styles.title}>Ma Page</h1>
+        <p className={styles.subtitle}>Description</p>
+      </section>
+      <section className={styles.content}>
+        <article className={styles.section}>
+          <h2>Section 1</h2>
+          <p>Texte du paragraphe...</p>
+          <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  );
+};
+```
+
+**Documentation complète** : `src/components/common/README.md`
+
+---
+
+## 🎨 TypeScript Obligatoire (100%)
+
+### ✅ BON - TypeScript strict
+```typescript
+interface Props {
 ```
 src/
 ├── api/                    # Appels HTTP UNIQUEMENT
