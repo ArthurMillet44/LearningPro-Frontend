@@ -1,5 +1,27 @@
 # Changelog
 
+
+## [02/02/2026 - v0.6.0]
+
+### Added
+- **User Login** - Implémentation complète du flux de connexion utilisateur
+  - Page de connexion (/login) avec formulaire sécurisé et validation
+  - Hook `use-auth.ts` et `services/auth-service.ts` pour l'authentification
+  - Champ mot de passe avec toggle d'affichage (icône "eye").
+
+---
+
+## [31/01/2026 - v0.5.0]
+
+### Changed
+- **Refactorisation Page Mentions Légales** - Utilisation des composants réutilisables (PageHeader, ContentSection, Article, Paragraph, ExternalLink)
+  - Conversion en Functional Component typé (FC)
+  - Suppression du CSS personnalisé (`legal.css`)
+  - Amélioration de la structure sémantique avec composants
+  - Design et accessibilité garantis par les composants
+
+---
+
 ## [29/01/2026 - v0.4.0]
 
 ### Changed
