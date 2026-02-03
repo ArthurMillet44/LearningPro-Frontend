@@ -1,39 +1,53 @@
 /**
- * Composant réutilisable pour les boutons
+ * Composant Button réutilisable
+ * Bouton stylisé avec gestion loading & variantes
  */
-import  { type FC, type ButtonHTMLAttributes } from 'react';
-import styles from './Button.module.css';
-import * as React from "react";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary';
+import * as React from 'react';
+import styles from './Button.module.css';
+
+interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline';
   size?: 'small' | 'medium' | 'large';
   isLoading?: boolean;
-  children: React.ReactNode;
+  fullWidth?: boolean;
 }
 
-const Button: FC<ButtonProps> = ({
+const Button = ({
+  type = 'button',
   variant = 'primary',
   size = 'medium',
   isLoading = false,
-  children,
-  className = '',
+  fullWidth = false,
   disabled,
+  className = '',
+  children,
   ...props
-}) => {
-  const classes = `${styles.button} ${styles[variant]} ${styles[size]} ${className}`;
+}: ButtonProps) => {
+  const classes = [
+    styles.button,
+    styles[variant],
+    styles[size],
+    fullWidth ? styles.fullWidth : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <button
+      type={type}
       className={classes}
       disabled={disabled || isLoading}
+      aria-busy={isLoading}
       {...props}
     >
       {isLoading ? (
-        <>
-          <span className={styles.spinner}></span>
-          Traitement en cours...
-        </>
+        <span className={styles.loadingContainer}>
+          <span className={styles.spinner} aria-hidden="true" />
+          <span className={styles.loadingText}>Chargement...</span>
+        </span>
       ) : (
         children
       )}

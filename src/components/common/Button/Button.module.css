@@ -78,6 +78,15 @@
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
+.loadingContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fullWidth {
+  width: 100%;
+}
 
 @keyframes spin {
   to {
