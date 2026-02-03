@@ -5,6 +5,7 @@ import ContactPage from '../../../pages/contact/ContactPage';
 import CgvPage from '../../../pages/cgv/CgvPage';
 import { CguPage } from '../../../pages/cgu/CguPage';
 import MentionsLegales from '../../../pages/mentions-legales/MentionsLegales';
+import PolitiqueConfidentialite from '../../../pages/politique-confidentialite/PolitiqueConfidentialite';
 
 
 /**
@@ -19,6 +20,7 @@ export const App: FC = () => {
         <Route path="/cgv" element={<CgvPage />} />
         <Route path="/cgu" element={<CguPage />} />
         <Route path="/mentions-legales" element={<MentionsLegales />} />
+        <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
         {/* Routes à ajouter : Home, Courses, Services, Shop, Blog, About */}
         <Route
           path="/"
@@ -34,6 +36,7 @@ export const App: FC = () => {
                 <a href="/cgu">CGU</a>
                 {' | '}
                 <a href="/mentions-legales">Mentions Légales</a>
+                <a href="/politique-confidentialite">Politiques de confidentialités</a>
               </nav>
             </main>
           }
