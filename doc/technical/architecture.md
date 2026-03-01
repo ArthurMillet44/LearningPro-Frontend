@@ -5,18 +5,18 @@ Architecture globale du système (site web + LMS).
 ## Vue d'ensemble
 
 ```
-┌─────────────────────────────────────────┐
-│      Learning Pro Platform               │
-├─────────────────────────────────────────┤
-│                                         │
-│  Frontend          Backend      LMS     │
-│  (React)           (API)        (Moodle)│
-│   │                  │             │    │
-│   ├─ Pages          ├─ REST API    ├─ Courses
-│   ├─ Components     ├─ Services    ├─ Users
-│   └─ Hooks          └─ Database    └─ Activities
-│
-└─────────────────────────────────────────┘
+┌───────────────────────────────────────────────────┐
+│      Learning Pro Platform                        │
+├───────────────────────────────────────────────────┤
+│                                                   │
+│  Frontend          Backend      LMS               │
+│  (React)           (API)        (Moodle)          │
+│   │                 │              │              │
+│   ├─ Pages          ├─ REST API    ├─ Courses     │ 
+│   ├─ Components     ├─ Services    ├─ Users       │
+│   └─ Hooks          └─ Database    └─ Activities  │
+│                                                   │
+└───────────────────────────────────────────────────┘
 ```
 
 ## Composants clés
@@ -27,10 +27,7 @@ Architecture globale du système (site web + LMS).
 - **Pages** : Accueil, Formations, Services, Boutique, Blog, Contact
 
 ### Backend (API)
-- **CMS** : WordPress ou équivalent
-- **Responsabilités** : Gestion contenu, paiements, synchronisation Moodle
-- **Langage** : PHP
-- **Base de données** : MySQL/PostgreSQL
+- A définir...
 
 ### Plateforme LMS (Moodle)
 - **Rôle** : Gestion complète de la formation
@@ -66,8 +63,6 @@ Backend ← → Dolibarr ERP (Invoices, Users)
 | **Stripe** | Paiements | Cartes, abonnements |
 | **Moodle** | LMS | Cours, utilisateurs, activités |
 | **Google Analytics** | Tracking | KPIs, comportement utilisateurs |
-| **Dolibarr** | ERP | Facturation, gestion clients |
-| **xAPI** | Suivi pédagogique | Standardisation données apprentissage |
 
 ## Sécurité
 
@@ -76,11 +71,11 @@ Backend ← → Dolibarr ERP (Invoices, Users)
 - ✅ RGPD compliant (Privacy by Design)
 - ✅ Chiffrement données sensibles (AES-256)
 - ✅ Backups chiffrés quotidiens
-- ✅ Hébergement France (OVH)
+- ✅ Hébergement France (Clever Cloud)
 
 ## Infrastructure
 
-- **Hébergement** : OVH
+- **Hébergement** : Clever Cloud (France)
 - **Domaine** : www.learningpro.fr
 - **CDN** : Cloudflare (optionnel)
 - **Monitoring** : Google Analytics + logs serveur

@@ -55,7 +55,7 @@ Backend/LMS:
   - Intégrations: Dolibarr, xAPI/LRS, Stripe
 
 Hosting:
-  - OVH
+  - Clever Cloud
   - HTTPS/TLS obligatoire
   - JWT + AES-256 chiffrement
 ```
@@ -103,7 +103,7 @@ doc/
 │   ├── 🟡 backend.md                (APIs, Moodle)
 │   ├── 🟡 database.md               (Schéma + relations)
 │   ├── 🟡 security.md               (RGPD + sécurité)
-│   ├── 🟡 deployment.md             (OVH + CI/CD)
+│   ├── 🟡 deployment.md             (Clever Cloud + CI/CD)
 │   └── 🟡 integrations.md           (Stripe, Dolibarr, xAPI)
 │
 ├── design/

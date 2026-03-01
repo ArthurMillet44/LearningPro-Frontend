@@ -23,7 +23,7 @@ const MentionsLegales: FC = () => {
           <Paragraph>
             Conformément aux dispositions de la loi n°2004-575 du 21 juin 2004 pour la
             Confiance en l'économie numérique, il est porté à la connaissance des
-            utilisateurs et visiteurs (ci-après « l’Utilisateur ») du site
+            utilisateurs et visiteurs (ci-après « l’Utilisateur ») du site{' '}
             <ExternalLink href="https://www.learning-pro.com">www.learning-pro.com</ExternalLink> (ci-après « le Site »)
             les présentes mentions légales.
           </Paragraph>

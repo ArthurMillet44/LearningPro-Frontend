@@ -227,7 +227,7 @@ Connexion sécurisée au LMS
 Boutique e-commerce, paiement sécurisé
 Blog / Actualités## 2.4 Description de l’existant
 
-Pas de site existant. Nom de domaine envisagé : www.learningpro.fr. Hébergement OVH. Textes et logo en cours.
+Pas de site existant. Nom de domaine envisagé : www.learningpro.fr. Hébergement Clever Cloud. Textes et logo en cours.
 
 # 3. Structure et fonctionnalités du site
 

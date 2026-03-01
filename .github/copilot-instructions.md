@@ -83,7 +83,7 @@ doc/
 │   ├── backend.md             (APIs, services)
 │   ├── database.md            (schéma, relations)
 │   ├── security.md            (RGPD, auth, chiffrement)
-│   ├── deployment.md          (OVH, CI/CD)
+│   ├── deployment.md          (Clever Claud, CI/CD)
 │   └── integrations.md        (Stripe, Moodle, Dolibarr, xAPI)
 ├── design/
 │   ├── branding.md            (charte : couleurs #37ACD4, #FDCB58, #F78CA0)
@@ -421,7 +421,7 @@ const getUserCourses = async (userId: string): Promise<Course[]> => {
 ### Site web vitrine
 
 - **Stack** : React 19.2 + TypeScript 5.9 + Vite 7.2 + React Router 7.12
-- **Hébergement** : OVH (domaine : www.learningpro.fr)
+- **Hébergement** : Clever Cloud (domaine : www.learningpro.fr)
 - **Pages** : Accueil, Formations, Services, Boutique, Blog, À propos, Contact
 - **Features** :
 	- Catalogue formations (recherche, filtres)

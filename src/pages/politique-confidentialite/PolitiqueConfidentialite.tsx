@@ -21,10 +21,10 @@ const PolitiqueConfidentialite: FC = () => {
           <Paragraph>En vigueur au 30/01/2026</Paragraph>
           <Paragraph>
             La présente politique de confidentialité a pour objectif d’informer les
-            utilisateurs du site
+            utilisateurs du site{' '}
             <ExternalLink href="https://www.learning-pro.com">
               www.learning-pro.com
-            </ExternalLink>
+            </ExternalLink> {' '}
             des modalités de collecte, d’utilisation et de protection de leurs
             données personnelles.
           </Paragraph>
@@ -41,7 +41,7 @@ const PolitiqueConfidentialite: FC = () => {
             social est situé au ADRESSE.
           </Paragraph>
           <Paragraph>
-            Adresse e-mail :
+            Adresse e-mail :{' '}
             <ExternalLink href="mailto:latifa.lhami@learning-pro.com" variant="email">
               latifa.lhami@learning-pro.com
             </ExternalLink>
@@ -99,7 +99,7 @@ const PolitiqueConfidentialite: FC = () => {
             • Droit à la portabilité des données
           </Paragraph>
           <Paragraph>
-            L’Utilisateur peut exercer ses droits en contactant :
+            L’Utilisateur peut exercer ses droits en contactant :{' '}
             <ExternalLink href="mailto:latifa.lhami@learning-pro.com" variant="email">
               latifa.lhami@learning-pro.com
             </ExternalLink>

@@ -125,7 +125,7 @@ La documentation complète est centralisée dans le dossier `doc/` pour facilite
 - ESLint 9.39.1
 
 ### Infrastructure
-- Hébergement : OVH
+- Hébergement : Clever Cloud (France)
 - Conformité : RGPD, WCAG 2.1
 - Domaine : www.learningpro.fr
 
