@@ -15,6 +15,19 @@ Ce dossier contient tous les composants React réutilisables du projet.
 
 ---
 
+## 🔍 Navigation Rapide par Type
+
+**Besoin de trouver un composant ?** Cherchez par catégorie :
+
+- 🎨 **Structure de Page** → [PageHeader](#pageheader), [ContentSection](#contentsection)
+- 📝 **Contenu & Texte** → [Article](#article), [Subsection](#subsection), [Paragraph](#paragraph), [List](#list)
+- 🔗 **Liens & Navigation** → [InternalLink](#internallink), [ExternalLink](#externallink), [Navbar](#navbar)
+- 🎛️ **Formulaires** → [Button](#button), [FormField](#formfield), [SelectField](#selectfield), [CheckboxField](#checkboxfield), [FormRow](#formrow), [ButtonGroup](#buttongroup)
+- 📋 **Listes Spécialisées** → [List](#list)
+- 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section)
+
+---
+
 ## 📚 Composants Disponibles
 
 ### 🎨 Structure de Page
@@ -131,8 +144,28 @@ import Paragraph from '@/components/common/Paragraph/Paragraph';
 ```typescript
 import List from '@/components/common/List/List';
 
-// Avec tableau
+// Liste standard
 <List items={["Item 1", "Item 2", "Item 3"]} />
+
+// Liste numérotée
+<List items={["Étape 1", "Étape 2"]} type="ordered" />
+
+// Notes primaires avec puces custom (couleur primary)
+<List 
+  items={[
+    {content: 'Note importante 1'}, 
+    {content: 'Note importante 2'}
+  ]} 
+  type="notes-primary" 
+  icon="→" 
+/>
+
+// Notes secondaires avec puces custom (couleur accent-soft)
+<List 
+  items={["Note secondaire 1", "Note secondaire 2"]} 
+  type="notes-secondary" 
+  icon="•" 
+/>
 
 // Avec children personnalisés
 <List type="ordered">
@@ -142,10 +175,15 @@ import List from '@/components/common/List/List';
 ```
 
 **Props** :
-- `items` (string[], optionnel) - Éléments de la liste
-- `children` (ReactNode, optionnel) - Éléments personnalisés
-- `type` ('unordered' | 'ordered', défaut: 'unordered') - Type de liste
+- `items` (string[] | ListItem[], optionnel) - Éléments de la liste (strings simples ou objets {id?, content})
+- `children` (ReactNode, optionnel) - Éléments personnalisés (utiliser items OU children)
+- `type` ('unordered' | 'ordered' | 'notes-primary' | 'notes-secondary', défaut: 'unordered') - Type de liste
+- `icon` (string, défaut: '→') - Icône personnalisée pour les notes
 - `className` (string, optionnel) - Classe CSS personnalisée
+
+**Différence entre notes-primary et notes-secondary** :
+- `notes-primary` : puces de couleur `var(--primary)` (bleu #37ACD4)
+- `notes-secondary` : puces de couleur `var(--accent-soft)` (rose #F78CA0)
 
 ---
 
@@ -370,6 +408,83 @@ import Button from '@/components/common/Button/Button';
 
 ---
 
+### 🔔 Conteneurs & Sections
+
+#### InfoBox
+**Fichier** : `InfoBox/InfoBox.tsx`  
+**Usage** : Boîte d'information avec icône et contenu personnalisé
+
+```typescript
+import InfoBox from '@/components/common/InfoBox/InfoBox';
+
+// Info standard
+<InfoBox icon="ℹ️" variant="info">
+  Ceci est un message informatif
+</InfoBox>
+
+// Succès
+<InfoBox icon="✓" variant="success">
+  Opération réussie !
+</InfoBox>
+
+// Avertissement
+<InfoBox icon="⚠️" variant="warning">
+  Attention, vérifiez ceci
+</InfoBox>
+
+// Erreur
+<InfoBox icon="✕" variant="error">
+  Une erreur est survenue
+</InfoBox>
+```
+
+**Props** :
+- `icon` (ReactNode, requis) - Icône (emoji ou composant)
+- `children` (ReactNode, requis) - Contenu
+- `variant` ('info' | 'success' | 'warning' | 'error', défaut: 'info') - Type
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+---
+
+#### Section
+**Fichier** : `Section/Section.tsx`  
+**Usage** : Conteneur générique pour organiser du contenu
+
+```typescript
+import Section from '@/components/common/Section/Section';
+
+// Simple
+<Section>
+  <p>Contenu simple</p>
+</Section>
+
+// Avec titre et icône
+<Section title="Instructions" icon="📝">
+  <p>Étapes à suivre...</p>
+</Section>
+
+// Variant highlight
+<Section title="Important" variant="highlight" icon="⭐">
+  <p>Information importante</p>
+</Section>
+
+// Variant neutral
+<Section variant="neutral">
+  <p>Contenu neutre</p>
+</Section>
+```
+
+**Props** :
+- `children` (ReactNode, requis) - Contenu
+- `title` (string, optionnel) - Titre (sans balise h)
+- `icon` (string, optionnel) - Icône emoji
+- `variant` ('default' | 'highlight' | 'neutral', défaut: 'default') - Style
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+---
+
+
+
 ### 🧭 Navigation
 
 #### Navbar
@@ -469,36 +584,77 @@ Avant de créer un composant :
 
 ---
 
-## 📊 Composants Disponibles (Résumé)
+## 📊 Composants Disponibles (Résumé par Type)
 
+### 📍 Par Catégorie
+
+#### 🎨 Structure de Page (2 composants)
 | Composant | Usage | Fichier |
 |-----------|-------|---------|
-| **PageHeader** | En-tête de page | `PageHeader/PageHeader.tsx` |
-| **ContentSection** | Wrapper contenu | `ContentSection/ContentSection.tsx` |
+| **PageHeader** | En-tête de page avec gradient | `PageHeader/PageHeader.tsx` |
+| **ContentSection** | Wrapper contenu centré | `ContentSection/ContentSection.tsx` |
+
+#### 📝 Contenu (4 composants)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
 | **Article** | Section avec H2 | `Article/Article.tsx` |
-| **Subsection** | Sous-section H3 | `Subsection/Subsection.tsx` |
-| **Paragraph** | Paragraphe texte | `Paragraph/Paragraph.tsx` |
+| **Subsection** | Sous-section avec H3 | `Subsection/Subsection.tsx` |
+| **Paragraph** | Paragraphe de texte | `Paragraph/Paragraph.tsx` |
 | **List** | Liste puces/numérotée | `List/List.tsx` |
+
+#### 🔗 Navigation (2 composants)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
 | **InternalLink** | Lien interne (React Router) | `InternalLink/InternalLink.tsx` |
-| **ExternalLink** | Lien externe | `ExternalLink/ExternalLink.tsx` |
-| **Button** | Bouton | `Button/Button.tsx` |
-| **FormField** | Champ formulaire | `FormField/FormField.tsx` |
-| **SelectField** | Select formulaire | `SelectField/SelectField.tsx` |
-| **CheckboxField** | Checkbox réutilisable | `CheckboxField/CheckboxField.tsx` |
+| **ExternalLink** | Lien externe sécurisé | `ExternalLink/ExternalLink.tsx` |
+| **Navbar** | Barre de navigation | `Navbar/Navbar.tsx` |
+
+#### 🎛️ Formulaires (6 composants)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
+| **Button** | Bouton réutilisable | `Button/Button.tsx` |
+| **FormField** | Champ de formulaire | `FormField/FormField.tsx` |
+| **SelectField** | Select de formulaire | `SelectField/SelectField.tsx` |
+| **CheckboxField** | Checkbox avec label | `CheckboxField/CheckboxField.tsx` |
 | **FormRow** | Wrapper champs en colonnes | `FormRow/FormRow.tsx` |
 | **ButtonGroup** | Groupe de boutons | `ButtonGroup/ButtonGroup.tsx` |
-| **Navbar** | Navigation | `Navbar/Navbar.tsx` |
 
-**Total** : 15 composants réutilisables
+#### 📋 Listes Spécialisées (1 composant)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
+| **List** | Listes avec types spécialisés | `List/List.tsx` |
+
+#### 🔔 Conteneurs & Sections (2 composants)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
+| **InfoBox** | Boîte info/succès/erreur/warning | `InfoBox/InfoBox.tsx` |
+
 
 ---
 
-## 🔄 Mises à Jour
+### 📈 Résumé Global
 
-**Dernière mise à jour** : 1er février 2026  
-**Version** : 1.3  
-**Composants ajoutés** : PageHeader, ContentSection, Article, Subsection, Paragraph, List, InternalLink, ExternalLink, CheckboxField, FormRow, ButtonGroup
+**Total** : 17 composants réutilisables
+
+| Catégorie | Nombre | Types |
+|-----------|--------|-------|
+| 🎨 Structure de Page | 2 | Header, Wrapper |
+| 📝 Contenu | 4 | Titres, Paragraphes, Listes |
+| 🔗 Navigation | 3 | Liens internes, externes, Navbar |
+| 🎛️ Formulaires | 6 | Inputs, Buttons, Wrappers |
+| 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
+| 🔔 Conteneurs | 2 | InfoBox, Section |
+
+---
+
+## 🎨 Composants par Fonction
+
+**Dernière mise à jour** : 17 février 2026  
+**Version** : 1.7  
+**Composants supprimés** : LoadingSpinner (inutilisé), NotesList (remplacé par List), StepsList (remplacé par List)
 
 ---
 
 **💡 Rappel** : TOUJOURS réutiliser les composants existants avant d'en créer de nouveaux !
+
+

@@ -7,6 +7,7 @@
 :root {
   /* Couleurs de marque - LearningPro */
   --primary: #37ACD4;           /* Bleu turquoise - dominante */
+  --secondary: #f5ba30;
   --accent-warm: #FDCB58;       /* Jaune doux - CTA secondaires */
   --accent-soft: #F78CA0;       /* Rose corail - accents doux */
 
