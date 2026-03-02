@@ -19,7 +19,6 @@ import ExternalLink from "../../components/common/ExternalLink/ExternalLink";
 import { CheckboxField } from "../../components/common/CheckboxField/CheckboxField";
 import { CONTACT_SUBJECTS } from "../../utils/contact-constants";
 import styles from "./ContactPage.module.css";
-import Section from "../../components/common/Section/Section.tsx";
 
 const ContactPage: FC = () => {
   const {
@@ -41,9 +40,13 @@ const ContactPage: FC = () => {
       />
 
       {/* Contenu principal avec composant réutilisable */}
-      <ContentSection maxWidth="wide">
+      <ContentSection maxWidth="wide" className={styles.contactPage}>
         <section className={styles.layout}>
           <Article title="Formulaire de contact" className={styles.formCard}>
+            <Paragraph className={styles.disclaimer}>
+              Les champs marqués d&apos;un{" "}
+              <span className={styles.required}>*</span> sont obligatoires.
+            </Paragraph>
             {isSubmitted ? (
               <section className={styles.successMessage}>
                 <Paragraph className={styles.successTitle}>
@@ -175,17 +178,12 @@ const ContactPage: FC = () => {
                     Envoyer votre demande
                   </Button>
                 </ButtonGroup>
-
-                <Paragraph className={styles.disclaimer}>
-                  Les champs marqués d&apos;un{" "}
-                  <span className={styles.required}>*</span> sont obligatoires.
-                </Paragraph>
               </form>
             )}
           </Article>
 
           {/* Colonne 2 : Informations de contact */}
-          <Section>
+          <div className={styles.infoSection}>
             <Article title="Informations de contact" className={styles.card}>
               <Subsection title="Adresse">
                 <List
@@ -220,18 +218,14 @@ const ContactPage: FC = () => {
                 />
               </Subsection>
             </Article>
-            <Article
-              title="Besoin d'aide rapide ?"
-              className={styles.card}
-              showBorder={false}
-            >
+            <Article title="Besoin d'aide rapide ?" className={styles.card}>
               <Paragraph>
                 Consultez notre page <strong>FAQ</strong> ou notre{" "}
-                <strong>base de connaissance</strong> pour des réponses
+                <strong>base de connaissances</strong> pour des réponses
                 immédiates.
               </Paragraph>
             </Article>
-          </Section>
+          </div>
         </section>
       </ContentSection>
     </div>
