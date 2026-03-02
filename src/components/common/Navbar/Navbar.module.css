@@ -148,7 +148,7 @@
 }
 
 /* Responsive */
-@media (max-width: 1000px) {
+@media (max-width: 1025px) {
   .container {
     padding: 1rem 1rem; /* Réduire le padding latéral */
     justify-content: center; /* Centrer le contenu */
