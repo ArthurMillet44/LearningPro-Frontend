@@ -1,0 +1,21 @@
+@media (prefers-color-scheme: dark) {
+  .mentionsLegalesPage {
+    background-color: var(--bg-dark);
+  }
+
+  .mentionsLegalesPage h2 {
+    color: var(--text-light-blue);
+  }
+
+  .mentionsLegalesPage p {
+    color: var(--text-light);
+  }
+
+  .mentionsLegalesPage a {
+    color: var(--text-light-blue);
+  }
+
+  .mentionsLegalesPage strong {
+    color: var(--text-light);
+  }
+}
