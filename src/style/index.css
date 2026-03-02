@@ -137,6 +137,15 @@ a {
   transition: color var(--transition);
 }
 
+@media (prefers-color-scheme: dark) {
+  h1 {
+    color: var(--text-light-blue);
+  }
+  a {
+    color: var(--text-light-blue);
+  }
+}
+
 a:hover {
   color: var(--accent-warm);
   text-decoration: underline;
