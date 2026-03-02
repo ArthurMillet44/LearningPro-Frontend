@@ -1,15 +1,33 @@
 /**
- * Styles de la page CGV (Conditions Générales de Vente)
- * Tous les styles sont maintenant gérés par les composants réutilisables :
- * - PageHeader : En-tête avec gradient bleu
- * - ContentSection : Wrapper de contenu centré
- * - Article : Sections avec titre H2
- * - Subsection : Sous-sections avec titre H3
- * - Paragraph : Paragraphes de texte
- * - List : Listes à puces/numérotées
- * - ExternalLink : Liens externes
- *
- * Ce fichier est conservé pour d'éventuels styles spécifiques futurs
+ * Styles pour la page CGV
  */
 
-/* Aucun style spécifique nécessaire pour le moment */
+@media (prefers-color-scheme: dark) {
+  .cgvPage {
+    background-color: var(--bg-dark);
+  }
+
+  .cgvPage h2 {
+    color: var(--text-light-blue);
+  }
+
+  .cgvPage p {
+    color: var(--text-light);
+  }
+
+  .cgvPage a {
+    color: var(--text-light-blue);
+  }
+
+  .cgvPage strong {
+    color: var(--text-light);
+  }
+
+  .cgvPage li {
+    color: var(--text-light);
+  }
+
+  .cgvPage h3 {
+    color: var(--text-dark-blue-subtitle);
+  }
+}
