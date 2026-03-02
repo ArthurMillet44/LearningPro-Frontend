@@ -1,0 +1,29 @@
+@media (prefers-color-scheme: dark) {
+  .politiqueConfidentialitePage {
+    background-color: var(--bg-dark);
+  }
+
+  .politiqueConfidentialitePage h2 {
+    color: var(--text-light-blue);
+  }
+
+  .politiqueConfidentialitePage p {
+    color: var(--text-light);
+  }
+
+  .politiqueConfidentialitePage a {
+    color: var(--text-light-blue);
+  }
+
+  .politiqueConfidentialitePage strong {
+    color: var(--text-light);
+  }
+
+  .politiqueConfidentialitePage li {
+    color: var(--text-light);
+  }
+
+  .politiqueConfidentialitePage h3 {
+    color: var(--text-dark-blue-subtitle);
+  }
+}
