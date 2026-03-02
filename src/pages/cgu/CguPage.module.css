@@ -1,14 +1,32 @@
 /**
- * Styles de la page CGU (Conditions Générales d’Utilisation)
- * Tous les styles sont maintenant gérés par les composants réutilisables :
- * - PageHeader : En-tête avec gradient bleu
- * - ContentSection : Wrapper de contenu centré
- * - Article : Sections avec titre H2
- * - Subsection : Sous-sections avec titre H3
- * - Paragraph : Paragraphes de texte
- * - List : Listes à puces/numérotées
- * - ExternalLink : Liens externes
- *
- * Ce fichier est conservé pour d'éventuels styles spécifiques futurs
+ * Styles pour la page des CGU
  */
+@media (prefers-color-scheme: dark) {
+  .cguPage {
+    background-color: var(--bg-dark);
+  }
 
+  .cguPage h2 {
+    color: var(--text-light-blue);
+  }
+
+  .cguPage p {
+    color: var(--text-light);
+  }
+
+  .cguPage a {
+    color: var(--text-light-blue);
+  }
+
+  .cguPage strong {
+    color: var(--text-light);
+  }
+
+  .cguPage li {
+    color: var(--text-light);
+  }
+
+  .cguPage h3 {
+    color: var(--text-dark-blue-subtitle);
+  }
+}
