@@ -4,22 +4,24 @@
  */
 
 .login-page {
-  min-height: 100vh;
+  height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #37ACD4 0%, #2a8fb3 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #286c85 100%);
   padding: 1rem;
 }
 
 .login-container {
   width: 100%;
-  max-width: 380px;
+  max-width: 500px;
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
   padding: 2rem;
   animation: fadeInUp 0.5s ease;
+  margin-bottom: 100px;
 }
 
 .login-header {
@@ -30,7 +32,7 @@
 .login-title {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #37ACD4;
+  color: -var(--primary);
   margin: 0 0 0.5rem 0;
   letter-spacing: -0.5px;
 }
@@ -57,7 +59,7 @@
 .password-toggle {
   position: absolute;
   right: 0.75rem;
-  top: 2.1rem;
+  top: 2.5rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -75,7 +77,7 @@
 }
 
 .password-toggle:focus {
-  outline: 2px solid #37ACD4;
+  outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
@@ -102,12 +104,12 @@
   cursor: pointer;
   width: 0.95rem;
   height: 0.95rem;
-  accent-color: #37ACD4;
+  accent-color: var(--primary);
   border-radius: 3px;
 }
 
 .forgot-password-link {
-  color: #37ACD4;
+  color: var(--primary);
   text-decoration: none;
   transition: color 0.2s ease;
   font-weight: 500;
@@ -133,7 +135,7 @@
 }
 
 .signup-link {
-  color: #37ACD4;
+  color: var(--primary);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -169,9 +171,10 @@
 }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .login-page {
-    padding: 1rem;
+    padding: 3rem;
+    padding-right: 4rem;
   }
 
   .login-container {
@@ -197,37 +200,60 @@
     align-items: flex-start;
   }
 
+  .remember-me,
+  .forgot-password-link {
+    align-self: center;
+  }
+
   .password-toggle {
-    top: 1.9rem;
+    top: 2.5rem;
   }
 }
 
 /* Accessibilité - Mode sombre */
 @media (prefers-color-scheme: dark) {
   .login-page {
-    background: linear-gradient(135deg, #2a8fb3 0%, #1f7a99 100%);
+    background: linear-gradient(
+      135deg,
+      var(--primary) 0%,
+      var(--bg-dark-blue) 100%
+    );
   }
 
   .login-container {
     background-color: #1a1a1a;
-    color: #e0e0e0;
+    color: var(--bg-light);
   }
 
   .login-title {
-    color: #e0e0e0;
+    color: var(--bg-light);
   }
 
   .login-subtitle,
   .signup-prompt {
-    color: #b0b0b0;
+    color: var(--text-light);
   }
 
   .login-footer {
-    border-top-color: #333;
+    border-top-color: var(--text-light);
   }
 
   .remember-me {
-    color: #b0b0b0;
+    color: var(--bg-light);
+  }
+
+  .forgot-password-link,
+  .signup-link {
+    color: var(--text-light-blue);
+  }
+
+  .remember-me input[type="checkbox"] {
+    accent-color: var(--text-light);
+  }
+
+  .password-input-wrapper label,
+  .login-form label {
+    color: #c2bdbd;
   }
 }
 
