@@ -22,6 +22,7 @@
   --bg-dark: #242424; /* Gris très foncé - fond alternative */
   --bg-button-dark: #031d25; /* Gris très foncé - fond des boutons */
   --bg-dark-blue: #0a2630; /* Bleu très foncé */
+  --bg-light-dark: #1a1a1a; /* Noir clair - cartes et sections */
 
   /* Dimensions et transitions */
   --border-radius: 8px; /* Boutons arrondis */
