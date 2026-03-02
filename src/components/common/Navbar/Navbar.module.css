@@ -30,6 +30,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--primary);
+  white-space: nowrap; /* Empêche le retour à la ligne */
 }
 
 .menu {
@@ -37,7 +38,6 @@
   display: flex;
   gap: 2rem;
   margin: 0;
-  padding: 0;
 }
 
 .menu a {
@@ -45,21 +45,22 @@
   color: var(--text-dark);
   font-weight: 500;
   transition: color var(--transition);
+  white-space: nowrap; /* Empêche le retour à la ligne */
 }
 
 .menu a:hover {
   color: var(--primary);
 }
 
-.contactLink {
+.activeLink {
   color: var(--primary);
   border-bottom: 2px solid var(--primary);
   padding-bottom: 2px;
 }
 
-.contactLink:hover {
-  color: #2ba3c7;
-  border-bottom-color: #2ba3c7;
+.activeLink:hover {
+  color: var(--bg-button-dark);
+  border-bottom-color: var(--bg-button-dark);
 }
 
 .cta {
@@ -79,30 +80,174 @@
 }
 
 .ctaButton:hover {
-  background-color: #2ba3c7;
+  background-color: var(--bg-button-dark);
   box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
+  color: #ffffff;
+}
+
+.burger {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background-color: var(--bg-dark);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+  }
+
+  .logoText {
+    color: var(--text-light-blue);
+  }
+
+  .menu a {
+    color: var(--text-light);
+  }
+
+  .menu a:hover {
+    color: var(--text-light-blue);
+  }
+
+  .activeLink {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 2px;
+  }
+
+  .activeLink:hover {
+    color: var(--bg-button-dark);
+    border-bottom-color: var(--bg-button-dark);
+  }
+
+  .ctaButton {
+    background-color: var(--primary);
+    color: var(--text-light);
+  }
+
+  .ctaButton:hover {
+    background-color: var(--bg-button-dark);
+    box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
+    color: var(--text-light);
+  }
+
+  .burger {
+    color: var(--text-light);
+  }
+
+  .burger.focus {
+    background-color: black;
+  }
+
+  .menu a {
+    color: var(--text-light);
+  }
+
+  .menu.active {
+    background-color: var(--bg-dark);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
+  .container {
+    padding: 1rem 1rem; /* Réduire le padding latéral */
+    justify-content: center; /* Centrer le contenu */
+    gap: 2rem; /* Espacement entre logo et menu */
+  }
+
   .menu {
-    gap: 1rem;
+    gap: 1rem; /* Réduire l'espace entre les liens */
     font-size: 0.9rem;
   }
 
+  .logoText {
+    font-size: 1.1rem;
+  }
+
   .cta {
-    display: none;
+    display: none; /* Cacher le bouton CTA pour gagner de l'espace */
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+  .menu {
+    gap: 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Layout mobile avec burger menu */
+@media (max-width: 600px) {
   .container {
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 0.5rem; /* Réduire le padding latéral pour éviter débordement */
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* Ajuster les colonnes pour mieux gérer l'espace */
+    align-items: center;
+    position: relative;
+    gap: 0.5rem;
   }
 
-  .menu {
-    gap: 0.75rem;
+  /* Logo aligné à gauche */
+  .logo {
+    justify-self: start;
+    padding-left: 1rem;
+  }
+
+  /* Burger menu aligné à droite */
+  .burger {
+    justify-self: end;
+    display: block;
+    padding: 0.25rem; /* Réduire le padding du burger en mobile */
+    order: 3;
+    margin-right: 1rem;
+  }
+
+  /* Hide the CTA button */
+  .cta {
+    display: none;
+  }
+
+  .ctaButton {
+    padding: 0.5rem 1rem;
     font-size: 0.85rem;
+    white-space: nowrap; /* Empêche le retour à la ligne */
+  }
+
+  /* Menu burger déroulant */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    gap: 1rem;
+    z-index: 100;
+    grid-column: 1 / -1; /* S'étend sur toutes les colonnes */
+    max-height: calc(
+      100vh - 80px
+    ); /* Limite la hauteur pour éviter débordement */
+    overflow-y: auto; /* Permet le scroll vertical si nécessaire */
+    overflow-x: hidden; /* Empêche le scroll horizontal */
+    /* Masquer la scrollbar tout en gardant la fonctionnalité */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer et Edge */
+  }
+
+  /* Masquer la scrollbar pour Chrome, Safari et Opera */
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu li {
+    text-align: center;
   }
 
   .logoText {
