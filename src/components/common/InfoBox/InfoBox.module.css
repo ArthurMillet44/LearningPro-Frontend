@@ -8,6 +8,7 @@
   padding: 1.5rem;
   border-radius: var(--border-radius);
   align-items: flex-start;
+  margin-bottom: 1.5rem;
 }
 
 .icon {
@@ -66,4 +67,3 @@
     color: var(--text-light);
   }
 }
-
