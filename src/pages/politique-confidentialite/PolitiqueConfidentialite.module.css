@@ -1,29 +1,13 @@
-@media (prefers-color-scheme: dark) {
-  .politiqueConfidentialitePage {
-    background-color: var(--bg-dark);
-  }
-
-  .politiqueConfidentialitePage h2 {
-    color: var(--text-light-blue);
-  }
-
-  .politiqueConfidentialitePage p {
-    color: var(--text-light);
-  }
-
-  .politiqueConfidentialitePage a {
-    color: var(--text-light-blue);
-  }
-
-  .politiqueConfidentialitePage strong {
-    color: var(--text-light);
-  }
-
-  .politiqueConfidentialitePage li {
-    color: var(--text-light);
-  }
-
-  .politiqueConfidentialitePage h3 {
-    color: var(--text-dark-blue-subtitle);
-  }
-}
+/**
+ * Styles de la page Politique de Confidentialité
+ * Tous les styles sont maintenant gérés par les composants réutilisables :
+ * - PageHeader : En-tête avec gradient bleu
+ * - ContentSection : Wrapper de contenu centré
+ * - Article : Sections avec titre H2
+ * - Subsection : Sous-sections avec titre H3
+ * - Paragraph : Paragraphes de texte
+ * - List : Listes à puces/numérotées
+ * - ExternalLink : Liens externes
+ *
+ * Ce fichier est conservé pour d'éventuels styles spécifiques futurs
+ */

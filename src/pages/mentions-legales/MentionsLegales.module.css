@@ -1,21 +1,13 @@
-@media (prefers-color-scheme: dark) {
-  .mentionsLegalesPage {
-    background-color: var(--bg-dark);
-  }
-
-  .mentionsLegalesPage h2 {
-    color: var(--text-light-blue);
-  }
-
-  .mentionsLegalesPage p {
-    color: var(--text-light);
-  }
-
-  .mentionsLegalesPage a {
-    color: var(--text-light-blue);
-  }
-
-  .mentionsLegalesPage strong {
-    color: var(--text-light);
-  }
-}
+/**
+ * Styles de la page Mentions Légales
+ * Tous les styles sont maintenant gérés par les composants réutilisables :
+ * - PageHeader : En-tête avec gradient bleu
+ * - ContentSection : Wrapper de contenu centré
+ * - Article : Sections avec titre H2
+ * - Subsection : Sous-sections avec titre H3
+ * - Paragraph : Paragraphes de texte
+ * - List : Listes à puces/numérotées
+ * - ExternalLink : Liens externes
+ *
+ * Ce fichier est conservé pour d'éventuels styles spécifiques futurs
+ */

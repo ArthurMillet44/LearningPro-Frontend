@@ -51,9 +51,6 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .article:last-child {
-    padding: 32px;
-  }
 
   .article:last-child strong {
     color: var(--text-light);

@@ -144,5 +144,6 @@
 
   .infoSection > :global(article):last-child {
     border-bottom: white 1px solid;
+    padding: 32px;
   }
 }
