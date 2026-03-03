@@ -76,3 +76,10 @@
     font-size: 0.95rem;
   }
 }
+
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .section {
+    background-color: var(--bg-light-dark);
+  }
+}

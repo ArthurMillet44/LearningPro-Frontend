@@ -9,16 +9,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--primary) 0%, #286c85 100%);
   padding: 1rem;
 }
 
 .login-container {
   width: 100%;
   max-width: 500px;
-  background-color: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
   padding: 2rem;
   animation: fadeInUp 0.5s ease;
   margin-bottom: 100px;
@@ -213,20 +211,11 @@
 /* Accessibilité - Mode sombre */
 @media (prefers-color-scheme: dark) {
   .login-page {
-    background: linear-gradient(
-      135deg,
-      var(--primary) 0%,
-      var(--bg-dark-blue) 100%
-    );
+    background-color: var(--bg-dark-blue);
   }
 
   .login-container {
-    background-color: #1a1a1a;
-    color: var(--bg-light);
-  }
-
-  .login-title {
-    color: var(--bg-light);
+    background-color: var(--bg-light-dark);
   }
 
   .login-subtitle,

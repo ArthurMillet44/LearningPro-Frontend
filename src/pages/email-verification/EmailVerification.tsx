@@ -47,7 +47,7 @@ const EmailVerification: FC = () => {
                     </Section>
                     <ButtonGroup align="center">
                         <InternalLink to="/login">
-                            <Button variant="primary">
+                            <Button className={styles.loginButton}>
                                 Se connecter
                             </Button>
                         </InternalLink>
