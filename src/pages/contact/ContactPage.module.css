@@ -127,20 +127,9 @@
 
 /* Accessibilité - Mode sombre */
 @media (prefers-color-scheme: dark) {
-  .contactPage {
-    background-color: var(--bg-dark-blue);
-  }
 
   /* Carte du formulaire */
   .formCard {
-    background-color: var(--bg-light-dark);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .card {
     background-color: var(--bg-light-dark);
     padding: 2rem;
     border-radius: 12px;
@@ -152,43 +141,8 @@
     background-color: var(--bg-dark-blue);
   }
 
-  /* Titres et textes */
-  .contactPage h2 {
-    color: var(--text-light);
-  }
 
-  .contactPage h3 {
-    color: var(--text-light);
-  }
-
-  .contactPage p {
-    color: var(--text-light);
-  }
-
-  .contactPage a {
-    color: var(--text-light-blue);
-    transition: color var(--transition);
-  }
-
-  .contactPage a:hover {
-    color: #5ac9f1;
-  }
-
-  .contactPage span {
-    color: var(--text-light);
-  }
-
-  .contactPage li {
-    color: var(--text-light);
-  }
-
-  /* Récupérer le dernier article dans infoSection */
   .infoSection > :global(article):last-child {
     border-bottom: white 1px solid;
-    padding-bottom: 24px;
-  }
-
-  .infoSection > :global(article):last-child strong {
-    color: var(--text-light);
   }
 }

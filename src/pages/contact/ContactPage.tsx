@@ -184,7 +184,7 @@ const ContactPage: FC = () => {
 
           {/* Colonne 2 : Informations de contact */}
           <div className={styles.infoSection}>
-            <Article title="Informations de contact" className={styles.card}>
+            <Article title="Informations de contact" className={styles.formCard}>
               <Subsection title="Adresse">
                 <List
                   items={["Learning Pro", "Dreux (28)", "France"]}
@@ -218,7 +218,7 @@ const ContactPage: FC = () => {
                 />
               </Subsection>
             </Article>
-            <Article title="Besoin d'aide rapide ?" className={styles.card}>
+            <Article title="Besoin d'aide rapide ?" className={styles.formCard}>
               <Paragraph>
                 Consultez notre page <strong>FAQ</strong> ou notre{" "}
                 <strong>base de connaissances</strong> pour des réponses
