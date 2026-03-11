@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/use-auth';
 import FormField from '../../components/common/FormField/FormField';
 import Button from '../../components/common/Button/Button';
@@ -15,6 +15,7 @@ import styles from './LoginPage.module.css';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, loading, error, clearError, isAuthenticated } = useAuth();
 
   const [credentials, setCredentials] = useState<LoginCredentials>({
@@ -26,13 +27,22 @@ export const LoginPage = () => {
     useState<ValidationErrors>({});
 
   const [showPassword, setShowPassword] = useState(false);
+  const signupMessage =
+    (location.state as { signupMessage?: string } | null)?.signupMessage ?? null;
 
   // Redirection si déjà authentifié
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard');
+      navigate('/contact');
     }
   }, [isAuthenticated, navigate]);
+
+  useEffect(() => {
+    const state = location.state as { signupMessage?: string } | null;
+    if (state?.signupMessage) {
+      navigate('/login', { replace: true, state: null });
+    }
+  }, [location.state, navigate]);
 
   /**
    * Gère les changements de valeur des champs
@@ -94,7 +104,7 @@ export const LoginPage = () => {
     const result = await login(credentials);
 
     if (result.success) {
-      navigate('/dashboard');
+      navigate('/contact');
     }
   };
 
@@ -114,6 +124,8 @@ export const LoginPage = () => {
             Accédez à votre espace personnel
           </p>
         </div>
+
+        {signupMessage && <Alert type="success" message={signupMessage} />}
 
         {error && (
           <Alert

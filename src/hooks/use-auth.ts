@@ -42,11 +42,13 @@ export const useAuth = () => {
     try {
       const response = await loginUser(credentials);
 
-      if (response.success && response.user && response.token) {
+      const token = response.accessToken ?? response.token;
+
+      if (response.success && response.user && token) {
         setAuthState({
           isAuthenticated: true,
           user: response.user,
-          token: response.token,
+          token,
           loading: false,
           error: null,
         });

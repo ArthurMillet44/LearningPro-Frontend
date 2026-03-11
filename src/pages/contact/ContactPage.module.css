@@ -3,26 +3,11 @@
  * Les styles header/section sont maintenant gérés par les composants PageHeader et ContentSection
  */
 
-/* Contenu principal */
-.layout {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.infoPanel {
-  min-width: 0;
-}
-
-.infoSection article {
-  border-left: 4px solid var(--primary);
-  padding-left: 1.5rem;
-}
-
 /* Conteneur du formulaire */
 .formCard {
-  background-color: #ffffff;
+  background-color: var(--bg-light);
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   border-radius: 12px;
 }
 
@@ -30,12 +15,20 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Empêcher le débordement des champs de formulaire */
+.form textarea {
+  resize: vertical;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Erreur générale */
 .generalError {
   padding: 1rem;
-  background-color: #fff5f5;
+  background-color: var(--bg-light);
   border-left: 4px solid #e74c3c;
   color: #e74c3c;
   border-radius: var(--border-radius);
@@ -85,10 +78,6 @@
   line-height: 1.6;
 }
 
-.infoSection > :global(article):last-child {
-    padding: 32px;
-  }
-
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -100,21 +89,8 @@
   }
 }
 
-/* Responsive - Tablette */
-@media (max-width: 1024px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 /* Responsive - Mobile */
 @media (max-width: 768px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
   .successMessage {
     padding: 2rem 1rem;
   }
@@ -141,18 +117,6 @@
   /* Carte du formulaire */
   .formCard {
     background-color: var(--bg-light-dark);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .infoSection {
-    background-color: var(--bg-dark-blue);
-  }
-
-
-  .infoSection > :global(article):last-child {
-    border-bottom: white 1px solid;
   }
 }

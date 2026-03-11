@@ -2,7 +2,12 @@
  * Utilitaires de validation pour le formulaire de connexion
  */
 
-import type { ValidationErrors, LoginCredentials } from '../types/auth';
+import type {
+  ValidationErrors,
+  LoginCredentials,
+  SignupData,
+  SignupValidationErrors,
+} from '../types/auth';
 
 /**
  * Valide le format d'un email
@@ -44,8 +49,49 @@ export const validateLoginForm = (credentials: LoginCredentials): ValidationErro
 };
 
 /**
+ * Valide les champs du formulaire d'inscription
+ */
+export const validateSignupForm = (data: SignupData): SignupValidationErrors => {
+  const errors: SignupValidationErrors = {};
+
+  if (!data.firstName) {
+    errors.firstName = 'Le prénom est requis';
+  }
+
+  if (!data.lastName) {
+    errors.lastName = 'Le nom est requis';
+  }
+
+  if (!data.email) {
+    errors.email = 'L\'email est requis';
+  } else if (!isValidEmail(data.email)) {
+    errors.email = 'Format d\'email invalide';
+  }
+
+  if (!data.password) {
+    errors.password = 'Le mot de passe est requis';
+  } else if (!isValidPassword(data.password)) {
+    errors.password = 'Le mot de passe doit contenir au moins 8 caractères';
+  }
+
+  if (!data.confirmPassword) {
+    errors.confirmPassword = 'La confirmation du mot de passe est requise';
+  } else if (data.password && data.confirmPassword !== data.password) {
+    errors.confirmPassword = 'Les mots de passe ne correspondent pas';
+  }
+
+  if (!data.acceptTerms) {
+    errors.acceptTerms = 'Vous devez accepter les conditions pour continuer';
+  }
+
+  return errors;
+};
+
+/**
  * Vérifie si le formulaire a des erreurs
  */
-export const hasValidationErrors = (errors: ValidationErrors): boolean => {
-  return Object.keys(errors).length > 0;
+export const hasValidationErrors = (
+  errors: Record<string, string | undefined>
+): boolean => {
+  return Object.values(errors).some(error => Boolean(error));
 };
