@@ -7,16 +7,12 @@ import { useContactForm } from "../../hooks/useContactForm";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
 import ContentSection from "../../components/common/ContentSection/ContentSection";
 import Article from "../../components/common/Article/Article";
-import Subsection from "../../components/common/Subsection/Subsection";
 import Paragraph from "../../components/common/Paragraph/Paragraph";
 import FormField from "../../components/common/FormField/FormField";
 import SelectField from "../../components/common/SelectField/SelectField";
 import Button from "../../components/common/Button/Button";
 import FormRow from "../../components/common/FormRow/FormRow";
 import ButtonGroup from "../../components/common/ButtonGroup/ButtonGroup";
-import List from "../../components/common/List/List";
-import ExternalLink from "../../components/common/ExternalLink/ExternalLink";
-import { CheckboxField } from "../../components/common/CheckboxField/CheckboxField";
 import { CONTACT_SUBJECTS } from "../../utils/contact-constants";
 import styles from "./ContactPage.module.css";
 
@@ -27,7 +23,6 @@ const ContactPage: FC = () => {
     isLoading,
     isSubmitted,
     handleChange,
-    handleCheckboxChange,
     handleSubmit,
   } = useContactForm();
 
@@ -40,13 +35,12 @@ const ContactPage: FC = () => {
       />
 
       {/* Contenu principal avec composant réutilisable */}
-      <ContentSection maxWidth="wide" className={styles.contactPage}>
-        <section className={styles.layout}>
-          <Article title="Formulaire de contact" className={styles.formCard}>
-            <Paragraph className={styles.disclaimer}>
-              Les champs marqués d&apos;un{" "}
-              <span className={styles.required}>*</span> sont obligatoires.
-            </Paragraph>
+      <ContentSection maxWidth="medium" className={styles.contactPage}>
+        <Article title="Formulaire de contact" className={styles.formCard}>
+          <Paragraph className={styles.disclaimer}>
+            Les champs marqués d&apos;un{" "}
+            <span className={styles.required}>*</span> sont obligatoires.
+          </Paragraph>
             {isSubmitted ? (
               <section className={styles.successMessage}>
                 <Paragraph className={styles.successTitle}>
@@ -126,7 +120,7 @@ const ContactPage: FC = () => {
                 {/* Entreprise et Fonction */}
                 <FormRow>
                   <FormField
-                    label="Entreprise"
+                    label="Entreprise (optionnel)"
                     name="company"
                     placeholder="Nom de votre entreprise"
                     value={formData.company ?? ""}
@@ -134,7 +128,7 @@ const ContactPage: FC = () => {
                     error={errors.company}
                   />
                   <FormField
-                    label="Fonction"
+                    label="Fonction (optionnel)"
                     name="jobTitle"
                     placeholder="Votre fonction"
                     value={formData.jobTitle ?? ""}
@@ -157,15 +151,9 @@ const ContactPage: FC = () => {
                 />
 
                 {/* Acceptation des conditions */}
-                <CheckboxField
-                  name="acceptTerms"
-                  checked={formData.acceptTerms}
-                  onChange={handleCheckboxChange}
-                  label={
-                    "J'accepte que mes données soient traitées conformément à la politique de confidentialité de LearningPro"
-                  }
-                  error={errors.acceptTerms}
-                />
+                <Paragraph>
+                  En soumettant ce formulaire, vous acceptez que les informations recueillies soient utilisées afin de traiter votre demande de contact et ne soient pas utilisées à d'autres fins.
+                </Paragraph>
 
                 {/* Boutons */}
                 <ButtonGroup>
@@ -175,58 +163,12 @@ const ContactPage: FC = () => {
                     size="large"
                     isLoading={isLoading}
                   >
-                    Envoyer votre demande
+                    Envoyer votre message
                   </Button>
                 </ButtonGroup>
               </form>
             )}
           </Article>
-
-          {/* Colonne 2 : Informations de contact */}
-          <div className={styles.infoSection}>
-            <Article title="Informations de contact" className={styles.formCard}>
-              <Subsection title="Adresse">
-                <List
-                  items={["Learning Pro", "Dreux (28)", "France"]}
-                  className={styles.list}
-                />
-              </Subsection>
-
-              <Subsection title="Téléphone">
-                <Paragraph>
-                  <ExternalLink href="tel:+33123456789" variant="phone">
-                    +33 1 23 45 67 89
-                  </ExternalLink>
-                </Paragraph>
-              </Subsection>
-
-              <Subsection title="Email">
-                <Paragraph>
-                  <ExternalLink
-                    href="mailto:contact@learning-pro.com"
-                    variant="email"
-                  >
-                    contact@learning-pro.com
-                  </ExternalLink>
-                </Paragraph>
-              </Subsection>
-
-              <Subsection title="Horaires">
-                <List
-                  items={["Lundi - Vendredi", "9h00 - 18h00"]}
-                  className={styles.list}
-                />
-              </Subsection>
-            </Article>
-            <Article title="Besoin d'aide rapide ?" className={styles.formCard}>
-              <Paragraph>
-                Consultez notre page <strong>FAQ</strong> ou notre{" "}
-                <strong>base de connaissances</strong> pour des réponses
-                immédiates.
-              </Paragraph>
-            </Article>
-          </div>
-        </section>
       </ContentSection>
     </div>
   );

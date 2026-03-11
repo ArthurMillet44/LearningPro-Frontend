@@ -8,6 +8,7 @@ import CgvPage from "../../../pages/cgv/CgvPage";
 import { CguPage } from "../../../pages/cgu/CguPage";
 import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
+import { SignupPage } from '../../../pages/signup/SignupPage';
 
 import PolitiqueConfidentialite from "../../../pages/politique-confidentialite/PolitiqueConfidentialite";
 import VerifyEmailPending from "../../../pages/verify-email-pending/VerifyEmailPending";
@@ -66,6 +67,9 @@ const HomePage: FC = () => {
         <a href="/email-verification?token=demo">Vérif Email (Succès)</a>
         {" | "}
         <a href="/verify-email-test">Test Redirection Vérif Email</a>
+        {" | "}
+        <a href="/signup">Inscription</a>
+
       </nav>
     </main>
   );
@@ -93,6 +97,7 @@ export const App: FC = () => {
         <Route path="/verify-email" element={<VerifyEmailPendingPage />} />
         <Route path="/verify-email-test" element={<VerifyEmailTestPage />} />
         <Route path="/email-verification" element={<EmailVerification />} />
+        <Route path="/signup" element={<SignupPage />}/>
       </Routes>
     </Router>
   );

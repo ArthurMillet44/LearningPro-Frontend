@@ -3,29 +3,50 @@
  * Gère les appels API pour l'authentification
  */
 
-import type { LoginCredentials, LoginResponse, User } from '../types/auth';
+import type {
+  LoginCredentials,
+  LoginResponse,
+  SignupData,
+  SignupResponse,
+  User,
+} from '../types/auth';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
 
 /**
  * Stocke le token JWT dans le localStorage
  */
+const AUTH_TOKEN_KEY = 'auth_token';
+const AUTH_REFRESH_TOKEN_KEY = 'refresh_token';
+
 export const storeAuthToken = (token: string): void => {
-  localStorage.setItem('auth_token', token);
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+};
+
+export const storeRefreshToken = (token: string): void => {
+  localStorage.setItem(AUTH_REFRESH_TOKEN_KEY, token);
 };
 
 /**
  * Récupère le token JWT depuis le localStorage
  */
 export const getAuthToken = (): string | null => {
-  return localStorage.getItem('auth_token');
+  return localStorage.getItem(AUTH_TOKEN_KEY);
+};
+
+export const getRefreshToken = (): string | null => {
+  return localStorage.getItem(AUTH_REFRESH_TOKEN_KEY);
 };
 
 /**
  * Supprime le token JWT du localStorage
  */
 export const removeAuthToken = (): void => {
-  localStorage.removeItem('auth_token');
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+};
+
+export const removeRefreshToken = (): void => {
+  localStorage.removeItem(AUTH_REFRESH_TOKEN_KEY);
 };
 
 /**
@@ -55,6 +76,31 @@ export const removeUserData = (): void => {
  * @param credentials - Identifiants de connexion
  * @returns Réponse du serveur
  */
+type RawUser = {
+  userId?: string;
+  id?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  role?: string;
+  phone?: string;
+  address?: string;
+  avatar?: string;
+  createdAt?: string;
+};
+
+const normalizeUser = (rawUser: RawUser): User => ({
+  id: rawUser.userId ?? rawUser.id ?? '',
+  email: rawUser.email ?? '',
+  firstName: rawUser.firstName ?? '',
+  lastName: rawUser.lastName ?? '',
+  role: rawUser.role ?? '',
+  phone: rawUser.phone,
+  address: rawUser.address,
+  avatar: rawUser.avatar,
+  createdAt: rawUser.createdAt,
+});
+
 export const loginUser = async (credentials: LoginCredentials): Promise<LoginResponse> => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
@@ -76,20 +122,78 @@ export const loginUser = async (credentials: LoginCredentials): Promise<LoginRes
     const data = await response.json();
 
     // Stocke le token et les données utilisateur
-    if (data.token) {
-      storeAuthToken(data.token);
+    const accessToken = data.accessToken ?? data.token;
+    const refreshToken = data.refreshToken;
+
+    if (accessToken) {
+      storeAuthToken(accessToken);
     }
-    if (data.user) {
-      storeUserData(data.user);
+    const normalizedUser = data.user ? normalizeUser(data.user) : undefined;
+    if (normalizedUser) {
+      storeUserData(normalizedUser);
+    }
+
+    if (refreshToken) {
+      storeRefreshToken(refreshToken);
     }
 
     return {
       success: true,
-      token: data.token,
-      user: data.user,
+      message: data.message,
+      token: accessToken,
+      accessToken,
+      refreshToken,
+      user: normalizedUser,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Erreur lors de la connexion';
+    return {
+      success: false,
+      message,
+    };
+  }
+};
+
+/**
+ * Inscrit un utilisateur
+ * @param data - Données d'inscription
+ * @returns Réponse du serveur
+ */
+export const registerUser = async (data: SignupData): Promise<SignupResponse> => {
+  try {
+    const payload = {
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      password: data.password,
+      phone: null as string | null,
+      address: null as string | null,
+    };
+
+    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const responseBody = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: responseBody.message || `Erreur HTTP: ${response.status}`,
+      };
+    }
+
+    return {
+      success: Boolean(responseBody.success),
+      message: responseBody.message,
+    };
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Erreur lors de l'inscription";
     return {
       success: false,
       message,
@@ -118,6 +222,7 @@ export const logoutUser = async (): Promise<void> => {
   } finally {
     // Nettoie toujours le localStorage
     removeAuthToken();
+    removeRefreshToken();
     removeUserData();
   }
 };

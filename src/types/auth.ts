@@ -8,10 +8,27 @@ export interface LoginCredentials {
   password: string;
 }
 
+export interface SignupData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  acceptTerms: boolean;
+  newsletterOptIn: boolean;
+}
+
 export interface LoginResponse {
   success: boolean;
   token?: string;
+  accessToken?: string;
+  refreshToken?: string;
   user?: User;
+  message?: string;
+}
+
+export interface SignupResponse {
+  success: boolean;
   message?: string;
 }
 
@@ -20,8 +37,11 @@ export interface User {
   email: string;
   firstName: string;
   lastName: string;
-  role: 'student' | 'instructor' | 'admin';
+  role: string;
+  phone?: string;
+  address?: string;
   avatar?: string;
+  createdAt?: string;
 }
 
 export interface AuthState {
@@ -33,7 +53,19 @@ export interface AuthState {
 }
 
 export interface ValidationErrors {
+  [key: string]: string | undefined;
   email?: string;
   password?: string;
+  general?: string;
+}
+
+export interface SignupValidationErrors {
+  [key: string]: string | undefined;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+  acceptTerms?: string;
   general?: string;
 }

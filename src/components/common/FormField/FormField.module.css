@@ -34,6 +34,29 @@
     box-shadow var(--transition);
   background-color: #ffffff;
   color: var(--text-dark);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inputWithEndAdornment {
+  padding-right: 3rem;
+}
+
+.endAdornment {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .input:focus {

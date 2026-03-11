@@ -1,0 +1,219 @@
+/**
+ * Styles pour la page d'inscription
+ * Design aligné avec la page de connexion
+ */
+
+.signup-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: var(--bg-light);
+  padding: 3rem 3rem 5rem;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 550px;
+  background-color: var(--bg-light);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  padding: 2rem;
+  padding-left: 4em;
+  padding-right: 4rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.signup-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.signup-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+  margin: 0;
+  font-weight: 400;
+}
+
+.signup-form {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Wrapper pour le champ mot de passe avec toggle */
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper input {
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  border-radius: 4px;
+}
+
+.password-toggle:hover {
+  opacity: 1;
+  background-color: rgba(55, 172, 212, 0.05);
+}
+
+.password-toggle:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.password-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-gray);
+}
+
+.inline-link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
+}
+
+.signup-footer {
+  text-align: center;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--bg-light);
+}
+
+.login-prompt {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  margin: 0;
+  font-weight: 400;
+}
+
+.login-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  margin-left: 0.3rem;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.signup-footer {
+    border-top-color: var(--bg-light-dark);
+  }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .signup-page {
+    padding: 1.5rem 1rem;
+    align-items: flex-start;
+  }
+
+  .signup-container {
+    max-width: 100%;
+    padding: 1.8rem;
+  }
+
+  .signup-title {
+    font-size: 1.45rem;
+  }
+
+  .signup-header {
+    margin-bottom: 1.4rem;
+  }
+
+  .signup-form {
+    gap: 1rem;
+  }
+
+}
+
+@media (max-height: 740px) {
+  .signup-page {
+    align-items: flex-start;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+
+  .signup-page {
+    background-color: var(--bg-dark-blue);
+  }
+
+  .signup-container {
+    background-color: var(--bg-light-dark);
+    color: var(--bg-light-silver);
+  }
+
+  .signup-title {
+    color: var(--bg-light-silver);
+  }
+
+  .signup-subtitle,
+  .login-prompt,
+  .password-hint {
+    color: var(--bg-light-silver);
+  }
+
+  .signup-footer {
+    border-top-color: var(--bg-light-silver);
+  }
+
+  .login-link {
+    color: var(--text-light-blue);
+  }
+
+  .inline-link {
+    color: var(--text-light-blue);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup-container {
+    animation: none;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
