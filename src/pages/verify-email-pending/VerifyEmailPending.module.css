@@ -34,10 +34,23 @@
 
 .resendButton {
   width: 100%;
+  color: var(--text-light);
   max-width: 250px;
 }
 
 .resendButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Accessibilité  mode sombre*/
+@media (prefers-color-scheme: dark) {
+  .emailDisplay {
+    background-color: var(--bg-light-dark);
+  }
+
+  .resendSection {
+    background-color: var(--bg-light-dark);
+    border: 1px solid #444;
+  }
 }

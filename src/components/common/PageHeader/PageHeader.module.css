@@ -4,7 +4,7 @@
  */
 
 .header {
-  background: linear-gradient(135deg, var(--primary) 0%, #2ba3c7 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #286c85 100%);
   color: var(--text-light);
   padding: 4rem 1rem 3rem;
   text-align: center;

@@ -8,6 +8,7 @@
   padding: 1.5rem;
   border-radius: var(--border-radius);
   align-items: flex-start;
+  margin-bottom: 1.5rem;
 }
 
 .icon {
@@ -53,5 +54,16 @@
 
   .icon {
     font-size: 1.25rem;
+  }
+}
+
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .infoBox {
+    background-color: var(--bg-light-dark);
+  }
+
+  .success {
+    color: var(--text-light);
   }
 }

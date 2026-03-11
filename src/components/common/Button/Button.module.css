@@ -9,7 +9,7 @@
   gap: 0.5rem;
   border: none;
   border-radius: var(--border-radius);
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 2.5vw, 1rem); /* Taille adaptative */
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
@@ -24,7 +24,7 @@
 }
 
 .primary:hover:not(:disabled) {
-  background-color: #2ba3c7;
+  background-color: #031d25;
   box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
 }
 
@@ -48,18 +48,18 @@
 
 /* Tailles */
 .small {
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
+  padding: clamp(0.4rem, 1.5vw, 0.5rem) clamp(0.8rem, 2.5vw, 1rem); /* Padding adaptatif */
+  font-size: clamp(0.8rem, 2vw, 0.875rem); /* Taille adaptative */
 }
 
 .medium {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  padding: clamp(0.6rem, 2vw, 0.75rem) clamp(1.2rem, 3vw, 1.5rem); /* Padding adaptatif */
+  font-size: clamp(0.9rem, 2.5vw, 1rem); /* Taille adaptative */
 }
 
 .large {
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
+  padding: clamp(0.8rem, 2.5vw, 1rem) clamp(1.5rem, 4vw, 2rem); /* Padding adaptatif */
+  font-size: clamp(1rem, 3vw, 1.1rem); /* Taille adaptative */
 }
 
 /* État désactivé */
@@ -94,10 +94,55 @@
   }
 }
 
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .primary {
+    background-color: var(--bg-dark-blue);
+    color: var(--text-light);
+  }
+
+  .primary:hover:not(:disabled) {
+    background-color: var(--bg-dark-blue);
+    box-shadow: 0 4px 12px rgba(48, 166, 209, 0.4);
+  }
+
+  .primary:active:not(:disabled) {
+    background-color: #194353;
+  }
+
+  .secondary {
+    background-color: var(--accent-warm);
+    color: var(--text-light);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background-color: #3d7a8e;
+    box-shadow: 0 4px 12px rgba(47, 100, 117, 0.4);
+  }
+
+  .secondary:active:not(:disabled) {
+    background-color: #2a5a6a;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
+  .button {
+    font-size: 0.85rem; /* Taille de base plus petite */
+  }
+
+  .small {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .medium {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
   .large {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
   }
 }

@@ -1,3 +1,9 @@
 /**
  Style de la page de vérification d'email.
  */
+
+ @media (prefers-color-scheme: dark) {
+    .loginButton {
+      background-color: var(--bg-light-dark);
+    }
+  }

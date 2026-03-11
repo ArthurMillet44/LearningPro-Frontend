@@ -15,9 +15,15 @@
   min-width: 0;
 }
 
+.infoSection article {
+  border-left: 4px solid var(--primary);
+  padding-left: 1.5rem;
+}
+
 /* Conteneur du formulaire */
 .formCard {
   background-color: #ffffff;
+  border-radius: 12px;
 }
 
 .form {
@@ -25,7 +31,6 @@
   flex-direction: column;
   gap: 1.5rem;
 }
-
 
 /* Erreur générale */
 .generalError {
@@ -38,12 +43,13 @@
   font-weight: 500;
 }
 
-
 .disclaimer {
   font-size: 0.85rem;
   color: #666;
-  text-align: center;
-  margin-top: 1.5rem;
+  text-align: left;
+  margin-top: -1rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
 }
 
 .required {
@@ -79,6 +85,10 @@
   line-height: 1.6;
 }
 
+.infoSection > :global(article):last-child {
+    padding: 32px;
+  }
+
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -105,7 +115,6 @@
     gap: 2rem;
   }
 
-
   .successMessage {
     padding: 2rem 1rem;
   }
@@ -121,8 +130,29 @@
 
 /* Responsive - Petit mobile */
 @media (max-width: 480px) {
-
   .form {
     gap: 1rem;
+  }
+}
+
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+
+  /* Carte du formulaire */
+  .formCard {
+    background-color: var(--bg-light-dark);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .infoSection {
+    background-color: var(--bg-dark-blue);
+  }
+
+
+  .infoSection > :global(article):last-child {
+    border-bottom: white 1px solid;
   }
 }
