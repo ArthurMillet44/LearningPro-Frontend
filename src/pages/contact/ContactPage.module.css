@@ -85,6 +85,10 @@
   line-height: 1.6;
 }
 
+.infoSection > :global(article):last-child {
+    padding: 32px;
+  }
+
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -150,6 +154,5 @@
 
   .infoSection > :global(article):last-child {
     border-bottom: white 1px solid;
-    padding: 32px;
   }
 }

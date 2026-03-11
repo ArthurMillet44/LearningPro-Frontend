@@ -34,6 +34,7 @@
 
 .resendButton {
   width: 100%;
+  color: var(--text-light);
   max-width: 250px;
 }
 
