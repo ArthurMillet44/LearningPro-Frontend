@@ -114,6 +114,8 @@ export const App: FC = () => {
 				<Route path="/login" element={<LoginPage/>}/>
 				<Route path="/forgot-password" element={<ForgotPasswordPage/>}/>
 				<Route path="/reset-password" element={<ResetPasswordPage/>}/>
+				<Route path="/forgot-password" element={<ForgotPasswordPage/>}/>
+				<Route path="/reset-password" element={<ResetPasswordPage/>}/>
 				<Route path="/verify-email" element={<VerifyEmailPendingPage/>}/>
 				<Route path="/verify-email-test" element={<VerifyEmailTestPage/>}/>
 				<Route path="/email-verification" element={<EmailVerification/>}/>
