@@ -23,10 +23,6 @@ Bienvenue ! Ce fichier vous guide vers tous les documents selon **votre rôle**.
 ### 👔 Responsable Projet / PM
 1. **Cahier des charges** → [`cahier-des-charges.md`](cahier-des-charges.md)
 
-### 🧪 QA / Testeur
-1. **Architecture** → [`technical/architecture.md`](technical/architecture.md)
-2. **Tests API** → [`guides/test-resend-email.md`](guides/test-resend-email.md)
-
 ---
 
 ## 📖 Par Sujet
@@ -49,9 +45,6 @@ Bienvenue ! Ce fichier vous guide vers tous les documents selon **votre rôle**.
 ### 📋 Processus & Workflows
 - [`guides/dev-setup.md`](guides/dev-setup.md) – Installation environnement dev
 - [`guides/dev-workflow.md`](guides/dev-workflow.md) – Branches Git, commits, PR
-- [`guides/test-resend-email.md`](guides/test-resend-email.md) – Tests API email
-- [`features/contact-page.md`](features/contact-page.md) – Guide page de contact
-- [`features/cgv-page.md`](features/cgv-page.md) – Guide page CGV
 
 ---
 
