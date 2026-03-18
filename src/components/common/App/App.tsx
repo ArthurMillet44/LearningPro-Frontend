@@ -15,7 +15,8 @@ import VerifyEmailPending from "../../../pages/verify-email-pending/VerifyEmailP
 import EmailVerification from "../../../pages/email-verification/EmailVerification";
 import { useVerifyEmail } from "../../../hooks/useVerifyEmail";
 import Navbar from "../Navbar/Navbar";
-
+import { useAuth } from "../../../hooks/use-auth.ts";
+import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
 /**
  * Composant wrapper pour VerifyEmailPending avec logique de resend email
  */
@@ -45,6 +46,7 @@ const VerifyEmailTestPage: FC = () => {
  * Composant HomePage avec liens de test
  */
 const HomePage: FC = () => {
+  const {isAuthenticated} = useAuth();
   return (
     <main>
       <h1>LearningPro</h1>
@@ -62,7 +64,11 @@ const HomePage: FC = () => {
         {" | "}
         <a href="/politique-confidentialite">Politiques de confidentialités</a>
         {" | "}
-        <a href="/login">Login</a>
+        {isAuthenticated ? (
+            <a href={"/logout"}>Logout</a>
+        ) : (
+            <a href={"/login"}>Login</a>
+        )}
         {" | "}
         <a href="/email-verification?token=demo">Vérif Email (Succès)</a>
         {" | "}
@@ -98,6 +104,7 @@ export const App: FC = () => {
         <Route path="/verify-email-test" element={<VerifyEmailTestPage />} />
         <Route path="/email-verification" element={<EmailVerification />} />
         <Route path="/signup" element={<SignupPage />}/>
+        <Route path="/logout" element={<HandleLogout />}/>
       </Routes>
     </Router>
   );
