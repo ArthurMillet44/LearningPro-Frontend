@@ -9,7 +9,7 @@ import { CguPage } from "../../../pages/cgu/CguPage";
 import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
 import { SignupPage } from '../../../pages/signup/SignupPage';
-
+import FormationsPage from "../../../pages/formations/FormationsPage";
 import PolitiqueConfidentialite from "../../../pages/politique-confidentialite/PolitiqueConfidentialite";
 import VerifyEmailPending from "../../../pages/verify-email-pending/VerifyEmailPending";
 import EmailVerification from "../../../pages/email-verification/EmailVerification";
@@ -91,6 +91,7 @@ export const App: FC = () => {
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/formations" element={<FormationsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cgv" element={<CgvPage />} />
         <Route path="/cgu" element={<CguPage />} />
