@@ -24,7 +24,7 @@ Ce dossier contient tous les composants React réutilisables du projet.
 - 🔗 **Liens & Navigation** → [InternalLink](#internallink), [ExternalLink](#externallink), [Navbar](#navbar)
 - 🎛️ **Formulaires** → [Button](#button), [FormField](#formfield), [SelectField](#selectfield), [CheckboxField](#checkboxfield), [FormRow](#formrow), [ButtonGroup](#buttongroup)
 - 📋 **Listes Spécialisées** → [List](#list)
-- 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section)
+- 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section), [Card](#card), [Carousel](#carousel)
 
 ---
 
@@ -480,6 +480,92 @@ import Section from '@/components/common/Section/Section';
 - `icon` (string, optionnel) - Icône emoji
 - `variant` ('default' | 'highlight' | 'neutral', défaut: 'default') - Style
 - `className` (string, optionnel) - Classe CSS personnalisée
+
+---
+
+#### Card
+**Fichier** : `Card/Card.tsx`  
+**Usage** : Carte générique avec style moderne (élévation, hover, bordure arrondie)
+
+```typescript
+import Card from '@/components/common/Card/Card';
+
+// Card simple
+<Card>
+  <h3>Titre de la card</h3>
+  <p>Contenu de la card</p>
+</Card>
+
+// Card avec classe personnalisée
+<Card className={styles.customCard}>
+  <h3>Formation React</h3>
+  <p className={styles.price}>199€</p>
+</Card>
+
+// Card avec handler de clic
+<Card onClick={() => handleClick()}>
+  <h3>Clickable Card</h3>
+</Card>
+```
+
+**Props** :
+- `children` (ReactNode, requis) - Contenu de la card
+- `className` (string, optionnel) - Classe CSS personnalisée
+- `onClick` (() => void, optionnel) - Handler au clic
+- `style` (React.CSSProperties, optionnel) - Style inline personnalisé
+
+**Caractéristiques** :
+- Ombre portée avec effet hover
+- Bordure arrondie (8px)
+- Transition fluide (0.3s)
+- Au hover : élévation accrue + translation vers le haut
+
+---
+
+#### Carousel
+**Fichier** : `Carousel/Carousel.tsx`  
+**Usage** : Carousel 3D rotatif automatique avec effet cylindrique - Affiche tous les éléments simultanément en rotation continue
+
+```typescript
+import Carousel from '@/components/common/Carousel/Carousel';
+import Card from '@/components/common/Card/Card';
+
+// Exemple avec des formations
+const courseCards = courses.map(course => (
+  <Card key={course.id}>
+    <h3>{course.title}</h3>
+    <p>{course.price}€</p>
+  </Card>
+));
+
+<Carousel items={courseCards} />
+
+// Exemple avec des témoignages
+const testimonials = testimonialsList.map(item => (
+  <div key={item.id} className={styles.testimonial}>
+    <p>"{item.text}"</p>
+    <strong>{item.author}</strong>
+  </div>
+));
+
+<Carousel items={testimonials} />
+```
+
+**Props** :
+- `items` (ReactNode[], requis) - Tableau d'éléments React à afficher (tous affichés simultanément)
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+**Caractéristiques** :
+- ✨ **Rotation 3D automatique** : Effet cylindrique élégant avec rotation continue
+- 🎨 **Couleurs Learning Pro** : Cycle automatique entre les 3 couleurs de la charte (#37ACD4, #FDCB58, #F78CA0)
+- ⏸️ **Pause au survol** : Animation se met en pause pour faciliter la lecture
+- 📱 **Responsive** : Adapté automatiquement (desktop: 280×320px, mobile: 160×200px)
+- 🔄 **Dynamique** : S'adapte au nombre d'éléments (recommandé : 3-20)
+- 🚀 **Performance** : Animation GPU-accelerated (CSS transform 3D)
+
+**Note** : Version 2.0 - Refonte complète du carousel en 3D rotatif. L'ancien système avec pagination par flèches a été remplacé.
+
+**Documentation complète** : `Carousel/README.md`
 
 ---
 
