@@ -21,18 +21,11 @@
   transform: translateY(-2px);
 }
 
-/* Icône de la formation */
-.courseIcon {
-  font-size: 2rem;
-  margin: 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-/* Titre */
 .courseTitle {
   color: var(--primary);
   font-size: 1.3rem;
   margin: 0;
+  margin-top: 35%;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -40,7 +33,6 @@
   transform: translateZ(0);
 }
 
-/* Description fixe */
 .courseDescription {
   color: var(--text-gray);
   font-size: 0.8rem;
@@ -50,7 +42,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;  transform: translateZ(0);}
+  text-align: center;
+  transform: translateZ(0);
+}
 
 .ctaArrow {
   font-size: 1.2rem;
@@ -65,7 +59,7 @@
   }
 }
 
-/* Responsive pour les petites cartes sur mobile */
+/* Responsive - Tablette et mobile */
 @media (max-width: 768px) {
   .courseCard {
     padding: 1.5rem 1rem;
@@ -78,16 +72,11 @@
     padding: 1.25rem 0.75rem;
     gap: 1rem;
   }
-  
-  .courseIcon {
-    font-size: 1.75rem;
-    margin: 0;
-  }
-  
+
   .courseTitle {
     font-size: 1.2rem;
   }
-  
+
   .courseDescription {
     font-size: 0.85rem;
   }

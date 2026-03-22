@@ -22,7 +22,6 @@
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Badge Premium en coin supérieur gauche */
 .premiumBadge {
   position: absolute;
   overflow: hidden;
@@ -41,7 +40,12 @@
   position: absolute;
   width: 150%;
   height: 40px;
-  background-image: linear-gradient(45deg, #ff6547 0%, #ffb144 51%, #ff7053 100%);
+  background-image: linear-gradient(
+    45deg,
+    #ff6547 0%,
+    #ffb144 51%,
+    #ff7053 100%
+  );
   transform: rotate(-45deg) translateY(-20px);
   display: flex;
   align-items: center;
@@ -55,7 +59,7 @@
 }
 
 .premiumBadge::after {
-  content: '';
+  content: "";
   position: absolute;
   width: 10px;
   bottom: 0;
@@ -63,9 +67,13 @@
   height: 10px;
   z-index: -1;
   box-shadow: 140px -140px #cc3f47;
-  background-image: linear-gradient(45deg, #FF512F 0%, #F09819 51%, #FF512F 100%);
+  background-image: linear-gradient(
+    45deg,
+    #ff512f 0%,
+    #f09819 51%,
+    #ff512f 100%
+  );
 }
-
 
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
@@ -74,7 +82,7 @@
     border: 1px solid var(--border-dark);
     box-shadow: none;
   }
-  
+
   .card:hover {
     box-shadow: var(--shadow-card-hover-dark);
   }
