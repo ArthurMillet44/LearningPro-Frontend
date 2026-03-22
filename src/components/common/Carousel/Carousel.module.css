@@ -1,0 +1,293 @@
+/**
+ * Styles pour le composant Carousel 3D rotatif
+ */
+
+.wrapper {
+  width: 100%;
+  min-height: 600px;
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+.inner {
+  /* Dimensions des cartes - Réduites pour un affichage plus compact */
+  --w: 200px;
+  --h: 260px;
+  
+  /* Calcul de la profondeur du cylindre 3D en fonction des dimensions */
+  --translateZ: calc((var(--w) + var(--h)) * 0.6);
+  
+  /* Inclinaison légère pour un meilleur effet visuel */
+  --rotateX: -10deg;
+  
+  /* Perspective pour l'effet 3D */
+  --perspective: 1500px;
+  
+  /* Rotation contrôlée manuellement */
+  --rotation: 0deg;
+  
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  top: 25%;
+  left: 50%;
+  z-index: 2;
+  transform-style: preserve-3d;
+  
+  /* Transform avec rotation contrôlée + transition fluide */
+  transform: translate(-50%, -50%) 
+             perspective(var(--perspective)) 
+             rotateX(var(--rotateX)) 
+             rotateY(var(--rotation));
+  
+  transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/**
+ * Boutons de contrôle du carousel
+ * Design simple avec cercle et flèche
+ */
+.controlButton {
+  position: absolute;
+  top: 25%;
+  transform: translateY(-50%);
+  z-index: 10;
+  
+  /* Style du bouton */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  background: var(--primary, #37ACD4);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 300;
+  padding: 0;
+  
+  /* Ombre */
+  box-shadow: var(--shadow-button);
+  
+  /* Transition */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.controlPrev {
+  left: 5%;
+}
+
+.controlNext {
+  right: 5%;
+}
+
+/* Effet au survol */
+.controlButton:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* État actif (clic) */
+.controlButton:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/**
+ * Wrapper de chaque carte dans le carousel 3D
+ * Positionné sur le cylindre selon son index
+ */
+.cardWrapper {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: visible;
+  
+  /* Positionnement sur le cylindre : rotation + translation */
+  transform: rotateY(calc((360deg / var(--quantity)) * var(--index)))
+             translateZ(var(--translateZ));
+  
+  /* Préservation de la 3D pour les enfants */
+  transform-style: preserve-3d;
+}
+
+/**
+ * Contenu de la carte avec fond blanc et box shadow prononcée
+ */
+.cardContent {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  
+  /* Centrage du contenu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Fond blanc pur */
+  background: #ffffff;
+  
+  /* Box shadow prononcée pour la profondeur */
+  box-shadow: var(--shadow-carousel-card);
+  
+  transform: translateZ(0);
+  will-change: transform;
+  
+  transition: all 0.3s ease;
+}
+
+.cardContent:hover {
+  /* Box shadow encore plus prononcée au survol */
+  box-shadow: var(--shadow-carousel-card-hover);
+}
+
+/* Dark mode - Box shadow blanche légèrement plus prononcée */
+@media (prefers-color-scheme: dark) {
+  .cardContent {
+    background: var(--bg-dark, #1a1a1a);
+    box-shadow: none;
+  }
+  
+  .cardContent:hover {
+    box-shadow: var(--shadow-carousel-card-hover-dark);
+  }
+}
+
+/**
+ * Responsive Design
+ */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+  .wrapper {
+    min-height: 500px;
+    padding: 3rem 1.5rem;
+  }
+  
+  .inner {
+    --w: 200px;
+    --h: 240px;
+    --translateZ: calc((var(--w) + var(--h)) * 0.55);
+    --perspective: 1200px;
+  }
+  
+  .controlButton {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.4rem;
+  }
+  
+  .controlPrev {
+    left: 3%;
+  }
+  
+  .controlNext {
+    right: 3%;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 768px) {
+  .wrapper {
+    min-height: 450px;
+    padding: 2rem 1rem;
+  }
+  
+  .inner {
+    --w: 180px;
+    --h: 220px;
+    --translateZ: calc((var(--w) + var(--h)) * 0.5);
+    --perspective: 1000px;
+    --rotateX: -5deg;
+  }
+  
+  .controlButton {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.3rem;
+  }
+  
+  .controlPrev {
+    left: 1%;
+  }
+  
+  .controlNext {
+    right: 1%;
+  }
+}
+
+/* Petits écrans - Flèches en dessous */
+@media (max-width: 620px) {
+  .wrapper {
+    min-height: 400px;
+    padding: 2rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Boutons positionnés en bas */
+  .controlButton {
+    position: absolute;
+    top: 65%;
+    bottom: 0.5rem;
+    transform: none;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.4rem;
+  }
+  
+  .controlButton:hover {
+    transform: scale(1.1);
+  }
+  
+  .controlButton:active {
+    transform: scale(0.95);
+  }
+  
+  .controlPrev {
+    left: calc(50% - 4rem);
+  }
+  
+  .controlNext {
+    right: calc(50% - 4rem);
+  }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+  .wrapper {
+    min-height: 380px;
+    padding-bottom: 3rem;
+  }
+  
+  .inner {
+    --w: 160px;
+    --h: 200px;
+    --translateZ: calc((var(--w) + var(--h)) * 0.45);
+  }
+  
+  .controlButton {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.2rem;
+    bottom: 0.5rem;
+  }
+  
+  .controlPrev {
+    left: calc(50% - 3.5rem);
+  }
+  
+  .controlNext {
+    right: calc(50% - 3.5rem);
+  }
+}
