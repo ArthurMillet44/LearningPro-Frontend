@@ -6,12 +6,17 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding-top: 4rem; /* espace pour la barre de recherche */
 }
 
 .inner {
   position: relative;
-  width: 200px;
-  height: 280px;
+  width: 100%;
+  max-width: 980px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .controlButton {
@@ -70,6 +75,19 @@
     transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.5s ease;
   transform-origin: center center;
+}
+
+.searchBar {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+
+  width: 80%;
+  max-width: 600px;
+  font-size: 1rem;
+  outline: none;
 }
 
 .cardContent {
@@ -150,7 +168,6 @@
 @media (max-width: 480px) {
   .wrapper {
     padding-bottom: 3rem;
-    margin-top: -6rem;
   }
 
   .inner {
