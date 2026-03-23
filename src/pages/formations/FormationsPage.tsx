@@ -3,10 +3,12 @@
  */
 
 import type { FC } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCourses } from "../../hooks/useCourses";
 import PageHeader from "../../components/common/PageHeader/PageHeader";
 import ContentSection from "../../components/common/ContentSection/ContentSection";
 import Carousel from "../../components/common/Carousel/Carousel";
+import LoadingScreen from "../../components/common/LoadingScreen/LoadingScreen";
 import Card from "../../components/common/Card/Card";
 import styles from "./FormationsPage.module.css";
 
@@ -17,22 +19,21 @@ import styles from "./FormationsPage.module.css";
 const FormationsPage: FC = () => {
   const { courses, loading, error } = useCourses();
 
-  // Créer les cards de formations pour le carousel
-  const courseCards = courses.map((course) => (
-    <Card
-      key={course.moodleCourseId}
-      className={styles.courseCard}
-      showPremiumBadge={true}
-    >
-      {/* Titre */}
-      <h3 className={styles.courseTitle}>{course.title}</h3>
+  const navigate = useNavigate();
 
-      {/* Description fixe */}
-      <p className={styles.courseDescription}>
-        Développez vos compétences professionnelles
-      </p>
-    </Card>
-  ));
+  const courseCards = courses.map((course) => ({
+    title: course.title,
+    content: (
+      <Card
+        key={course.moodleCourseId}
+        className={styles.courseCard}
+        showPremiumBadge={true}
+        onClick={() => navigate(`/formations/${course.moodleCourseId}`)}
+      >
+        <h3 className={styles.courseTitle}>{course.title}</h3>
+      </Card>
+    ),
+  }));
 
   return (
     <div>
@@ -42,11 +43,7 @@ const FormationsPage: FC = () => {
       />
 
       <ContentSection maxWidth="wide">
-        {loading && (
-          <p style={{ textAlign: "center", fontSize: "1.2rem" }}>
-            Chargement des formations...
-          </p>
-        )}
+        {loading && <LoadingScreen text={"Chargement des formations..."} />}
 
         {error && (
           <p style={{ color: "red", textAlign: "center", fontSize: "1.2rem" }}>
