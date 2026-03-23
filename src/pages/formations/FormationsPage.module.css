@@ -25,24 +25,10 @@
   color: var(--primary);
   font-size: 1.3rem;
   margin: 0;
-  margin-top: 35%;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateZ(0);
-}
-
-.courseDescription {
-  color: var(--text-gray);
-  font-size: 0.8rem;
-  margin: 0;
-  margin-top: -1.2rem;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   transform: translateZ(0);
 }
 
