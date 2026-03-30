@@ -609,6 +609,8 @@ const testimonials = testimonialsList.map(item => (
 
 ---
 
+<<<<<<< HEAD
+
 ### 🪟 Modales
 
 #### ComingSoonModal
@@ -616,7 +618,7 @@ const testimonials = testimonialsList.map(item => (
 **Fichier** : `ComingSoonModal/ComingSoonModal.tsx`
 **Usage** : Modale informant l'utilisateur qu'une page est en cours de développement
 
-```typescript
+````typescript
 import ComingSoonModal from '@/components/common/ComingSoonModal/ComingSoonModal';
 
 // Usage minimal
@@ -641,9 +643,25 @@ const [isOpen, setIsOpen] = useState(false);
   pageName="Blog"
   message="Cette section est en cours de rédaction. Revenez bientôt !"
 />
-```
+=======
+#### TabPanel
+
+**Fichier** : `TabPanel/TabPanel.tsx`
+**Usage** : Panneau à onglets générique avec gestion d'état interne
+
+```typescript
+import TabPanel from '@/components/common/TabPanel/TabPanel';
+
+<TabPanel tabs={[
+  { label: "Objectifs", content: <p>Contenu des objectifs...</p> },
+  { label: "Prérequis", content: <p>Contenu des prérequis...</p> },
+]} />
+>>>>>>> d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+````
 
 **Props** :
+
+<<<<<<< HEAD
 
 - `isOpen` (boolean, requis) - Affiche ou masque la modale
 - `onClose` (() => void, requis) - Callback de fermeture
@@ -654,7 +672,17 @@ const [isOpen, setIsOpen] = useState(false);
 
 - Fermeture via le bouton "Retour", le clic sur l'overlay ou la touche `Escape`
 - Bloque le scroll de la page quand ouverte (`overflow: hidden`)
-- Animation d'entrée (fade + slide)
+- # Animation d'entrée (fade + slide)
+- `tabs` (Tab[], requis) - Liste des onglets `{ label: string, content: ReactNode }`
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+**Interface exportée** :
+
+```typescript
+import type { Tab } from "@/components/common/TabPanel/TabPanel";
+```
+
+> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
 
 ---
 
@@ -799,6 +827,8 @@ Avant de créer un composant :
 
 #### 📋 Listes Spécialisées (1 composant)
 
+<<<<<<< HEAD
+
 | Composant | Usage                         | Fichier         |
 | --------- | ----------------------------- | --------------- |
 | **List**  | Listes avec types spécialisés | `List/List.tsx` |
@@ -815,21 +845,51 @@ Avant de créer un composant :
 | ------------------- | --------------------------------------- | ------------------------------------- |
 | **ComingSoonModal** | Modale "page en cours de développement" | `ComingSoonModal/ComingSoonModal.tsx` |
 
+=======
+
+| Composant | Usage                         | Fichier         |
+| --------- | ----------------------------- | --------------- |
+| **List**  | Listes avec types spécialisés | `List/List.tsx` |
+
+#### 🔔 Conteneurs & Sections (5 composants)
+
+| Composant    | Usage                            | Fichier                 |
+| ------------ | -------------------------------- | ----------------------- |
+| **InfoBox**  | Boîte info/succès/erreur/warning | `InfoBox/InfoBox.tsx`   |
+| **Section**  | Conteneur générique de contenu   | `Section/Section.tsx`   |
+| **Card**     | Carte avec élévation et hover    | `Card/Card.tsx`         |
+| **Carousel** | Carousel 2D rotatif automatique  | `Carousel/Carousel.tsx` |
+| **TabPanel** | Panneau à onglets générique      | `TabPanel/TabPanel.tsx` |
+
+> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+
 ---
 
 ### 📈 Résumé Global
 
 **Total** : 18 composants réutilisables
 
-| Catégorie              | Nombre | Types                            |
+<<<<<<< HEAD
+| Catégorie | Nombre | Types |
 | ---------------------- | ------ | -------------------------------- |
-| 🎨 Structure de Page   | 2      | Header, Wrapper                  |
-| 📝 Contenu             | 4      | Titres, Paragraphes, Listes      |
-| 🔗 Navigation          | 3      | Liens internes, externes, Navbar |
-| 🎛️ Formulaires         | 6      | Inputs, Buttons, Wrappers        |
-| 📋 Listes Spécialisées | 1      | List (avec types spécialisés)    |
-| 🔔 Conteneurs          | 2      | InfoBox, Section                 |
-| 🪟 Modales             | 1      | ComingSoonModal                  |
+| 🎨 Structure de Page | 2 | Header, Wrapper |
+| 📝 Contenu | 4 | Titres, Paragraphes, Listes |
+| 🔗 Navigation | 3 | Liens internes, externes, Navbar |
+| 🎛️ Formulaires | 6 | Inputs, Buttons, Wrappers |
+| 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
+| 🔔 Conteneurs | 2 | InfoBox, Section |
+| 🪟 Modales | 1 | ComingSoonModal |
+=======
+| Catégorie | Nombre | Types |
+| ---------------------- | ------ | ------------------------------------------ |
+| 🎨 Structure de Page | 2 | Header, Wrapper |
+| 📝 Contenu | 4 | Titres, Paragraphes, Listes |
+| 🔗 Navigation | 3 | Liens internes, externes, Navbar |
+| 🎛️ Formulaires | 6 | Inputs, Buttons, Wrappers |
+| 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
+| 🔔 Conteneurs | 5 | InfoBox, Section, Card, Carousel, TabPanel |
+
+> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
 
 ---
 

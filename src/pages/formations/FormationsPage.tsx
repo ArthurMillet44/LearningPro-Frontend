@@ -21,6 +21,7 @@ const FormationsPage: FC = () => {
 
   const navigate = useNavigate();
 
+  // Créer les items (title + contenu) pour le carousel afin d'activer la recherche
   const courseCards = courses.map((course) => ({
     title: course.title,
     content: (
@@ -30,6 +31,7 @@ const FormationsPage: FC = () => {
         showPremiumBadge={true}
         onClick={() => navigate(`/formations/${course.moodleCourseId}`)}
       >
+        {/* Titre */}
         <h3 className={styles.courseTitle}>{course.title}</h3>
       </Card>
     ),

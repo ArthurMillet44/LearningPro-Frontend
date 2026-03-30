@@ -2,7 +2,7 @@
  * Styles pour la page Formations
  */
 
-.courseCard {
+ .courseCard {
   display: flex;
   flex-direction: column;
   justify-content: center;

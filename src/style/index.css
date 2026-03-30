@@ -19,6 +19,7 @@
   --text-dark-blue-subtitle: #5ac9f1; /* Bleu très clair - sous-titres */
   --text-light-gray: #c2bdbd; /* Gris clair - textes secondaires et placeholder */
   --text-gray: #777272; /* Gris moyen - textes neutres */
+  --text-black: #000000; /* Noir pur - titres et éléments très contrastés */
   --bg-dark: #242424; /* Gris très foncé - fond alternative */
   --bg-button-dark: #031d25; /* Gris très foncé - fond des boutons */
   --bg-dark-blue: #0a2630; /* Bleu très foncé */
