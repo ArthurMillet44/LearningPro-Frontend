@@ -4,7 +4,7 @@
  * Charte graphique officielle
  * Ref: doc/design/branding.md
  */
-:root {
+ :root {
   /* Couleurs de marque - LearningPro */
   --primary: #1c4857; /* Bleu turquoise - dominante */
   --secondary: #f5ba30;
@@ -25,6 +25,9 @@
   --bg-dark-blue: #0a2630; /* Bleu très foncé */
   --bg-light-dark: #1a1a1a; /* Noir clair - cartes et sections */
   --bg-light-silver: #e0e0e0; /* Argent clair - éléments secondaires */
+  --bg-orange-light: #ff512f; /* Orange clair - accents chauds */
+  --bg-light-red: #cc3f47; /* Rouge clair - accents chauds */
+  --bg-yellow: #f09819; /* Jaune clair - accents chauds */
 
   /* Dimensions et transitions */
   --border-radius: 8px; /* Boutons arrondis */

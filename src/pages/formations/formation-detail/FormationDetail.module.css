@@ -11,14 +11,14 @@
   border: 1px solid var(--bg-light);
   border-radius: 9999px;
   padding: 0.4rem 1rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .section {
   padding: 3rem 1rem;
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
 }
 
@@ -30,11 +30,15 @@
 }
 
 .tabContentDesc {
-  font-size: 1rem;
+  font-size: 1.2rem;
   line-height: 1.6;
   margin-bottom: 1rem;
 }
 
+.sentence {
+  display: block;
+  margin-bottom: 0.45rem;
+}
 @media (prefers-color-scheme: dark) {
   .inscriptionButton {
     background-color: var(--primary);

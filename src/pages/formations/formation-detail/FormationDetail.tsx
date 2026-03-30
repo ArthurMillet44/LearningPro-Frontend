@@ -22,11 +22,28 @@ const SECTIONS: Section[] = [
 ];
 
 function TargetAudienceTabs({ course }: { course?: Course }) {
+  const renderTextWithBreaks = (text?: string) => {
+    if (!text) return "Information non disponible.";
+    const parts = text.split(/(?<=[.?!])\s+/);
+    return (
+      <>
+        {parts.map((p, i) => (
+          <span key={i} className={styles.sentence}>
+            {p}
+          </span>
+        ))}
+      </>
+    );
+  };
+
   const tabs = SECTIONS.map((s) => ({
     label: s.label,
     content: course ? (
       <p className={styles.tabContentDesc}>
-        {(course[s.field] as string | null) ?? "Information non disponible."}
+        {renderTextWithBreaks(
+          (course[s.field] as string | undefined) ??
+            "Information non disponible.",
+        )}
       </p>
     ) : (
       <LoadingScreen text="Chargement..." />
