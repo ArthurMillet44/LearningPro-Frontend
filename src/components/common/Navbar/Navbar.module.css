@@ -52,6 +52,29 @@
   color: var(--primary);
 }
 
+.navButton {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: color var(--transition);
+  white-space: nowrap;
+  box-shadow: none;
+  transform: none;
+}
+
+.navButton:hover {
+  color: var(--primary);
+  background: none;
+  transform: none;
+  box-shadow: none;
+}
+
 .activeLink {
   color: var(--primary);
   border-bottom: 2px solid var(--primary);
@@ -104,6 +127,14 @@
   }
 
   .menu a:hover {
+    color: var(--text-light-blue);
+  }
+
+  .navButton {
+    color: var(--text-light);
+  }
+
+  .navButton:hover {
     color: var(--text-light-blue);
   }
 

@@ -5,6 +5,7 @@
 import { useState, type FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import BurgerButton from "../BurgerButton/BurgerButton";
+import ComingSoonModal from "../ComingSoonModal/ComingSoonModal";
 import styles from "./Navbar.module.css";
 
 /**
@@ -12,7 +13,13 @@ import styles from "./Navbar.module.css";
  */
 const Navbar: FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [comingSoonPage, setComingSoonPage] = useState<string | null>(null);
   const location = useLocation();
+
+  const openComingSoon = (pageName: string) => {
+    setMenuOpen(false);
+    setComingSoonPage(pageName);
+  };
 
   /**
    * Bascule l'état du menu burger
@@ -29,6 +36,12 @@ const Navbar: FC = () => {
   };
 
   return (
+    <>
+    <ComingSoonModal
+      isOpen={comingSoonPage !== null}
+      onClose={() => setComingSoonPage(null)}
+      pageName={comingSoonPage ?? undefined}
+    />
     <nav className={styles.navbar}>
       <div className={styles.container}>
         {/* Bouton burger (visible seulement sur mobile) */}
@@ -64,40 +77,24 @@ const Navbar: FC = () => {
             </Link>
           </li>
           <li>
-            <Link
-              to="/services"
-              className={isActiveLink("/services") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
+            <button className={styles.navButton} onClick={() => openComingSoon("Services")}>
               Services
-            </Link>
+            </button>
           </li>
           <li>
-            <Link
-              to="/boutique"
-              className={isActiveLink("/boutique") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
+            <button className={styles.navButton} onClick={() => openComingSoon("Boutique")}>
               Boutique
-            </Link>
+            </button>
           </li>
           <li>
-            <Link
-              to="/blog"
-              className={isActiveLink("/blog") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
+            <button className={styles.navButton} onClick={() => openComingSoon("Blog")}>
               Blog
-            </Link>
+            </button>
           </li>
           <li>
-            <Link
-              to="/about"
-              className={isActiveLink("/about") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
+            <button className={styles.navButton} onClick={() => openComingSoon("À propos")}>
               À propos
-            </Link>
+            </button>
           </li>
           <li>
             <Link
@@ -118,6 +115,7 @@ const Navbar: FC = () => {
         </div>
       </div>
     </nav>
+    </>
   );
 };
 
