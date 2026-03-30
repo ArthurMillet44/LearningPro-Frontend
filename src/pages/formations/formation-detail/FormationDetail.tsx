@@ -83,13 +83,13 @@ export default function Home() {
         subtitle={
           <div className={styles.badgesWrapper}>
             {course?.duration && (
-              <span className={styles.badge}>{course.duration}</span>
+              <span className={styles.badge}>{course.duration} heure(s)</span>
             )}
             {course?.price && (
-              <span className={styles.badge}>{course.price}</span>
+              <span className={styles.badge}>{course.price} €</span>
             )}
             {course?.courseVersion && (
-              <span className={styles.badge}>{course.courseVersion}</span>
+              <span className={styles.badge}>Version : {course.courseVersion}</span>
             )}
           </div>
         }
