@@ -1,12 +1,12 @@
 .wrapper {
   width: 100%;
-  min-height: 420px;
+  min-height: 550px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-top: 4rem; /* espace pour la barre de recherche */
+  padding-top: 4rem;
 }
 
 .inner {
@@ -33,9 +33,9 @@
   cursor: pointer;
   outline: none;
   border: none;
-  background: var(--primary, #37acd4);
+  background: var(--primary);
   border-radius: 50%;
-  color: #fff;
+  color: var(--text-light);
   font-size: 1.5rem;
   font-weight: 300;
   padding: 0;
@@ -68,9 +68,9 @@
   position: absolute;
   top: 0;
   left: 50%;
-  margin-left: -100px;
-  width: 200px;
-  height: 280px;
+  margin-left: -125px;
+  width: 250px;
+  height: 330px;
   transition:
     transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.5s ease;
@@ -112,10 +112,14 @@
   box-shadow: var(--shadow-carousel-card-hover);
 }
 
+h3 {
+  font-size: 1.6rem !important;
+}
+
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
   .cardContent {
-    background: var(--bg-dark, #1a1a1a);
+    background: var(--bg-dark);
     box-shadow: none;
   }
 
@@ -131,7 +135,7 @@
 /* Petits écrans - Flèches en dessous */
 @media (max-width: 1000px) {
   .wrapper {
-    min-height: 400px;
+    min-height: 500px;
     padding: 2rem 1rem 3rem;
     display: flex;
     flex-direction: column;
@@ -162,32 +166,5 @@
 
   .controlNext {
     right: calc(50% - 4rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .wrapper {
-    padding-bottom: 3rem;
-  }
-
-  .inner {
-    width: 160px;
-    height: 250px;
-  }
-
-  .controlButton {
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.2rem;
-    bottom: 0.5rem;
-    top: 90%;
-  }
-
-  .controlPrev {
-    left: calc(50% - 3.5rem);
-  }
-
-  .controlNext {
-    right: calc(50% - 3.5rem);
   }
 }
