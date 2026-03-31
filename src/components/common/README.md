@@ -610,6 +610,7 @@ const testimonials = testimonialsList.map(item => (
 ---
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 ### 🪟 Modales
 
@@ -647,6 +648,11 @@ const [isOpen, setIsOpen] = useState(false);
 #### TabPanel
 
 **Fichier** : `TabPanel/TabPanel.tsx`
+=======
+#### TabPanel
+
+**Fichier** : `TabPanel/TabPanel.tsx`
+>>>>>>> 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 **Usage** : Panneau à onglets générique avec gestion d'état interne
 
 ```typescript
@@ -656,6 +662,7 @@ import TabPanel from '@/components/common/TabPanel/TabPanel';
   { label: "Objectifs", content: <p>Contenu des objectifs...</p> },
   { label: "Prérequis", content: <p>Contenu des prérequis...</p> },
 ]} />
+<<<<<<< HEAD
 >>>>>>> d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
 ````
 
@@ -673,6 +680,13 @@ import TabPanel from '@/components/common/TabPanel/TabPanel';
 - Fermeture via le bouton "Retour", le clic sur l'overlay ou la touche `Escape`
 - Bloque le scroll de la page quand ouverte (`overflow: hidden`)
 - # Animation d'entrée (fade + slide)
+  =======
+
+````
+
+**Props** :
+
+>>>>>>> 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 - `tabs` (Tab[], requis) - Liste des onglets `{ label: string, content: ReactNode }`
 - `className` (string, optionnel) - Classe CSS personnalisée
 
@@ -680,9 +694,15 @@ import TabPanel from '@/components/common/TabPanel/TabPanel';
 
 ```typescript
 import type { Tab } from "@/components/common/TabPanel/TabPanel";
-```
+````
+
+<<<<<<< HEAD
 
 > > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+
+=======
+
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
@@ -829,6 +849,8 @@ Avant de créer un composant :
 
 <<<<<<< HEAD
 
+<<<<<<< HEAD
+
 | Composant | Usage                         | Fichier         |
 | --------- | ----------------------------- | --------------- |
 | **List**  | Listes avec types spécialisés | `List/List.tsx` |
@@ -851,6 +873,14 @@ Avant de créer un composant :
 | --------- | ----------------------------- | --------------- |
 | **List**  | Listes avec types spécialisés | `List/List.tsx` |
 
+=======
+
+| Composant | Usage                         | Fichier         |
+| --------- | ----------------------------- | --------------- |
+| **List**  | Listes avec types spécialisés | `List/List.tsx` |
+
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
+
 #### 🔔 Conteneurs & Sections (5 composants)
 
 | Composant    | Usage                            | Fichier                 |
@@ -861,7 +891,11 @@ Avant de créer un composant :
 | **Carousel** | Carousel 2D rotatif automatique  | `Carousel/Carousel.tsx` |
 | **TabPanel** | Panneau à onglets générique      | `TabPanel/TabPanel.tsx` |
 
-> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+<<<<<<< HEAD
+
+> > > > > > > # d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+> > > > > > >
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
@@ -869,6 +903,7 @@ Avant de créer un composant :
 
 **Total** : 18 composants réutilisables
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 | Catégorie | Nombre | Types |
 | ---------------------- | ------ | -------------------------------- |
@@ -889,7 +924,18 @@ Avant de créer un composant :
 | 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
 | 🔔 Conteneurs | 5 | InfoBox, Section, Card, Carousel, TabPanel |
 
-> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+> > > > > > > # d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+> > > > > > >
+> > > > > > > | Catégorie              | Nombre | Types                                      |
+> > > > > > > | ---------------------- | ------ | ------------------------------------------ |
+> > > > > > > | 🎨 Structure de Page   | 2      | Header, Wrapper                            |
+> > > > > > > | 📝 Contenu             | 4      | Titres, Paragraphes, Listes                |
+> > > > > > > | 🔗 Navigation          | 3      | Liens internes, externes, Navbar           |
+> > > > > > > | 🎛️ Formulaires         | 6      | Inputs, Buttons, Wrappers                  |
+> > > > > > > | 📋 Listes Spécialisées | 1      | List (avec types spécialisés)              |
+> > > > > > > | 🔔 Conteneurs          | 5      | InfoBox, Section, Card, Carousel, TabPanel |
+> > > > > > >
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
