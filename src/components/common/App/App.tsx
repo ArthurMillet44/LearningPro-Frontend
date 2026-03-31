@@ -8,8 +8,9 @@ import CgvPage from "../../../pages/cgv/CgvPage";
 import { CguPage } from "../../../pages/cgu/CguPage";
 import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
-import { SignupPage } from '../../../pages/signup/SignupPage';
-
+import { SignupPage } from "../../../pages/signup/SignupPage";
+import FormationsPage from "../../../pages/formations/FormationsPage";
+import FormationDetail from "../../../pages/formations/formation-detail/FormationDetail.tsx";
 import PolitiqueConfidentialite from "../../../pages/politique-confidentialite/PolitiqueConfidentialite";
 import VerifyEmailPending from "../../../pages/verify-email-pending/VerifyEmailPending";
 import EmailVerification from "../../../pages/email-verification/EmailVerification";
@@ -46,7 +47,7 @@ const VerifyEmailTestPage: FC = () => {
  * Composant HomePage avec liens de test
  */
 const HomePage: FC = () => {
-  const {isAuthenticated} = useAuth();
+  const { isAuthenticated } = useAuth();
   return (
     <main>
       <h1>LearningPro</h1>
@@ -65,9 +66,9 @@ const HomePage: FC = () => {
         <a href="/politique-confidentialite">Politiques de confidentialités</a>
         {" | "}
         {isAuthenticated ? (
-            <a href={"/logout"}>Logout</a>
+          <a href={"/logout"}>Logout</a>
         ) : (
-            <a href={"/login"}>Login</a>
+          <a href={"/login"}>Login</a>
         )}
         {" | "}
         <a href="/email-verification?token=demo">Vérif Email (Succès)</a>
@@ -75,7 +76,6 @@ const HomePage: FC = () => {
         <a href="/verify-email-test">Test Redirection Vérif Email</a>
         {" | "}
         <a href="/signup">Inscription</a>
-
       </nav>
     </main>
   );
@@ -91,6 +91,8 @@ export const App: FC = () => {
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/formations" element={<FormationsPage />} />
+        <Route path="/formations/:id" element={<FormationDetail />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cgv" element={<CgvPage />} />
         <Route path="/cgu" element={<CguPage />} />
@@ -103,8 +105,8 @@ export const App: FC = () => {
         <Route path="/verify-email" element={<VerifyEmailPendingPage />} />
         <Route path="/verify-email-test" element={<VerifyEmailTestPage />} />
         <Route path="/email-verification" element={<EmailVerification />} />
-        <Route path="/signup" element={<SignupPage />}/>
-        <Route path="/logout" element={<HandleLogout />}/>
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/logout" element={<HandleLogout />} />
       </Routes>
     </Router>
   );
