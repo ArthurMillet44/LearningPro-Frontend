@@ -6,6 +6,8 @@ import { useState, type FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import BurgerButton from "../BurgerButton/BurgerButton";
 import ComingSoonModal from "../ComingSoonModal/ComingSoonModal";
+import UserIcon from "../../../assets/icons/UserIcon/UserIcon";
+import CartShoppingIcon from "../../../assets/icons/CartShopping/CartShoppingIcon";
 import styles from "./Navbar.module.css";
 
 /**
@@ -37,84 +39,123 @@ const Navbar: FC = () => {
 
   return (
     <>
-    <ComingSoonModal
-      isOpen={comingSoonPage !== null}
-      onClose={() => setComingSoonPage(null)}
-      pageName={comingSoonPage ?? undefined}
-    />
-    <nav className={styles.navbar}>
-      <div className={styles.container}>
-        {/* Bouton burger (visible seulement sur mobile) */}
-        <BurgerButton
-          isOpen={menuOpen}
-          onClick={toggleMenu}
-          className={styles.burger}
-        />
+      <ComingSoonModal
+        isOpen={comingSoonPage !== null}
+        onClose={() => setComingSoonPage(null)}
+        pageName={comingSoonPage ?? undefined}
+      />
+      <nav className={styles.navbar}>
+        <div className={styles.container}>
+          {/* Bouton burger (visible seulement sur mobile) */}
+          <BurgerButton
+            isOpen={menuOpen}
+            onClick={toggleMenu}
+            className={styles.burger}
+          />
 
-        {/* Logo */}
-        <Link to="/" className={styles.logo}>
-          <span className={styles.logoText}>Learning Pro</span>
-        </Link>
-
-        {/* Menu principal */}
-        <ul className={`${styles.menu} ${menuOpen ? styles.active : ""}`}>
-          <li>
-            <Link
-              to="/"
-              className={isActiveLink("/") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
-              Accueil
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/formations"
-              className={isActiveLink("/formations") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
-              Formations
-            </Link>
-          </li>
-          <li>
-            <button className={styles.navButton} onClick={() => openComingSoon("Services")}>
-              Services
-            </button>
-          </li>
-          <li>
-            <button className={styles.navButton} onClick={() => openComingSoon("Boutique")}>
-              Boutique
-            </button>
-          </li>
-          <li>
-            <button className={styles.navButton} onClick={() => openComingSoon("Blog")}>
-              Blog
-            </button>
-          </li>
-          <li>
-            <button className={styles.navButton} onClick={() => openComingSoon("À propos")}>
-              À propos
-            </button>
-          </li>
-          <li>
-            <Link
-              to="/contact"
-              className={isActiveLink("/contact") ? styles.activeLink : ""}
-              onClick={() => setMenuOpen(false)}
-            >
-              Contact
-            </Link>
-          </li>
-        </ul>
-
-        {/* Bouton CTA secondaire (optionnel) */}
-        <div className={styles.cta}>
-          <Link to="/contact" className={styles.ctaButton}>
-            Nous contacter
+          {/* Logo */}
+          <Link to="/" className={styles.logo}>
+            <span className={styles.logoText}>Learning Pro</span>
           </Link>
+
+          {/* Menu principal */}
+          <ul className={`${styles.menu} ${menuOpen ? styles.active : ""}`}>
+            <li>
+              <Link
+                to="/"
+                className={isActiveLink("/") ? styles.activeLink : ""}
+                onClick={() => setMenuOpen(false)}
+              >
+                Accueil
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/formations"
+                className={isActiveLink("/formations") ? styles.activeLink : ""}
+                onClick={() => setMenuOpen(false)}
+              >
+                Formations
+              </Link>
+            </li>
+            <li>
+              <Link
+                to={location.pathname}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  openComingSoon("Services");
+                }}
+              >
+                Services
+              </Link>
+            </li>
+            <li>
+              <Link
+                to={location.pathname}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  openComingSoon("Boutique");
+                }}
+              >
+                Boutique
+              </Link>
+            </li>
+            <li>
+              <Link
+                to={location.pathname}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  openComingSoon("Blog");
+                }}
+              >
+                Blog
+              </Link>
+            </li>
+            <li>
+              <Link
+                to={location.pathname}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  openComingSoon("À propos");
+                }}
+              >
+                À propos
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/contact"
+                className={isActiveLink("/contact") ? styles.activeLink : ""}
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact
+              </Link>
+            </li>
+          </ul>
+
+          {/* Icônes utilitaires : Profil et Panier */}
+          <div className={styles.iconButtons}>
+            <Link
+              to="/profile"
+              className={styles.iconButton}
+              aria-label="Profil"
+            >
+              <UserIcon className={styles.iconSvg} width={20} height={20} />
+            </Link>
+            <Link to="/cart" className={styles.iconButton} aria-label="Panier">
+              <CartShoppingIcon
+                className={styles.iconSvg}
+                width={20}
+                height={20}
+              />
+            </Link>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
     </>
   );
 };
