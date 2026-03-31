@@ -1,0 +1,69 @@
+/**
+ * Styles pour la page Formations
+ */
+
+ .courseCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+  padding-top: 3rem;
+  gap: 1rem;
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+}
+
+.courseCard:hover {
+  transform: translateY(-2px);
+}
+
+.courseTitle {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+}
+
+.ctaArrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .courseDescription {
+    color: var(--text-light-gray);
+  }
+}
+
+/* Responsive - Tablette et mobile */
+@media (max-width: 768px) {
+  .courseCard {
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .courseCard {
+    padding: 1.25rem 0.75rem;
+    gap: 1rem;
+  }
+
+  .courseTitle {
+    font-size: 1.2rem;
+  }
+
+  .courseDescription {
+    font-size: 0.85rem;
+  }
+}
