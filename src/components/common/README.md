@@ -25,6 +25,7 @@ Ce dossier contient tous les composants React réutilisables du projet.
 - 🎛️ **Formulaires** → [Button](#button), [FormField](#formfield), [SelectField](#selectfield), [CheckboxField](#checkboxfield), [FormRow](#formrow), [ButtonGroup](#buttongroup)
 - 📋 **Listes Spécialisées** → [List](#list)
 - 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section)
+- 🪟 **Modales** → [ComingSoonModal](#comingsoonmodal)
 
 ---
 
@@ -485,6 +486,52 @@ import Section from '@/components/common/Section/Section';
 
 
 
+### 🪟 Modales
+
+#### ComingSoonModal
+**Fichier** : `ComingSoonModal/ComingSoonModal.tsx`
+**Usage** : Modale informant l'utilisateur qu'une page est en cours de développement
+
+```typescript
+import ComingSoonModal from '@/components/common/ComingSoonModal/ComingSoonModal';
+
+// Usage minimal
+const [isOpen, setIsOpen] = useState(false);
+
+<ComingSoonModal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+/>
+
+// Avec nom de page personnalisé
+<ComingSoonModal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  pageName="Boutique"
+/>
+
+// Avec message personnalisé
+<ComingSoonModal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  pageName="Blog"
+  message="Cette section est en cours de rédaction. Revenez bientôt !"
+/>
+```
+
+**Props** :
+- `isOpen` (boolean, requis) - Affiche ou masque la modale
+- `onClose` (() => void, requis) - Callback de fermeture
+- `pageName` (string, optionnel) - Nom de la page affiché dans le titre (`"[pageName]" arrive bientôt`)
+- `message` (string, optionnel) - Message personnalisé (défaut : message générique sur la disponibilité prochaine)
+
+**Comportements** :
+- Fermeture via le bouton "Retour", le clic sur l'overlay ou la touche `Escape`
+- Bloque le scroll de la page quand ouverte (`overflow: hidden`)
+- Animation d'entrée (fade + slide)
+
+---
+
 ### 🧭 Navigation
 
 #### Navbar
@@ -629,12 +676,17 @@ Avant de créer un composant :
 |-----------|-------|---------|
 | **InfoBox** | Boîte info/succès/erreur/warning | `InfoBox/InfoBox.tsx` |
 
+#### 🪟 Modales (1 composant)
+| Composant | Usage | Fichier |
+|-----------|-------|---------|
+| **ComingSoonModal** | Modale "page en cours de développement" | `ComingSoonModal/ComingSoonModal.tsx` |
+
 
 ---
 
 ### 📈 Résumé Global
 
-**Total** : 17 composants réutilisables
+**Total** : 18 composants réutilisables
 
 | Catégorie | Nombre | Types |
 |-----------|--------|-------|
@@ -644,6 +696,7 @@ Avant de créer un composant :
 | 🎛️ Formulaires | 6 | Inputs, Buttons, Wrappers |
 | 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
 | 🔔 Conteneurs | 2 | InfoBox, Section |
+| 🪟 Modales | 1 | ComingSoonModal |
 
 ---
 

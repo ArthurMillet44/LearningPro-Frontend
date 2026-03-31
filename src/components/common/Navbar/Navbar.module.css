@@ -2,8 +2,8 @@
  * Styles pour la Navbar
  */
 
-.navbar {
-  background-color: #ffffff;
+ .navbar {
+  background-color: var(--bg-light);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
@@ -30,7 +30,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--primary);
-  white-space: nowrap; /* Empêche le retour à la ligne */
+  white-space: nowrap;
 }
 
 .menu {
@@ -45,7 +45,7 @@
   color: var(--text-dark);
   font-weight: 500;
   transition: color var(--transition);
-  white-space: nowrap; /* Empêche le retour à la ligne */
+  white-space: nowrap;
 }
 
 .menu a:hover {
@@ -63,26 +63,38 @@
   border-bottom-color: var(--bg-button-dark);
 }
 
-.cta {
+.iconButtons {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-.ctaButton {
-  background-color: var(--primary);
-  color: #ffffff;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--border-radius);
-  text-decoration: none;
-  font-weight: 600;
-  transition: all var(--transition);
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.12s;
 }
 
-.ctaButton:hover {
-  background-color: var(--bg-button-dark);
-  box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
-  color: #ffffff;
+.iconSvg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.iconButton:hover {
+  background: rgba(55, 172, 212, 0.08);
+  transform: translateY(-1px);
 }
 
 .burger {
@@ -96,7 +108,12 @@
   }
 
   .logoText {
-    color: var(--text-light-blue);
+    color: var(--text-light);
+  }
+
+  .logo:hover,
+  .logo a:hover {
+    text-decoration: none;
   }
 
   .menu a {
@@ -108,25 +125,14 @@
   }
 
   .activeLink {
-    color: var(--primary);
-    border-bottom: 2px solid var(--primary);
+    color: var(--text-light) !important;
+    border-bottom: 2px solid var(--text-light-blue);
     padding-bottom: 2px;
   }
 
   .activeLink:hover {
-    color: var(--bg-button-dark);
-    border-bottom-color: var(--bg-button-dark);
-  }
-
-  .ctaButton {
-    background-color: var(--primary);
     color: var(--text-light);
-  }
-
-  .ctaButton:hover {
-    background-color: var(--bg-button-dark);
-    box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
-    color: var(--text-light);
+    border-bottom-color: var(--text-light-blue);
   }
 
   .burger {
@@ -141,31 +147,35 @@
     color: var(--text-light);
   }
 
+  .iconButton {
+    color: var(--text-light);
+  }
+
+  .iconButton:hover {
+    color: var(--text-light-blue);
+  }
+
   .menu.active {
     background-color: var(--bg-dark);
-    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 20px rgba(255, 255, 255, 0.1);
   }
 }
 
 /* Responsive */
 @media (max-width: 1025px) {
   .container {
-    padding: 1rem 1rem; /* Réduire le padding latéral */
-    justify-content: center; /* Centrer le contenu */
-    gap: 2rem; /* Espacement entre logo et menu */
+    padding: 1rem 1rem;
+    justify-content: center;
+    gap: 2rem;
   }
 
   .menu {
-    gap: 1rem; /* Réduire l'espace entre les liens */
+    gap: 1rem;
     font-size: 0.9rem;
   }
 
   .logoText {
     font-size: 1.1rem;
-  }
-
-  .cta {
-    display: none; /* Cacher le bouton CTA pour gagner de l'espace */
   }
 }
 
@@ -177,40 +187,40 @@
 }
 
 /* Layout mobile avec burger menu */
-@media (max-width: 600px) {
+@media (max-width: 740px) {
   .container {
-    padding: 0.75rem 0.5rem; /* Réduire le padding latéral pour éviter débordement */
+    padding: 0.75rem 0.5rem;
     display: grid;
-    grid-template-columns: auto 1fr auto; /* Ajuster les colonnes pour mieux gérer l'espace */
+    grid-template-columns: auto 1fr auto; /* colonnes: burger / centre / icônes */
     align-items: center;
     position: relative;
     gap: 0.5rem;
   }
 
-  /* Logo aligné à gauche */
-  .logo {
-    justify-self: start;
-    padding-left: 1rem;
-  }
-
-  /* Burger menu aligné à droite */
+  /* Burger à gauche */
   .burger {
-    justify-self: end;
+    justify-self: start;
     display: block;
-    padding: 0.25rem; /* Réduire le padding du burger en mobile */
-    order: 3;
-    margin-right: 1rem;
+    padding: 0.25rem;
   }
 
-  /* Hide the CTA button */
-  .cta {
-    display: none;
+  /* Logo centré */
+  .logo {
+    justify-self: center;
+    padding-left: 4rem;
   }
 
-  .ctaButton {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-    white-space: nowrap; /* Empêche le retour à la ligne */
+  /* Icônes à droite */
+  .iconButtons {
+    justify-self: end;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .iconButton {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.05rem;
   }
 
   /* Menu burger déroulant */
@@ -221,23 +231,19 @@
     left: 0;
     right: 0;
     flex-direction: column;
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-light);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
     padding: 1rem;
     gap: 1rem;
     z-index: 100;
-    grid-column: 1 / -1; /* S'étend sur toutes les colonnes */
-    max-height: calc(
-      100vh - 80px
-    ); /* Limite la hauteur pour éviter débordement */
-    overflow-y: auto; /* Permet le scroll vertical si nécessaire */
-    overflow-x: hidden; /* Empêche le scroll horizontal */
-    /* Masquer la scrollbar tout en gardant la fonctionnalité */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* Internet Explorer et Edge */
+    grid-column: 1 / -1;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  /* Masquer la scrollbar pour Chrome, Safari et Opera */
   .menu::-webkit-scrollbar {
     display: none;
   }
