@@ -61,6 +61,7 @@
 
   .tabButton {
     font-size: 1rem;
+    box-shadow: none;
   }
 }
 
