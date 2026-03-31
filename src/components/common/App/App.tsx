@@ -18,6 +18,7 @@ import { useVerifyEmail } from "../../../hooks/useVerifyEmail";
 import Navbar from "../Navbar/Navbar";
 import { useAuth } from "../../../hooks/use-auth.ts";
 import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
+import CartPage from "../../../pages/cart/CartPage.tsx";
 /**
  * Composant wrapper pour VerifyEmailPending avec logique de resend email
  */
@@ -107,6 +108,7 @@ export const App: FC = () => {
         <Route path="/email-verification" element={<EmailVerification />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/logout" element={<HandleLogout />} />
+        <Route path="/cart" element={<CartPage />} />
       </Routes>
     </Router>
   );

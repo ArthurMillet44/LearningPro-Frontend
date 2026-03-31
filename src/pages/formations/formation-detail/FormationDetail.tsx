@@ -1,11 +1,12 @@
-import { useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useCourses } from "../../../hooks/useCourses";
 import type { Course } from "../../../types/course";
 import Button from "../../../components/common/Button/Button";
 import TabPanel from "../../../components/common/TabPanel/TabPanel";
 import PageHeader from "../../../components/common/PageHeader/PageHeader";
 import LoadingScreen from "../../../components/common/LoadingScreen/LoadingScreen";
+import { addCartItem } from "../../../api/cart-api";
 import styles from "./FormationDetail.module.css";
 
 type Section = { label: string; field: keyof Course };
@@ -21,7 +22,36 @@ const SECTIONS: Section[] = [
   { label: "Certification", field: "certificateDelivered" },
 ];
 
-function TargetAudienceTabs({ course }: { course?: Course }) {
+function TargetAudienceTabs({ course, moodleCourseId }: { course?: Course; moodleCourseId?: number }) {
+  const navigate = useNavigate();
+  const [addStatus, setAddStatus] = useState<"idle" | "loading" | "success" | "already" | "error">("idle");
+
+  const handleAddToCart = async () => {
+    if (!moodleCourseId) return;
+    setAddStatus("loading");
+    const response = await addCartItem(moodleCourseId);
+    const withStatus = response as typeof response & { _status?: number };
+    if (withStatus._status === 401 || withStatus._status === 403) {
+      navigate("/login");
+      return;
+    }
+    if (withStatus._status === 409) {
+      setAddStatus("already");
+      return;
+    }
+    if (!response.success) {
+      setAddStatus("error");
+      return;
+    }
+    setAddStatus("success");
+  };
+
+  const buttonLabel = () => {
+    if (addStatus === "loading") return "Ajout en cours…";
+    if (addStatus === "success") return "Ajouté au panier !";
+    if (addStatus === "already") return "Déjà dans le panier";
+    return "S'inscrire à la formation";
+  };
   const renderTextWithBreaks = (text?: string) => {
     if (!text) return "Information non disponible.";
     const parts = text.split(/(?<=[.?!])\s+/);
@@ -58,9 +88,18 @@ function TargetAudienceTabs({ course }: { course?: Course }) {
           className={styles.inscriptionButton}
           variant="primary"
           size="large"
+          onClick={handleAddToCart}
+          disabled={addStatus === "loading" || addStatus === "success" || addStatus === "already"}
+          isLoading={addStatus === "loading"}
         >
-          S'inscrire à la formation
+          {buttonLabel()}
         </Button>
+        {addStatus === "error" && (
+          <p className={styles.cartError}>Une erreur est survenue. Veuillez réessayer.</p>
+        )}
+        {addStatus === "success" && (
+          <a href="/cart" className={styles.cartLink}>Voir mon panier →</a>
+        )}
       </div>
     </section>
   );
@@ -94,7 +133,7 @@ export default function Home() {
           </div>
         }
       />
-      <TargetAudienceTabs course={course} />
+      <TargetAudienceTabs course={course} moodleCourseId={course?.moodleCourseId} />
     </main>
   );
 }
