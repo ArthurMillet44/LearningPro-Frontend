@@ -4,7 +4,7 @@
  * Charte graphique officielle
  * Ref: doc/design/branding.md
  */
-:root {
+ :root {
   /* Couleurs de marque - LearningPro */
   --primary: #1c4857; /* Bleu turquoise - dominante */
   --secondary: #f5ba30;
@@ -19,11 +19,15 @@
   --text-dark-blue-subtitle: #5ac9f1; /* Bleu très clair - sous-titres */
   --text-light-gray: #c2bdbd; /* Gris clair - textes secondaires et placeholder */
   --text-gray: #777272; /* Gris moyen - textes neutres */
+  --text-black: #000000; /* Noir pur - titres et éléments très contrastés */
   --bg-dark: #242424; /* Gris très foncé - fond alternative */
   --bg-button-dark: #031d25; /* Gris très foncé - fond des boutons */
   --bg-dark-blue: #0a2630; /* Bleu très foncé */
   --bg-light-dark: #1a1a1a; /* Noir clair - cartes et sections */
   --bg-light-silver: #e0e0e0; /* Argent clair - éléments secondaires */
+  --bg-orange-light: #ff512f; /* Orange clair - accents chauds */
+  --bg-light-red: #cc3f47; /* Rouge clair - accents chauds */
+  --bg-yellow: #f09819; /* Jaune clair - accents chauds */
 
   /* Dimensions et transitions */
   --border-radius: 8px; /* Boutons arrondis */
@@ -31,6 +35,34 @@
 
   /* Box Shadows - Cards */
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover:
+    0 8px 30px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-card-dark:
+    0 4px 20px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(255, 255, 255, 0.08),
+    0 1px 4px rgba(255, 255, 255, 0.05);
+  --shadow-card-hover-dark:
+    0 8px 30px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(255, 255, 255, 0.08);
+
+  /* Box Shadows - Carousel Cards */
+  --shadow-carousel-card:
+    0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-carousel-card-hover:
+    0 15px 50px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow-carousel-card-dark:
+    0 10px 40px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(255, 255, 255, 0.05);
+  --shadow-carousel-card-hover-dark:
+    0 15px 50px rgba(255, 255, 255, 0.18), 0 8px 20px rgba(255, 255, 255, 0.12),
+    0 4px 10px rgba(255, 255, 255, 0.08);
+
+  /* Box Shadows - Boutons */
+  --shadow-button:
+    0 4px 16px rgba(55, 172, 212, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-button-hover:
+    0 6px 20px rgba(55, 172, 212, 0.4), 0 3px 10px rgba(0, 0, 0, 0.15);
 
   /* Typography - par défaut */
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;

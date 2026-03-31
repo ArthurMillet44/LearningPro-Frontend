@@ -24,7 +24,7 @@ Ce dossier contient tous les composants React réutilisables du projet.
 - 🔗 **Liens & Navigation** → [InternalLink](#internallink), [ExternalLink](#externallink), [Navbar](#navbar)
 - 🎛️ **Formulaires** → [Button](#button), [FormField](#formfield), [SelectField](#selectfield), [CheckboxField](#checkboxfield), [FormRow](#formrow), [ButtonGroup](#buttongroup)
 - 📋 **Listes Spécialisées** → [List](#list)
-- 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section)
+- 🔔 **Messages & Conteneurs** → [InfoBox](#infobox), [Section](#section), [Card](#card), [Carousel](#carousel)
 - 🪟 **Modales** → [ComingSoonModal](#comingsoonmodal)
 
 ---
@@ -34,19 +34,21 @@ Ce dossier contient tous les composants React réutilisables du projet.
 ### 🎨 Structure de Page
 
 #### PageHeader
+
 **Fichier** : `PageHeader/PageHeader.tsx`  
 **Usage** : En-tête de page avec gradient bleu
 
 ```typescript
 import PageHeader from '@/components/common/PageHeader/PageHeader';
 
-<PageHeader 
-  title="Conditions Générales de Vente" 
+<PageHeader
+  title="Conditions Générales de Vente"
   subtitle="Dernière mise à jour le 14/01/2026"
 />
 ```
 
 **Props** :
+
 - `title` (string, requis) - Titre principal
 - `subtitle` (string | ReactNode, optionnel) - Sous-titre
 - `className` (string, optionnel) - Classe CSS personnalisée
@@ -54,6 +56,7 @@ import PageHeader from '@/components/common/PageHeader/PageHeader';
 ---
 
 #### ContentSection
+
 **Fichier** : `ContentSection/ContentSection.tsx`  
 **Usage** : Wrapper pour le contenu principal
 
@@ -66,11 +69,13 @@ import ContentSection from '@/components/common/ContentSection/ContentSection';
 ```
 
 **Props** :
+
 - `children` (ReactNode, requis) - Contenu de la section
 - `maxWidth` ('narrow' | 'medium' | 'wide', défaut: 'medium') - Largeur maximale
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 **Largeurs** :
+
 - `narrow` : 700px
 - `medium` : 900px
 - `wide` : 1100px
@@ -80,6 +85,7 @@ import ContentSection from '@/components/common/ContentSection/ContentSection';
 ### 📝 Contenu
 
 #### Article
+
 **Fichier** : `Article/Article.tsx`  
 **Usage** : Section de contenu avec titre H2
 
@@ -92,6 +98,7 @@ import Article from '@/components/common/Article/Article';
 ```
 
 **Props** :
+
 - `title` (string, requis) - Titre de l'article
 - `children` (ReactNode, requis) - Contenu
 - `id` (string, optionnel) - ID pour ancre
@@ -101,6 +108,7 @@ import Article from '@/components/common/Article/Article';
 ---
 
 #### Subsection
+
 **Fichier** : `Subsection/Subsection.tsx`  
 **Usage** : Sous-section avec titre H3
 
@@ -113,6 +121,7 @@ import Subsection from '@/components/common/Subsection/Subsection';
 ```
 
 **Props** :
+
 - `title` (string, requis) - Titre de la sous-section
 - `children` (ReactNode, requis) - Contenu
 - `className` (string, optionnel) - Classe CSS personnalisée
@@ -120,6 +129,7 @@ import Subsection from '@/components/common/Subsection/Subsection';
 ---
 
 #### Paragraph
+
 **Fichier** : `Paragraph/Paragraph.tsx`  
 **Usage** : Paragraphe de texte avec style uniforme
 
@@ -132,6 +142,7 @@ import Paragraph from '@/components/common/Paragraph/Paragraph';
 ```
 
 **Props** :
+
 - `children` (ReactNode, requis) - Contenu du paragraphe
 - `align` ('left' | 'center' | 'right' | 'justify', défaut: 'justify') - Alignement
 - `className` (string, optionnel) - Classe CSS personnalisée
@@ -139,6 +150,7 @@ import Paragraph from '@/components/common/Paragraph/Paragraph';
 ---
 
 #### List
+
 **Fichier** : `List/List.tsx`  
 **Usage** : Liste à puces ou numérotée
 
@@ -152,20 +164,20 @@ import List from '@/components/common/List/List';
 <List items={["Étape 1", "Étape 2"]} type="ordered" />
 
 // Notes primaires avec puces custom (couleur primary)
-<List 
+<List
   items={[
-    {content: 'Note importante 1'}, 
+    {content: 'Note importante 1'},
     {content: 'Note importante 2'}
-  ]} 
-  type="notes-primary" 
-  icon="→" 
+  ]}
+  type="notes-primary"
+  icon="→"
 />
 
 // Notes secondaires avec puces custom (couleur accent-soft)
-<List 
-  items={["Note secondaire 1", "Note secondaire 2"]} 
-  type="notes-secondary" 
-  icon="•" 
+<List
+  items={["Note secondaire 1", "Note secondaire 2"]}
+  type="notes-secondary"
+  icon="•"
 />
 
 // Avec children personnalisés
@@ -176,6 +188,7 @@ import List from '@/components/common/List/List';
 ```
 
 **Props** :
+
 - `items` (string[] | ListItem[], optionnel) - Éléments de la liste (strings simples ou objets {id?, content})
 - `children` (ReactNode, optionnel) - Éléments personnalisés (utiliser items OU children)
 - `type` ('unordered' | 'ordered' | 'notes-primary' | 'notes-secondary', défaut: 'unordered') - Type de liste
@@ -183,6 +196,7 @@ import List from '@/components/common/List/List';
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 **Différence entre notes-primary et notes-secondary** :
+
 - `notes-primary` : puces de couleur `var(--primary)` (bleu #37ACD4)
 - `notes-secondary` : puces de couleur `var(--accent-soft)` (rose #F78CA0)
 
@@ -191,6 +205,7 @@ import List from '@/components/common/List/List';
 ### 🔗 Navigation
 
 #### InternalLink
+
 **Fichier** : `InternalLink/InternalLink.tsx`  
 **Usage** : Lien interne utilisant React Router (navigation sans rechargement)
 
@@ -207,6 +222,7 @@ import InternalLink from '@/components/common/InternalLink/InternalLink';
 ```
 
 **Props** :
+
 - `to` (string, requis) - Chemin interne de la route (ex: `/cgv`, `/politiques/confidentialite`)
 - `children` (ReactNode, requis) - Contenu du lien
 - `className` (string, optionnel) - Classe CSS personnalisée
@@ -214,6 +230,7 @@ import InternalLink from '@/components/common/InternalLink/InternalLink';
 ---
 
 #### ExternalLink
+
 **Fichier** : `ExternalLink/ExternalLink.tsx`  
 **Usage** : Lien externe avec style et sécurité
 
@@ -237,6 +254,7 @@ import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
 ```
 
 **Props** :
+
 - `href` (string, requis) - URL du lien
 - `children` (ReactNode, requis) - Contenu du lien
 - `newTab` (boolean, défaut: true) - Ouvrir dans nouvel onglet
@@ -248,6 +266,7 @@ import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
 ### 🎛️ Formulaires
 
 #### Button
+
 **Fichier** : `Button/Button.tsx`  
 **Usage** : Bouton réutilisable
 
@@ -260,6 +279,7 @@ import Button from '@/components/common/Button/Button';
 ```
 
 #### FormField
+
 **Fichier** : `FormField/FormField.tsx`  
 **Usage** : Champ de formulaire
 
@@ -279,6 +299,7 @@ import FormField from '@/components/common/FormField/FormField';
 ```
 
 #### SelectField
+
 **Fichier** : `SelectField/SelectField.tsx`  
 **Usage** : Champ select
 
@@ -297,6 +318,7 @@ import SelectField from '@/components/common/SelectField/SelectField';
 ```
 
 #### CheckboxField
+
 **Fichier** : `CheckboxField/CheckboxField.tsx`  
 **Usage** : Checkbox réutilisable avec label et message d'erreur
 
@@ -313,6 +335,7 @@ import {CheckboxField} from '@/components/common/CheckboxField/CheckboxField';
 ```
 
 **Props** :
+
 - `name` (string, requis) - Nom du champ
 - `checked` (boolean, requis) - Valeur cochée
 - `onChange` (function, requis) - Gestion du changement
@@ -323,6 +346,7 @@ import {CheckboxField} from '@/components/common/CheckboxField/CheckboxField';
 ---
 
 #### FormRow
+
 **Fichier** : `FormRow/FormRow.tsx`  
 **Usage** : Wrapper pour organiser les champs de formulaire en colonnes
 
@@ -360,17 +384,20 @@ import FormField from '@/components/common/FormField/FormField';
 ```
 
 **Props** :
+
 - `children` (ReactNode, requis) - Champs de formulaire
 - `columns` (1 | 2, défaut: 2) - Nombre de colonnes
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 **Responsive** :
+
 - Mobile : automatiquement en 1 colonne
 - Desktop : nombre de colonnes défini
 
 ---
 
 #### ButtonGroup
+
 **Fichier** : `ButtonGroup/ButtonGroup.tsx`  
 **Usage** : Wrapper pour organiser les boutons avec espacement uniforme
 
@@ -398,6 +425,7 @@ import Button from '@/components/common/Button/Button';
 ```
 
 **Props** :
+
 - `children` (ReactNode, requis) - Boutons du groupe
 - `align` ('left' | 'center' | 'right', défaut: 'left') - Alignement des boutons
 - `direction` ('horizontal' | 'vertical', défaut: 'horizontal') - Direction
@@ -405,6 +433,7 @@ import Button from '@/components/common/Button/Button';
 - `className` (string, optionnel) - Classe CSS personnalisée
 
 **Responsive** :
+
 - Mobile : direction horizontale devient verticale automatiquement
 
 ---
@@ -412,6 +441,7 @@ import Button from '@/components/common/Button/Button';
 ### 🔔 Conteneurs & Sections
 
 #### InfoBox
+
 **Fichier** : `InfoBox/InfoBox.tsx`  
 **Usage** : Boîte d'information avec icône et contenu personnalisé
 
@@ -440,6 +470,7 @@ import InfoBox from '@/components/common/InfoBox/InfoBox';
 ```
 
 **Props** :
+
 - `icon` (ReactNode, requis) - Icône (emoji ou composant)
 - `children` (ReactNode, requis) - Contenu
 - `variant` ('info' | 'success' | 'warning' | 'error', défaut: 'info') - Type
@@ -448,6 +479,7 @@ import InfoBox from '@/components/common/InfoBox/InfoBox';
 ---
 
 #### Section
+
 **Fichier** : `Section/Section.tsx`  
 **Usage** : Conteneur générique pour organiser du contenu
 
@@ -476,6 +508,7 @@ import Section from '@/components/common/Section/Section';
 ```
 
 **Props** :
+
 - `children` (ReactNode, requis) - Contenu
 - `title` (string, optionnel) - Titre (sans balise h)
 - `icon` (string, optionnel) - Icône emoji
@@ -484,15 +517,109 @@ import Section from '@/components/common/Section/Section';
 
 ---
 
+#### Card
 
+**Fichier** : `Card/Card.tsx`  
+**Usage** : Carte générique avec style moderne (élévation, hover, bordure arrondie)
+
+```typescript
+import Card from '@/components/common/Card/Card';
+
+// Card simple
+<Card>
+  <h3>Titre de la card</h3>
+  <p>Contenu de la card</p>
+</Card>
+
+// Card avec classe personnalisée
+<Card className={styles.customCard}>
+  <h3>Formation React</h3>
+  <p className={styles.price}>199€</p>
+</Card>
+
+// Card avec handler de clic
+<Card onClick={() => handleClick()}>
+  <h3>Clickable Card</h3>
+</Card>
+```
+
+**Props** :
+
+- `children` (ReactNode, requis) - Contenu de la card
+- `className` (string, optionnel) - Classe CSS personnalisée
+- `onClick` (() => void, optionnel) - Handler au clic
+- `style` (React.CSSProperties, optionnel) - Style inline personnalisé
+
+**Caractéristiques** :
+
+- Ombre portée avec effet hover
+- Bordure arrondie (8px)
+- Transition fluide (0.3s)
+- Au hover : élévation accrue + translation vers le haut
+
+---
+
+#### Carousel
+
+**Fichier** : `Carousel/Carousel.tsx`  
+**Usage** : Carousel 3D rotatif automatique avec effet cylindrique - Affiche tous les éléments simultanément en rotation continue
+
+```typescript
+import Carousel from '@/components/common/Carousel/Carousel';
+import Card from '@/components/common/Card/Card';
+
+// Exemple avec des formations
+const courseCards = courses.map(course => (
+  <Card key={course.id}>
+    <h3>{course.title}</h3>
+    <p>{course.price}€</p>
+  </Card>
+));
+
+<Carousel items={courseCards} />
+
+// Exemple avec des témoignages
+const testimonials = testimonialsList.map(item => (
+  <div key={item.id} className={styles.testimonial}>
+    <p>"{item.text}"</p>
+    <strong>{item.author}</strong>
+  </div>
+));
+
+<Carousel items={testimonials} />
+```
+
+**Props** :
+
+- `items` (ReactNode[], requis) - Tableau d'éléments React à afficher (tous affichés simultanément)
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+**Caractéristiques** :
+
+- ✨ **Rotation 3D automatique** : Effet cylindrique élégant avec rotation continue
+- 🎨 **Couleurs Learning Pro** : Cycle automatique entre les 3 couleurs de la charte (#37ACD4, #FDCB58, #F78CA0)
+- ⏸️ **Pause au survol** : Animation se met en pause pour faciliter la lecture
+- 📱 **Responsive** : Adapté automatiquement (desktop: 280×320px, mobile: 160×200px)
+- 🔄 **Dynamique** : S'adapte au nombre d'éléments (recommandé : 3-20)
+- 🚀 **Performance** : Animation GPU-accelerated (CSS transform 3D)
+
+**Note** : Version 2.0 - Refonte complète du carousel en 3D rotatif. L'ancien système avec pagination par flèches a été remplacé.
+
+**Documentation complète** : `Carousel/README.md`
+
+---
+
+<<<<<<< HEAD
+<<<<<<< HEAD
 
 ### 🪟 Modales
 
 #### ComingSoonModal
+
 **Fichier** : `ComingSoonModal/ComingSoonModal.tsx`
 **Usage** : Modale informant l'utilisateur qu'une page est en cours de développement
 
-```typescript
+````typescript
 import ComingSoonModal from '@/components/common/ComingSoonModal/ComingSoonModal';
 
 // Usage minimal
@@ -517,24 +644,72 @@ const [isOpen, setIsOpen] = useState(false);
   pageName="Blog"
   message="Cette section est en cours de rédaction. Revenez bientôt !"
 />
-```
+=======
+#### TabPanel
+
+**Fichier** : `TabPanel/TabPanel.tsx`
+=======
+#### TabPanel
+
+**Fichier** : `TabPanel/TabPanel.tsx`
+>>>>>>> 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
+**Usage** : Panneau à onglets générique avec gestion d'état interne
+
+```typescript
+import TabPanel from '@/components/common/TabPanel/TabPanel';
+
+<TabPanel tabs={[
+  { label: "Objectifs", content: <p>Contenu des objectifs...</p> },
+  { label: "Prérequis", content: <p>Contenu des prérequis...</p> },
+]} />
+<<<<<<< HEAD
+>>>>>>> d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+````
 
 **Props** :
+
+<<<<<<< HEAD
+
 - `isOpen` (boolean, requis) - Affiche ou masque la modale
 - `onClose` (() => void, requis) - Callback de fermeture
 - `pageName` (string, optionnel) - Nom de la page affiché dans le titre (`"[pageName]" arrive bientôt`)
 - `message` (string, optionnel) - Message personnalisé (défaut : message générique sur la disponibilité prochaine)
 
 **Comportements** :
+
 - Fermeture via le bouton "Retour", le clic sur l'overlay ou la touche `Escape`
 - Bloque le scroll de la page quand ouverte (`overflow: hidden`)
-- Animation d'entrée (fade + slide)
+- # Animation d'entrée (fade + slide)
+  =======
+
+````
+
+**Props** :
+
+>>>>>>> 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
+- `tabs` (Tab[], requis) - Liste des onglets `{ label: string, content: ReactNode }`
+- `className` (string, optionnel) - Classe CSS personnalisée
+
+**Interface exportée** :
+
+```typescript
+import type { Tab } from "@/components/common/TabPanel/TabPanel";
+````
+
+<<<<<<< HEAD
+
+> > > > > > > d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+
+=======
+
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
 ### 🧭 Navigation
 
 #### Navbar
+
 **Fichier** : `Navbar/Navbar.tsx`  
 **Usage** : Barre de navigation
 
@@ -562,11 +737,11 @@ import ExternalLink from '@/components/common/ExternalLink/ExternalLink';
 const MyLegalPage: FC = () => {
   return (
     <div>
-      <PageHeader 
-        title="Ma Page Légale" 
+      <PageHeader
+        title="Ma Page Légale"
         subtitle="Dernière mise à jour le 29/01/2026"
       />
-      
+
       <ContentSection maxWidth="medium">
         <Article title="1. Section Principale" id="section-1">
           <Paragraph>
@@ -575,20 +750,20 @@ const MyLegalPage: FC = () => {
               lien email
             </ExternalLink>.
           </Paragraph>
-          
+
           <List items={[
             "Premier élément",
             "Deuxième élément",
             "Troisième élément"
           ]} />
-          
+
           <Subsection title="1.1 Sous-section">
             <Paragraph>
               Contenu de la sous-section...
             </Paragraph>
           </Subsection>
         </Article>
-        
+
         <Article title="2. Autre Section" id="section-2">
           <Paragraph>
             Plus de contenu...
@@ -636,51 +811,91 @@ Avant de créer un composant :
 ### 📍 Par Catégorie
 
 #### 🎨 Structure de Page (2 composants)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
-| **PageHeader** | En-tête de page avec gradient | `PageHeader/PageHeader.tsx` |
-| **ContentSection** | Wrapper contenu centré | `ContentSection/ContentSection.tsx` |
+
+| Composant          | Usage                         | Fichier                             |
+| ------------------ | ----------------------------- | ----------------------------------- |
+| **PageHeader**     | En-tête de page avec gradient | `PageHeader/PageHeader.tsx`         |
+| **ContentSection** | Wrapper contenu centré        | `ContentSection/ContentSection.tsx` |
 
 #### 📝 Contenu (4 composants)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
-| **Article** | Section avec H2 | `Article/Article.tsx` |
-| **Subsection** | Sous-section avec H3 | `Subsection/Subsection.tsx` |
-| **Paragraph** | Paragraphe de texte | `Paragraph/Paragraph.tsx` |
-| **List** | Liste puces/numérotée | `List/List.tsx` |
+
+| Composant      | Usage                 | Fichier                     |
+| -------------- | --------------------- | --------------------------- |
+| **Article**    | Section avec H2       | `Article/Article.tsx`       |
+| **Subsection** | Sous-section avec H3  | `Subsection/Subsection.tsx` |
+| **Paragraph**  | Paragraphe de texte   | `Paragraph/Paragraph.tsx`   |
+| **List**       | Liste puces/numérotée | `List/List.tsx`             |
 
 #### 🔗 Navigation (2 composants)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
+
+| Composant        | Usage                       | Fichier                         |
+| ---------------- | --------------------------- | ------------------------------- |
 | **InternalLink** | Lien interne (React Router) | `InternalLink/InternalLink.tsx` |
-| **ExternalLink** | Lien externe sécurisé | `ExternalLink/ExternalLink.tsx` |
-| **Navbar** | Barre de navigation | `Navbar/Navbar.tsx` |
+| **ExternalLink** | Lien externe sécurisé       | `ExternalLink/ExternalLink.tsx` |
+| **Navbar**       | Barre de navigation         | `Navbar/Navbar.tsx`             |
 
 #### 🎛️ Formulaires (6 composants)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
-| **Button** | Bouton réutilisable | `Button/Button.tsx` |
-| **FormField** | Champ de formulaire | `FormField/FormField.tsx` |
-| **SelectField** | Select de formulaire | `SelectField/SelectField.tsx` |
-| **CheckboxField** | Checkbox avec label | `CheckboxField/CheckboxField.tsx` |
-| **FormRow** | Wrapper champs en colonnes | `FormRow/FormRow.tsx` |
-| **ButtonGroup** | Groupe de boutons | `ButtonGroup/ButtonGroup.tsx` |
+
+| Composant         | Usage                      | Fichier                           |
+| ----------------- | -------------------------- | --------------------------------- |
+| **Button**        | Bouton réutilisable        | `Button/Button.tsx`               |
+| **FormField**     | Champ de formulaire        | `FormField/FormField.tsx`         |
+| **SelectField**   | Select de formulaire       | `SelectField/SelectField.tsx`     |
+| **CheckboxField** | Checkbox avec label        | `CheckboxField/CheckboxField.tsx` |
+| **FormRow**       | Wrapper champs en colonnes | `FormRow/FormRow.tsx`             |
+| **ButtonGroup**   | Groupe de boutons          | `ButtonGroup/ButtonGroup.tsx`     |
 
 #### 📋 Listes Spécialisées (1 composant)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
-| **List** | Listes avec types spécialisés | `List/List.tsx` |
+
+<<<<<<< HEAD
+
+<<<<<<< HEAD
+
+| Composant | Usage                         | Fichier         |
+| --------- | ----------------------------- | --------------- |
+| **List**  | Listes avec types spécialisés | `List/List.tsx` |
 
 #### 🔔 Conteneurs & Sections (2 composants)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
+
+| Composant   | Usage                            | Fichier               |
+| ----------- | -------------------------------- | --------------------- |
 | **InfoBox** | Boîte info/succès/erreur/warning | `InfoBox/InfoBox.tsx` |
 
 #### 🪟 Modales (1 composant)
-| Composant | Usage | Fichier |
-|-----------|-------|---------|
+
+| Composant           | Usage                                   | Fichier                               |
+| ------------------- | --------------------------------------- | ------------------------------------- |
 | **ComingSoonModal** | Modale "page en cours de développement" | `ComingSoonModal/ComingSoonModal.tsx` |
 
+=======
+
+| Composant | Usage                         | Fichier         |
+| --------- | ----------------------------- | --------------- |
+| **List**  | Listes avec types spécialisés | `List/List.tsx` |
+
+=======
+
+| Composant | Usage                         | Fichier         |
+| --------- | ----------------------------- | --------------- |
+| **List**  | Listes avec types spécialisés | `List/List.tsx` |
+
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
+
+#### 🔔 Conteneurs & Sections (5 composants)
+
+| Composant    | Usage                            | Fichier                 |
+| ------------ | -------------------------------- | ----------------------- |
+| **InfoBox**  | Boîte info/succès/erreur/warning | `InfoBox/InfoBox.tsx`   |
+| **Section**  | Conteneur générique de contenu   | `Section/Section.tsx`   |
+| **Card**     | Carte avec élévation et hover    | `Card/Card.tsx`         |
+| **Carousel** | Carousel 2D rotatif automatique  | `Carousel/Carousel.tsx` |
+| **TabPanel** | Panneau à onglets générique      | `TabPanel/TabPanel.tsx` |
+
+<<<<<<< HEAD
+
+> > > > > > > # d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+> > > > > > >
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
@@ -688,8 +903,10 @@ Avant de créer un composant :
 
 **Total** : 18 composants réutilisables
 
+<<<<<<< HEAD
+<<<<<<< HEAD
 | Catégorie | Nombre | Types |
-|-----------|--------|-------|
+| ---------------------- | ------ | -------------------------------- |
 | 🎨 Structure de Page | 2 | Header, Wrapper |
 | 📝 Contenu | 4 | Titres, Paragraphes, Listes |
 | 🔗 Navigation | 3 | Liens internes, externes, Navbar |
@@ -697,6 +914,28 @@ Avant de créer un composant :
 | 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
 | 🔔 Conteneurs | 2 | InfoBox, Section |
 | 🪟 Modales | 1 | ComingSoonModal |
+=======
+| Catégorie | Nombre | Types |
+| ---------------------- | ------ | ------------------------------------------ |
+| 🎨 Structure de Page | 2 | Header, Wrapper |
+| 📝 Contenu | 4 | Titres, Paragraphes, Listes |
+| 🔗 Navigation | 3 | Liens internes, externes, Navbar |
+| 🎛️ Formulaires | 6 | Inputs, Buttons, Wrappers |
+| 📋 Listes Spécialisées | 1 | List (avec types spécialisés) |
+| 🔔 Conteneurs | 5 | InfoBox, Section, Card, Carousel, TabPanel |
+
+> > > > > > > # d340ed6 (feat: Ajout d'un composant TabPanel + Modif README + Refonte graphique pages formation + Ajout couleur index.css)
+> > > > > > >
+> > > > > > > | Catégorie              | Nombre | Types                                      |
+> > > > > > > | ---------------------- | ------ | ------------------------------------------ |
+> > > > > > > | 🎨 Structure de Page   | 2      | Header, Wrapper                            |
+> > > > > > > | 📝 Contenu             | 4      | Titres, Paragraphes, Listes                |
+> > > > > > > | 🔗 Navigation          | 3      | Liens internes, externes, Navbar           |
+> > > > > > > | 🎛️ Formulaires         | 6      | Inputs, Buttons, Wrappers                  |
+> > > > > > > | 📋 Listes Spécialisées | 1      | List (avec types spécialisés)              |
+> > > > > > > | 🔔 Conteneurs          | 5      | InfoBox, Section, Card, Carousel, TabPanel |
+> > > > > > >
+> > > > > > > 24c8027d6c2378ba709ee16cb8011d8aaf21ca18
 
 ---
 
@@ -709,5 +948,3 @@ Avant de créer un composant :
 ---
 
 **💡 Rappel** : TOUJOURS réutiliser les composants existants avant d'en créer de nouveaux !
-
-

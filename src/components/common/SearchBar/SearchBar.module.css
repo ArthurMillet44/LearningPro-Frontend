@@ -1,0 +1,22 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input {
+  width: 100%;
+  max-width: 600px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 16px;
+  outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+}
