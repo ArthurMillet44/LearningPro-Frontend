@@ -227,9 +227,6 @@ a:hover {
  * Responsive design
  */
 @media (max-width: 768px) {
-  #root {
-    padding: 1rem;
-  }
 
   h1 {
     font-size: 2rem;
