@@ -44,8 +44,6 @@ export default function ComingSoonModal({
       aria-label="Page en cours de développement"
     >
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <div className={styles.decorTop} aria-hidden="true" />
-
         <div className={styles.content}>
           <h2 className={styles.title}>
             {pageName ? `"${pageName}"` : "Cette page"} arrive bientôt
