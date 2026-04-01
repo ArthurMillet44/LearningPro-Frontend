@@ -74,7 +74,7 @@ export const useCart = (): UseCartReturn => {
     setItems([]);
   }, [handleAuthError]);
 
-  const total = items.reduce((sum, item) => sum + item.price, 0);
+  const total = items.reduce((sum, item) => sum + Number(item.price), 0);
 
   return { items, loading, error, total, removeItem, emptyCart };
 };

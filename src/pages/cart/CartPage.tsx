@@ -6,8 +6,8 @@ import Button from "../../components/common/Button/Button";
 import CartShoppingIcon from "../../assets/icons/CartShopping/CartShoppingIcon";
 import styles from "./CartPage.module.css";
 
-const formatPrice = (v: number) =>
-  v.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const formatPrice = (v: number | string) =>
+  Number(v).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
 function EmptyCart() {
   return (
@@ -90,19 +90,20 @@ const CartPage: FC = () => {
                 <span className={styles.totalAmount}>{formatPrice(total)}</span>
               </div>
 
-              <Button variant="primary" size="large" fullWidth>
-                Passer à la commande
-              </Button>
-
-              <Button
-                variant="primary"
-                size="large"
-                fullWidth
-                type="button"
-                onClick={() => emptyCart()}
-              >
-                Vider le panier
-              </Button>
+              <div className={styles.summaryActions}>
+                <Button variant="primary" size="large" fullWidth>
+                  Passer à la commande
+                </Button>
+                <Button
+                  variant="outline"
+                  size="large"
+                  fullWidth
+                  type="button"
+                  onClick={() => emptyCart()}
+                >
+                  Vider le panier
+                </Button>
+              </div>
             </aside>
           </div>
         )}
