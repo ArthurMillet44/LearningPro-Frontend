@@ -104,7 +104,26 @@ export const LoginPage = () => {
     const result = await login(credentials);
 
     if (result.success) {
-      navigate('/contact');
+      // Si une route précédente a été stockée dans `location.state.from`, y revenir.
+      // Sinon rediriger vers la page d'accueil `/`.
+      type LoginLocationState = { from?: { pathname?: string } | string } | null;
+      const state = location.state as LoginLocationState;
+
+      let redirectTo = "/";
+      if (state?.from) {
+        if (typeof state.from === "string") {
+          redirectTo = state.from;
+        } else if (
+          typeof state.from === "object" &&
+          state.from !== null &&
+          "pathname" in state.from &&
+          typeof state.from.pathname === "string"
+        ) {
+          redirectTo = state.from.pathname;
+        }
+      }
+
+      navigate(redirectTo, { replace: true });
     }
   };
 
