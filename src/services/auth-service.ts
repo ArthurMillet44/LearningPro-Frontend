@@ -228,6 +228,60 @@ export const logoutUser = async (): Promise<void> => {
 };
 
 /**
+ * Renouvelle l'access token via le refresh token
+ * Retourne true si le refresh a réussi, false sinon
+ */
+let _refreshPromise: Promise<boolean> | null = null;
+
+export const refreshTokens = async (): Promise<boolean> => {
+  // Si un refresh est déjà en cours, on attend son résultat
+  if (_refreshPromise) return _refreshPromise;
+
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return false;
+
+  _refreshPromise = (async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken }),
+      });
+
+      if (!response.ok) {
+        removeAuthToken();
+        removeRefreshToken();
+        removeUserData();
+        return false;
+      }
+
+      const data = await response.json();
+      if (data.accessToken) storeAuthToken(data.accessToken);
+      if (data.refreshToken) storeRefreshToken(data.refreshToken);
+      return true;
+    } catch {
+      return false;
+    }
+  })().finally(() => {
+    _refreshPromise = null;
+  });
+
+  return _refreshPromise;
+};
+
+/**
+ * Décode le timestamp d'expiration d'un JWT (sans vérifier la signature)
+ */
+export const getTokenExpiry = (token: string): number | null => {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return typeof payload.exp === 'number' ? payload.exp : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
  * Vérifie si l'utilisateur est authentifié
  */
 export const isAuthenticated = (): boolean => {
