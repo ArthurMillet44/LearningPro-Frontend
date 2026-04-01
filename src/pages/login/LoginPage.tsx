@@ -30,12 +30,14 @@ export const LoginPage = () => {
   const signupMessage =
     (location.state as { signupMessage?: string } | null)?.signupMessage ?? null;
 
+  const redirectTo = (location.state as { from?: string } | null)?.from ?? '/';
+
   // Redirection si déjà authentifié
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/contact');
+      navigate(redirectTo, { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, redirectTo]);
 
   useEffect(() => {
     const state = location.state as { signupMessage?: string } | null;
