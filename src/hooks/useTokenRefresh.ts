@@ -1,11 +1,6 @@
 import { useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  getAuthToken,
-  removeAuthToken,
-  removeRefreshToken,
-  removeUserData,
-} from "../services/auth-service";
+import { getUserData, logoutUser } from "../services/auth-service";
 
 // Déconnexion après 30 min d'inactivité
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
@@ -19,18 +14,16 @@ const ACTIVITY_EVENTS = [
 export const useTokenRefresh = () => {
   const navigate = useNavigate();
 
-  // Déconnecte l'utilisateur et supprime ses données du navigateur
-  // puis le redirige vers la page de connexion
-  const logout = useCallback(() => {
-    removeAuthToken();
-    removeRefreshToken();
-    removeUserData();
+  // On appelle le backend pour révoquer le cookie de refresh token,
+  // Puis on supprime les données utilisateur et redirige vers le login
+  const logout = useCallback(async () => {
+    await logoutUser();
     navigate("/login");
   }, [navigate]);
 
   useEffect(() => {
-    // Si l'utilisateur n'est pas connecté alors rien à surveiller
-    if (!getAuthToken()) return;
+    // Si l'utilisateur n'est pas connecté, rien à surveiller
+    if (!getUserData()) return;
 
     let inactivityTimer: ReturnType<typeof setTimeout>;
 

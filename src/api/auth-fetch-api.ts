@@ -1,4 +1,4 @@
-import { getAuthToken, refreshTokens } from "../services/auth-service";
+import { refreshTokens } from "../services/auth-service";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
@@ -7,22 +7,22 @@ const redirectToLogin = () => {
   window.location.href = "/login";
 };
 
-// Fonction centrale pour tous les appels API authentifiés qui ajoute automatiquement le token de l'utilisateur à chaque requête
+// Fonction centrale pour tous les appels API authentifiés.
+// Le cookie d'access token est envoyé automatiquement par le navigateur via credentials: 'include'.
 export const authenticatedFetch = async (
   path: string,
   options: RequestInit = {},
 ): Promise<Response> => {
-  // Construit les headers avec le token JWT actuel de l'utilisateur
-  const buildHeaders = () => ({
+  const headers = {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${getAuthToken()}`,
     ...((options.headers as Record<string, string>) ?? {}),
-  });
+  };
 
-  // Envoi de la requête au serveur
+  // Le cookie est transmis automatiquement par le navigateur
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
-    headers: buildHeaders(),
+    headers,
+    credentials: "include",
   });
 
   // Si le serveur ne répond pas "accès refusé", on retourne la réponse telle quelle
@@ -37,9 +37,10 @@ export const authenticatedFetch = async (
     return response;
   }
 
-  // Le renouvellement a réussi → on refait la requête originale avec le nouveau token
+  // Le renouvellement a réussi → on refait la requête avec le nouveau cookie
   return fetch(`${API_BASE_URL}${path}`, {
     ...options,
-    headers: buildHeaders(),
+    headers,
+    credentials: "include",
   });
 };

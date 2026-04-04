@@ -6,7 +6,7 @@
 import React, { useState, useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks/use-auth";
-import { getRefreshToken, refreshTokens } from "../../../services/auth-service";
+import { refreshTokens } from "../../../services/auth-service";
 import LoadingScreen from "../LoadingScreen/LoadingScreen";
 
 interface ProtectedRouteProps {
@@ -20,13 +20,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
-
-  // On vérifie si l'utilisateur peut accéder à la page
-  // Si l'utilisateur est déjà connecté on n'a pas besoin de vérifier
   const [checking, setChecking] = useState(!isAuthenticated);
-
-  // On vérifie si l'utilisateur a le droit d'accéder à la page
-  // Si l'utilisateur est déjà connecté il a le droit
   const [allowed, setAllowed] = useState(isAuthenticated);
 
   useEffect(() => {
@@ -37,16 +31,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       return;
     }
 
-    // L'utilisateur n'est pas connecté et n'a pas de refresh token
-    // → impossible de renouveler la session, on le redirige vers le login
-    if (!getRefreshToken()) {
-      setAllowed(false);
-      setChecking(false);
-      return;
-    }
-
-    // L'utilisateur n'est pas connecté mais il a un refresh token
-    // → on essaie de renouveler sa session avant de décider
+    // L'utilisateur n'est pas connecté → on tente un refresh silencieux
+    // Le cookie de refresh token est envoyé automatiquement par le navigateur
+    // si  pas de cookie valide ->  échec
     const tryRefresh = async () => {
       const success = await refreshTokens();
       setAllowed(success);
