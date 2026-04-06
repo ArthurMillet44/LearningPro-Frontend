@@ -3,12 +3,11 @@
  * Protège les routes nécessitant une authentification
  */
 
-import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../../hooks/use-auth';
-
-
-
+import React, { useState, useEffect } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../../hooks/use-auth";
+import { refreshTokens } from "../../../services/auth-service";
+import LoadingScreen from "../LoadingScreen/LoadingScreen";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -17,26 +16,42 @@ interface ProtectedRouteProps {
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
-  redirectTo = '/login',
+  redirectTo = "/login",
 }) => {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated } = useAuth();
   const location = useLocation();
+  const [checking, setChecking] = useState(!isAuthenticated);
+  const [allowed, setAllowed] = useState(isAuthenticated);
 
-  // Affichage d'un loader pendant la vérification de l'authentification
-  if (loading) {
-    return (
-      <div className="protected-route-loading">
-        <div className="spinner"></div>
-        <p>Vérification de l'authentification...</p>
-      </div>
-    );
+  useEffect(() => {
+    // L'utilisateur est déjà connecté -> pas besoin de vérifier
+    if (isAuthenticated) {
+      setAllowed(true);
+      setChecking(false);
+      return;
+    }
+
+    // L'utilisateur n'est pas connecté → on tente un refresh silencieux
+    // Le cookie de refresh token est envoyé automatiquement par le navigateur
+    // si  pas de cookie valide ->  échec
+    const tryRefresh = async () => {
+      const success = await refreshTokens();
+      setAllowed(success);
+      setChecking(false);
+    };
+
+    tryRefresh();
+  }, [isAuthenticated]);
+
+  if (checking) {
+    return <LoadingScreen text="Vérification de la session..." />;
   }
 
-  // Redirection vers la page de connexion si non authentifié
-  if (!isAuthenticated) {
+  // Accès refusé → on redirige vers le login en mémorisant la page demandée
+  if (!allowed) {
     return <Navigate to={redirectTo} state={{ from: location }} replace />;
   }
 
-  // Affichage du contenu protégé si authentifié
+  // Accès autorisé → on affiche la page demandée
   return <>{children}</>;
 };

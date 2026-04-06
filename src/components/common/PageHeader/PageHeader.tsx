@@ -3,8 +3,8 @@
  * Utilisé pour afficher le titre et sous-titre d'une page
  * avec le gradient bleu de la charte graphique
  */
-import type { FC, ReactNode } from 'react';
-import styles from './PageHeader.module.css';
+import type { FC, ReactNode } from "react";
+import styles from "./PageHeader.module.css";
 
 interface PageHeaderProps {
   /** Titre principal de la page */
@@ -25,13 +25,13 @@ interface PageHeaderProps {
  */
 const PageHeader: FC<PageHeaderProps> = ({ title, subtitle, className }) => {
   return (
-    <section className={`${styles.header} ${className || ''}`}>
+    <section className={`${styles.header} ${className || ""}`}>
       <div className={styles.container}>
         <h1 className={styles.title}>{title}</h1>
         {subtitle && (
-          <p className={styles.subtitle}>
-            {typeof subtitle === 'string' ? subtitle : subtitle}
-          </p>
+          <div className={styles.subtitle}>
+            {typeof subtitle === "string" ? subtitle : subtitle}
+          </div>
         )}
       </div>
     </section>

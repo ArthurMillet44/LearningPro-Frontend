@@ -3,16 +3,24 @@
  * Gère l'état d'authentification de l'application
  */
 
-import { useState, useCallback } from 'react';
-import type { AuthState, LoginCredentials } from '../types/auth';
-import { loginUser, logoutUser, getCurrentUser, isAuthenticated } from '../services/auth-service';
-import { validateLoginForm, hasValidationErrors } from '../utils/validation-utils';
+import { useState, useCallback } from "react";
+import type { AuthState, LoginCredentials } from "../types/auth";
+import {
+  loginUser,
+  logoutUser,
+  getCurrentUser,
+  isAuthenticated,
+} from "../services/auth-service";
+import {
+  validateLoginForm,
+  hasValidationErrors,
+} from "../utils/validation-utils";
 
 export const useAuth = () => {
   const [authState, setAuthState] = useState<AuthState>({
     isAuthenticated: isAuthenticated(),
     user: getCurrentUser(),
-    token: localStorage.getItem('auth_token'),
+    token: null,
     loading: false,
     error: null,
   });
@@ -25,15 +33,15 @@ export const useAuth = () => {
     const validationErrors = validateLoginForm(credentials);
     if (hasValidationErrors(validationErrors)) {
       const errorMessage = Object.values(validationErrors)[0];
-      setAuthState(prev => ({
+      setAuthState((prev) => ({
         ...prev,
-        error: errorMessage || 'Erreur de validation',
+        error: errorMessage || "Erreur de validation",
       }));
       return { success: false, errors: validationErrors };
     }
 
     // Début du chargement
-    setAuthState(prev => ({
+    setAuthState((prev) => ({
       ...prev,
       loading: true,
       error: null,
@@ -42,28 +50,26 @@ export const useAuth = () => {
     try {
       const response = await loginUser(credentials);
 
-      const token = response.accessToken ?? response.token;
-
-      if (response.success && response.user && token) {
+      if (response.success && response.user) {
         setAuthState({
           isAuthenticated: true,
           user: response.user,
-          token,
+          token: null,
           loading: false,
           error: null,
         });
         return { success: true };
       } else {
-        setAuthState(prev => ({
+        setAuthState((prev) => ({
           ...prev,
           loading: false,
-          error: response.message || 'Identifiants incorrects',
+          error: response.message || "Identifiants incorrects",
         }));
         return { success: false, message: response.message };
       }
     } catch {
-      const errorMessage = 'Une erreur est survenue lors de la connexion';
-      setAuthState(prev => ({
+      const errorMessage = "Une erreur est survenue lors de la connexion";
+      setAuthState((prev) => ({
         ...prev,
         loading: false,
         error: errorMessage,
@@ -76,7 +82,7 @@ export const useAuth = () => {
    * Déconnecte l'utilisateur
    */
   const logout = useCallback(async () => {
-    setAuthState(prev => ({ ...prev, loading: true }));
+    setAuthState((prev) => ({ ...prev, loading: true }));
 
     try {
       await logoutUser();
@@ -88,7 +94,7 @@ export const useAuth = () => {
         error: null,
       });
     } catch {
-      console.error('Erreur lors de la déconnexion');
+      console.error("Erreur lors de la déconnexion");
       // Même en cas d'erreur, on déconnecte l'utilisateur côté client
       setAuthState({
         isAuthenticated: false,
@@ -104,7 +110,7 @@ export const useAuth = () => {
    * Efface l'erreur d'authentification
    */
   const clearError = useCallback(() => {
-    setAuthState(prev => ({ ...prev, error: null }));
+    setAuthState((prev) => ({ ...prev, error: null }));
   }, []);
 
   return {
