@@ -32,4 +32,4 @@ export const removeCartItem = async (itemId: number): Promise<CartResponse> =>
   );
 
 export const clearCart = async (): Promise<CartResponse> =>
-  toCartResponse(await authenticatedFetch("/api/cart", { method: "DELETE" }));
+  toCartResponse(await authenticatedFetch("/api/cart/delete", { method: "DELETE" }));
