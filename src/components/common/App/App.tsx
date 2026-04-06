@@ -18,6 +18,9 @@ import { useVerifyEmail } from "../../../hooks/useVerifyEmail";
 import Navbar from "../Navbar/Navbar";
 import { useAuth } from "../../../hooks/use-auth.ts";
 import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
+import { useTokenRefresh } from "../../../hooks/useTokenRefresh.ts";
+import CartPage from "../../../pages/cart/CartPage";
+import { ProtectedRoute } from "../ProtectedRoute/protected-route";
 /**
  * Composant wrapper pour VerifyEmailPending avec logique de resend email
  */
@@ -85,9 +88,15 @@ const HomePage: FC = () => {
  * Composant racine de l'application LearningPro
  * Structure principale du site avec routage
  */
+const TokenRefreshProvider: FC = () => {
+  useTokenRefresh();
+  return null;
+};
+
 export const App: FC = () => {
   return (
     <Router>
+      <TokenRefreshProvider />
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -107,6 +116,14 @@ export const App: FC = () => {
         <Route path="/email-verification" element={<EmailVerification />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/logout" element={<HandleLogout />} />
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute>
+              <CartPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </Router>
   );

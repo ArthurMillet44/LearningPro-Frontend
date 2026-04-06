@@ -205,10 +205,6 @@
   .forgot-password-link {
     align-self: center;
   }
-
-  .password-toggle {
-    top: 2.5rem;
-  }
 }
 
 /* Accessibilité - Mode sombre */

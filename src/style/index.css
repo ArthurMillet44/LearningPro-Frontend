@@ -103,7 +103,7 @@ body {
 
 #root {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
   display: flex;
@@ -227,9 +227,6 @@ a:hover {
  * Responsive design
  */
 @media (max-width: 768px) {
-  #root {
-    padding: 1rem;
-  }
 
   h1 {
     font-size: 2rem;
@@ -239,4 +236,15 @@ pre {
   white-space: pre-wrap;
   font-family: inherit;
   line-height: 1.6;
+}
+
+/* Masque l'icône natif de révélation de mot de passe par défaut pour tous les inputs password */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input::-webkit-password-reveal-button {
+  -webkit-appearance: none;
+  display: none;
 }

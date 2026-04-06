@@ -9,58 +9,26 @@ import type {
   SignupData,
   SignupResponse,
   User,
-} from '../types/auth';
+} from "../types/auth";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-/**
- * Stocke le token JWT dans le localStorage
- */
-const AUTH_TOKEN_KEY = 'auth_token';
-const AUTH_REFRESH_TOKEN_KEY = 'refresh_token';
-
-export const storeAuthToken = (token: string): void => {
-  localStorage.setItem(AUTH_TOKEN_KEY, token);
-};
-
-export const storeRefreshToken = (token: string): void => {
-  localStorage.setItem(AUTH_REFRESH_TOKEN_KEY, token);
-};
-
-/**
- * Récupère le token JWT depuis le localStorage
- */
-export const getAuthToken = (): string | null => {
-  return localStorage.getItem(AUTH_TOKEN_KEY);
-};
-
-export const getRefreshToken = (): string | null => {
-  return localStorage.getItem(AUTH_REFRESH_TOKEN_KEY);
-};
-
-/**
- * Supprime le token JWT du localStorage
- */
-export const removeAuthToken = (): void => {
-  localStorage.removeItem(AUTH_TOKEN_KEY);
-};
-
-export const removeRefreshToken = (): void => {
-  localStorage.removeItem(AUTH_REFRESH_TOKEN_KEY);
-};
+// Les tokens (access et refresh) sont désormais stockés dans des cookies HttpOnly
+// gérés automatiquement par le navigateur — le frontend ne les voit jamais.
 
 /**
  * Stocke les données utilisateur dans le localStorage
  */
 export const storeUserData = (user: User): void => {
-  localStorage.setItem('user_data', JSON.stringify(user));
+  localStorage.setItem("user_data", JSON.stringify(user));
 };
 
 /**
  * Récupère les données utilisateur depuis le localStorage
  */
 export const getUserData = (): User | null => {
-  const userData = localStorage.getItem('user_data');
+  const userData = localStorage.getItem("user_data");
   return userData ? JSON.parse(userData) : null;
 };
 
@@ -68,7 +36,7 @@ export const getUserData = (): User | null => {
  * Supprime les données utilisateur du localStorage
  */
 export const removeUserData = (): void => {
-  localStorage.removeItem('user_data');
+  localStorage.removeItem("user_data");
 };
 
 /**
@@ -90,24 +58,27 @@ type RawUser = {
 };
 
 const normalizeUser = (rawUser: RawUser): User => ({
-  id: rawUser.userId ?? rawUser.id ?? '',
-  email: rawUser.email ?? '',
-  firstName: rawUser.firstName ?? '',
-  lastName: rawUser.lastName ?? '',
-  role: rawUser.role ?? '',
+  id: rawUser.userId ?? rawUser.id ?? "",
+  email: rawUser.email ?? "",
+  firstName: rawUser.firstName ?? "",
+  lastName: rawUser.lastName ?? "",
+  role: rawUser.role ?? "",
   phone: rawUser.phone,
   address: rawUser.address,
   avatar: rawUser.avatar,
   createdAt: rawUser.createdAt,
 });
 
-export const loginUser = async (credentials: LoginCredentials): Promise<LoginResponse> => {
+export const loginUser = async (
+  credentials: LoginCredentials,
+): Promise<LoginResponse> => {
   try {
+    // credentials: 'include' est indispensable pour que le navigateur
+    // sauvegarde les cookies HttpOnly retournés par le serveur
     const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify(credentials),
     });
 
@@ -121,32 +92,20 @@ export const loginUser = async (credentials: LoginCredentials): Promise<LoginRes
 
     const data = await response.json();
 
-    // Stocke le token et les données utilisateur
-    const accessToken = data.accessToken ?? data.token;
-    const refreshToken = data.refreshToken;
-
-    if (accessToken) {
-      storeAuthToken(accessToken);
-    }
+    // Les tokens sont dans les cookies HttpOnly
     const normalizedUser = data.user ? normalizeUser(data.user) : undefined;
     if (normalizedUser) {
       storeUserData(normalizedUser);
     }
 
-    if (refreshToken) {
-      storeRefreshToken(refreshToken);
-    }
-
     return {
       success: true,
       message: data.message,
-      token: accessToken,
-      accessToken,
-      refreshToken,
       user: normalizedUser,
     };
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur lors de la connexion';
+    const message =
+      error instanceof Error ? error.message : "Erreur lors de la connexion";
     return {
       success: false,
       message,
@@ -159,7 +118,9 @@ export const loginUser = async (credentials: LoginCredentials): Promise<LoginRes
  * @param data - Données d'inscription
  * @returns Réponse du serveur
  */
-export const registerUser = async (data: SignupData): Promise<SignupResponse> => {
+export const registerUser = async (
+  data: SignupData,
+): Promise<SignupResponse> => {
   try {
     const payload = {
       firstName: data.firstName,
@@ -171,9 +132,9 @@ export const registerUser = async (data: SignupData): Promise<SignupResponse> =>
     };
 
     const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
     });
@@ -206,41 +167,69 @@ export const registerUser = async (data: SignupData): Promise<SignupResponse> =>
  */
 export const logoutUser = async (): Promise<void> => {
   try {
-    const token = getAuthToken();
-    
-    if (token) {
-      await fetch(`${API_BASE_URL}/api/auth/logout`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-    }
+    // credentials: 'include' envoie automatiquement le cookie de refresh token au backend
+    // qui se charge de le révoquer en base de données
+    await fetch(`${API_BASE_URL}/api/auth/logout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+    });
   } catch (error) {
-    console.error('Erreur lors de la déconnexion:', error);
+    console.error("Erreur lors de la déconnexion:", error);
   } finally {
-    // Nettoie toujours le localStorage
-    removeAuthToken();
-    removeRefreshToken();
+    // On supprime uniquement les données utilisateur du localStorage
+    // Les cookies sont effacés par le backend
     removeUserData();
   }
+};
+
+/**
+ * Renouvelle l'access token via le refresh token
+ * Retourne true si le refresh a réussi, false sinon
+ */
+let _refreshPromise: Promise<boolean> | null = null;
+
+export const refreshTokens = async (): Promise<boolean> => {
+  // Si un refresh est déjà en cours, on attend son résultat plutôt que d'en lancer un deuxième
+  if (_refreshPromise) return _refreshPromise;
+
+  _refreshPromise = (async () => {
+    try {
+      // Le cookie de refresh token est envoyé automatiquement par le navigateur
+      // Le backend retourne un nouveau cookie d'access token et un nouveau cookie de refresh token
+      const response = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        // Le refresh token est expiré ou invalide → on efface les données utilisateur
+        removeUserData();
+        return false;
+      }
+
+      return true;
+    } catch {
+      return false;
+    }
+  })().finally(() => {
+    _refreshPromise = null;
+  });
+
+  return _refreshPromise;
 };
 
 /**
  * Vérifie si l'utilisateur est authentifié
  */
 export const isAuthenticated = (): boolean => {
-  const token = getAuthToken();
-  return token !== null;
+  return getUserData() !== null;
 };
 
 /**
  * Récupère les informations de l'utilisateur connecté
  */
 export const getCurrentUser = (): User | null => {
-  if (!isAuthenticated()) {
-    return null;
-  }
   return getUserData();
 };

@@ -1,12 +1,14 @@
 import { useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useCourses } from "../../../hooks/useCourses";
+import { useAuth } from "../../../hooks/use-auth";
 import type { Course } from "../../../types/course";
 import Button from "../../../components/common/Button/Button";
 import TabPanel from "../../../components/common/TabPanel/TabPanel";
 import PageHeader from "../../../components/common/PageHeader/PageHeader";
 import LoadingScreen from "../../../components/common/LoadingScreen/LoadingScreen";
 import styles from "./FormationDetail.module.css";
+import { addCartItem } from "../../../api/cart-api";
 
 type Section = { label: string; field: keyof Course };
 
@@ -22,6 +24,10 @@ const SECTIONS: Section[] = [
 ];
 
 function TargetAudienceTabs({ course }: { course?: Course }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
+
   const renderTextWithBreaks = (text?: string) => {
     if (!text) return "Information non disponible.";
     const parts = text.split(/(?<=[.?!])\s+/);
@@ -34,6 +40,20 @@ function TargetAudienceTabs({ course }: { course?: Course }) {
         ))}
       </>
     );
+  };
+
+  const handleInscription = async () => {
+    if (!course) return;
+    if (!isAuthenticated) {
+      navigate("/login", { state: { from: location } });
+      return;
+    }
+    const resp = await addCartItem(course.moodleCourseId);
+    if (resp.success) {
+      navigate("/cart");
+    } else {
+      alert(resp.message || "Impossible d'ajouter au panier");
+    }
   };
 
   const tabs = SECTIONS.map((s) => ({
@@ -58,6 +78,7 @@ function TargetAudienceTabs({ course }: { course?: Course }) {
           className={styles.inscriptionButton}
           variant="primary"
           size="large"
+          onClick={handleInscription}
         >
           S'inscrire à la formation
         </Button>
@@ -66,7 +87,7 @@ function TargetAudienceTabs({ course }: { course?: Course }) {
   );
 }
 
-export default function Home() {
+export default function FormationDetail() {
   const { id } = useParams();
   const { courses } = useCourses();
 
