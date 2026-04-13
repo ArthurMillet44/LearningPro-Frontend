@@ -10,8 +10,9 @@ import Article from "../../components/common/Article/Article";
 import Paragraph from "../../components/common/Paragraph/Paragraph";
 import FormField from "../../components/common/FormField/FormField";
 import SelectField from "../../components/common/SelectField/SelectField";
-import Button from "../../components/common/Button/Button";
+import { CheckboxField } from "../../components/common/CheckboxField/CheckboxField";
 import FormRow from "../../components/common/FormRow/FormRow";
+import Button from "../../components/common/Button/Button";
 import ButtonGroup from "../../components/common/ButtonGroup/ButtonGroup";
 import { CONTACT_SUBJECTS } from "../../utils/contact-constants";
 import styles from "./ContactPage.module.css";
@@ -23,6 +24,7 @@ const ContactPage: FC = () => {
     isLoading,
     isSubmitted,
     handleChange,
+    handleCheckboxChange,
     handleSubmit,
   } = useContactForm();
 
@@ -41,134 +43,138 @@ const ContactPage: FC = () => {
             Les champs marqués d&apos;un{" "}
             <span className={styles.required}>*</span> sont obligatoires.
           </Paragraph>
-            {isSubmitted ? (
-              <section className={styles.successMessage}>
-                <Paragraph className={styles.successTitle}>
-                  <strong>Merci pour votre message !</strong>
+          {isSubmitted ? (
+            <section className={styles.successMessage}>
+              <Paragraph className={styles.successTitle}>
+                <strong>Merci pour votre message !</strong>
+              </Paragraph>
+              <Paragraph className={styles.successText}>
+                Nous avons bien reçu votre demande. Notre équipe vous répondra
+                dans les plus brefs délais.
+              </Paragraph>
+            </section>
+          ) : (
+            <form onSubmit={handleSubmit} className={styles.form}>
+              {/* Erreur générale */}
+              {errors.message && (
+                <Paragraph className={styles.generalError}>
+                  {errors.message}
                 </Paragraph>
-                <Paragraph className={styles.successText}>
-                  Nous avons bien reçu votre demande. Notre équipe vous répondra
-                  dans les plus brefs délais.
-                </Paragraph>
-              </section>
-            ) : (
-              <form onSubmit={handleSubmit} className={styles.form}>
-                {/* Erreur générale */}
-                {errors.message && (
-                  <Paragraph className={styles.generalError}>
-                    {errors.message}
-                  </Paragraph>
-                )}
+              )}
 
-                {/* Prénom et Nom */}
-                <FormRow>
-                  <FormField
-                    label="Prénom"
-                    name="firstName"
-                    placeholder="Jean"
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    error={errors.firstName}
-                    required
-                  />
-                  <FormField
-                    label="Nom"
-                    name="lastName"
-                    placeholder="Dupont"
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    error={errors.lastName}
-                    required
-                  />
-                </FormRow>
-
-                {/* Email et Téléphone */}
-                <FormRow>
-                  <FormField
-                    label="Email"
-                    name="email"
-                    type="email"
-                    placeholder="jean@example.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    error={errors.email}
-                    required
-                  />
-                  <FormField
-                    label="Téléphone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+33 6 12 34 56 78"
-                    value={formData.phone ?? ""}
-                    onChange={handleChange}
-                    error={errors.phone}
-                  />
-                </FormRow>
-
-                {/* Sujet */}
-                <SelectField
-                  label="Sujet"
-                  name="subject"
-                  options={CONTACT_SUBJECTS}
-                  placeholder="Sélectionnez un sujet"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  error={errors.subject}
-                  required
-                />
-
-                {/* Entreprise et Fonction */}
-                <FormRow>
-                  <FormField
-                    label="Entreprise (optionnel)"
-                    name="company"
-                    placeholder="Nom de votre entreprise"
-                    value={formData.company ?? ""}
-                    onChange={handleChange}
-                    error={errors.company}
-                  />
-                  <FormField
-                    label="Fonction (optionnel)"
-                    name="jobTitle"
-                    placeholder="Votre fonction"
-                    value={formData.jobTitle ?? ""}
-                    onChange={handleChange}
-                    error={errors.jobTitle}
-                  />
-                </FormRow>
-
-                {/* Message */}
+              {/* Prénom et Nom */}
+              <FormRow>
                 <FormField
-                  label="Message"
-                  name="message"
-                  placeholder="Décrivez votre demande en détail..."
-                  value={formData.message}
+                  label="Prénom"
+                  name="firstName"
+                  placeholder="Jean"
+                  value={formData.firstName}
                   onChange={handleChange}
-                  error={errors.message}
+                  error={errors.firstName}
                   required
-                  multiline
-                  rows={6}
                 />
+                <FormField
+                  label="Nom"
+                  name="lastName"
+                  placeholder="Dupont"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  error={errors.lastName}
+                  required
+                />
+              </FormRow>
 
-                {/* Acceptation des conditions */}
-                <Paragraph>
-                  En soumettant ce formulaire, vous acceptez que les informations recueillies soient utilisées afin de traiter votre demande de contact et ne soient pas utilisées à d'autres fins.
-                </Paragraph>
+              {/* Email et Téléphone */}
+              <FormRow>
+                <FormField
+                  label="Email"
+                  name="email"
+                  type="email"
+                  placeholder="jean@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  error={errors.email}
+                  required
+                />
+                <FormField
+                  label="Téléphone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+33 6 12 34 56 78"
+                  value={formData.phone ?? ""}
+                  onChange={handleChange}
+                  error={errors.phone}
+                />
+              </FormRow>
 
-                {/* Boutons */}
-                <ButtonGroup>
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="large"
-                    isLoading={isLoading}
-                  >
-                    Envoyer votre message
-                  </Button>
-                </ButtonGroup>
-              </form>
-            )}
-          </Article>
+              {/* Sujet */}
+              <SelectField
+                label="Sujet"
+                name="subject"
+                options={CONTACT_SUBJECTS}
+                placeholder="Sélectionnez un sujet"
+                value={formData.subject}
+                onChange={handleChange}
+                error={errors.subject}
+                required
+              />
+
+              {/* Entreprise et Fonction */}
+              <FormRow>
+                <FormField
+                  label="Entreprise (optionnel)"
+                  name="company"
+                  placeholder="Nom de votre entreprise"
+                  value={formData.company ?? ""}
+                  onChange={handleChange}
+                  error={errors.company}
+                />
+                <FormField
+                  label="Fonction (optionnel)"
+                  name="jobTitle"
+                  placeholder="Votre fonction"
+                  value={formData.jobTitle ?? ""}
+                  onChange={handleChange}
+                  error={errors.jobTitle}
+                />
+              </FormRow>
+
+              {/* Message */}
+              <FormField
+                label="Message"
+                name="message"
+                placeholder="Décrivez votre demande en détail..."
+                value={formData.message}
+                onChange={handleChange}
+                error={errors.message}
+                required
+                multiline
+                rows={6}
+              />
+
+              {/* Acceptation des conditions */}
+              <CheckboxField
+                label="En soumettant ce formulaire, vous acceptez que les informations recueillies soient utilisées afin de traiter votre demande de contact et ne soient pas utilisées à d'autres fins."
+                name="acceptTerms"
+                checked={formData.acceptTerms}
+                onChange={handleCheckboxChange}
+                error={errors.acceptTerms}
+              />
+
+              {/* Boutons */}
+              <ButtonGroup>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="large"
+                  isLoading={isLoading}
+                >
+                  Envoyer votre message
+                </Button>
+              </ButtonGroup>
+            </form>
+          )}
+        </Article>
       </ContentSection>
     </div>
   );
