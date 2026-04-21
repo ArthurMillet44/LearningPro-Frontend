@@ -1,52 +1,56 @@
-/**
- * Composant Card générique réutilisable
- */
+import type { FC } from "react";
+import { Clock, ArrowRight } from "lucide-react";
+import styles from "./Card.module.css";
 
-import type { FC, ReactNode } from 'react';
-import styles from './Card.module.css';
-
-interface CardProps {
-  /** Contenu de la card */
-  children: ReactNode;
-  /** Classe CSS personnalisée optionnelle */
-  className?: string;
-  /** Handler au clic sur la card */
-  onClick?: () => void;
-  /** Style personnalisé */
-  style?: React.CSSProperties;
-  /** Afficher le badge Premium en coin supérieur gauche */
-  showPremiumBadge?: boolean;
-  /** Texte du badge (par défaut: "Premium") */
-  badgeText?: string;
+interface CourseCardProps {
+  title: string;
+  price: string;
+  duration?: string | null;
+  targetAudience?: string | null;
+  onNavigate: () => void;
 }
 
-/**
- * Composant Card - Carte générique avec style par défaut
- * @example
- * <Card>
- *   <h3>Titre</h3>
- *   <p>Contenu</p>
- * </Card>
- */
-const Card: FC<CardProps> = ({ 
-  children, 
-  className, 
-  onClick, 
-  style,
-  showPremiumBadge = false,
-  badgeText = ''
+const Card: FC<CourseCardProps> = ({
+  title,
+  price,
+  duration,
+  targetAudience,
+  onNavigate,
 }) => {
   return (
-    <div 
-      className={`${styles.card} ${className || ''}`}
-      onClick={onClick}
-      style={style}
-    >
-      {showPremiumBadge && (
-        <span className={styles.premiumBadge} data-text={badgeText}></span>
-      )}
-      {children}
-    </div>
+    <article className={styles.card}>
+      {/* Zone visuelle */}
+      <div className={styles.visual}>
+        <span className={styles.initial}>{title.charAt(0)}</span>
+        <span className={styles.badge}>Formation</span>
+      </div>
+
+      {/* Contenu */}
+      <div className={styles.content}>
+        <h3 className={styles.title}>{title}</h3>
+
+        {targetAudience && (
+          <p className={styles.description}>{targetAudience}</p>
+        )}
+
+        <ul className={styles.meta}>
+          {duration && (
+            <li className={styles.metaItem}>
+              <Clock className={styles.metaIcon} />
+              <span>Durée : {duration}</span>
+            </li>
+          )}
+        </ul>
+
+        <div className={styles.footer}>
+          <span className={styles.price}>{price}</span>
+          <button className={styles.cta} onClick={onNavigate}>
+            En savoir plus
+            <ArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+    </article>
   );
 };
 
