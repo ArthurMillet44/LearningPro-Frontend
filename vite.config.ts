@@ -1,7 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { loadEnv } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({mode }) => {
+  // Charge les variables d'environnement
+  const env = loadEnv(mode, process.cwd(), '')
+
+  return {
+    plugins: [react()],
+    define: {
+      // Expose la variable d'environnement API_BASE_URL
+      'import.meta.env.API_BASE_URL': JSON.stringify(env.API_BASE_URL),
+    },
+  }
 })

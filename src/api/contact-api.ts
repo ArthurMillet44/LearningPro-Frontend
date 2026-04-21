@@ -2,8 +2,7 @@
  * Service API pour les demandes de contact
  */
 import type {ContactFormData, ContactSubmissionResponse} from '../types/contact';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+import { API_BASE_URL } from '../config/api-config';
 
 /**
  * Soumet le formulaire de contact au serveur
