@@ -1,0 +1,292 @@
+/* Styles globaux LearningPro */
+
+/**
+ * Charte graphique officielle
+ * Ref: doc/design/branding.md
+ */
+ :root {
+    /* Couleurs de marque - LearningPro */
+    --primary: #1c4857; /* Bleu turquoise - dominante */
+    --secondary: #f5ba30;
+    --accent-warm: #2f6475; /* Jaune doux - CTA secondaires */
+    --accent-soft: #f78ca0; /* Rose corail - accents doux */
+
+    /* Couleurs neutres */
+    --bg-light: #ffffff; /* Gris clair - zones neutres */
+    --text-dark: #333333; /* Gris foncé - textes contrastés */
+    --text-light: #ffffff; /* Blanc - textes sur fond sombre */
+    --text-light-blue: #30a6d1; /* Bleu clair - liens et accents */
+    --text-dark-blue-subtitle: #5ac9f1; /* Bleu très clair - sous-titres */
+    --text-light-gray: #c2bdbd; /* Gris clair - textes secondaires et placeholder */
+    --text-gray: #777272; /* Gris moyen - textes neutres */
+    --text-black: #000000; /* Noir pur - titres et éléments très contrastés */
+  --bg-dark: #242424; /* Gris très foncé - fond alternative */
+    --bg-button-dark: #031d25; /* Gris très foncé - fond des boutons */
+    --bg-dark-blue: #0a2630; /* Bleu très foncé */
+    --bg-light-dark: #1a1a1a; /* Noir clair - cartes et sections */
+    --bg-light-silver: #e0e0e0; /* Argent clair - éléments secondaires */
+  --bg-orange-light: #ff512f; /* Orange clair - accents chauds */
+  --bg-light-red: #cc3f47; /* Rouge clair - accents chauds */
+  --bg-yellow: #f09819; /* Jaune clair - accents chauds */
+
+    /* Couleurs d'alerte */
+    --alert-success-bg: #e8f5e9; /* Vert clair */
+    --alert-success-color: #2e7d32; /* Vert foncé */
+    --alert-success-border: #4caf50; /* Vert */
+    --alert-success-shadow: 0 4px 16px rgba(76, 175, 80, 0.25); /* Ombre verte */
+    --alert-error-bg: #ffebee; /* Rose clair */
+    --alert-error-color: #c62828; /* Rose foncé */
+    --alert-error-border: #f78ca0; /* Rose corail */
+    --alert-error-shadow: 0 4px 16px rgba(244, 67, 54, 0.25); /* Ombre rouge */
+    --alert-warning-bg: #fff3e0; /* Orange clair */
+    --alert-warning-color: #e65100; /* Orange foncé */
+    --alert-warning-border: #ff9800; /* Orange */
+    --alert-warning-shadow: 0 4px 16px rgba(255, 152, 0, 0.25); /* Ombre orange */
+    --alert-info-bg: #e3f2fd; /* Bleu clair */
+    --alert-info-color: #1565c0; /* Bleu foncé */
+    --alert-info-border: #2196f3; /* Bleu */
+    --alert-info-shadow: 0 4px 16px rgba(33, 150, 243, 0.25); /* Ombre bleue */
+
+    /* Mode sombre - couleurs d'alerte */
+    --alert-success-bg-dark: rgba(76, 175, 80, 0.25);
+    --alert-success-color-dark: #66bb6a;
+    --alert-success-border-dark: #66bb6a;
+    --alert-success-shadow-dark: 0 4px 16px rgba(76, 175, 80, 0.3);
+    --alert-error-bg-dark: rgba(244, 67, 54, 0.25);
+    --alert-error-color-dark: #ef5350;
+    --alert-error-border-dark: #ef5350;
+    --alert-error-shadow-dark: 0 4px 16px rgba(244, 67, 54, 0.3);
+    --alert-warning-bg-dark: rgba(255, 152, 0, 0.25);
+    --alert-warning-color-dark: #ffa726;
+    --alert-warning-border-dark: #ffa726;
+    --alert-warning-shadow-dark: 0 4px 16px rgba(255, 152, 0, 0.3);
+    --alert-info-bg-dark: rgba(33, 150, 243, 0.25);
+    --alert-info-color-dark: #42a5f5;
+    --alert-info-border-dark: #42a5f5;
+    --alert-info-shadow-dark: 0 4px 16px rgba(33, 150, 243, 0.3);
+
+    /* Dimensions et transitions */
+    --border-radius: 8px; /* Boutons arrondis */
+    --transition: 0.3s ease; /* Transitions fluides */
+
+    /* Box Shadows - Cards */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover:
+    0 8px 30px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-card-dark:
+    0 4px 20px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(255, 255, 255, 0.08),
+    0 1px 4px rgba(255, 255, 255, 0.05);
+  --shadow-card-hover-dark:
+    0 8px 30px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(255, 255, 255, 0.08);
+
+  /* Box Shadows - Carousel Cards */
+  --shadow-carousel-card:
+    0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-carousel-card-hover:
+    0 15px 50px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow-carousel-card-dark:
+    0 10px 40px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(255, 255, 255, 0.05);
+  --shadow-carousel-card-hover-dark:
+    0 15px 50px rgba(255, 255, 255, 0.18), 0 8px 20px rgba(255, 255, 255, 0.12),
+    0 4px 10px rgba(255, 255, 255, 0.08);
+
+  /* Box Shadows - Boutons */
+  --shadow-button:
+    0 4px 16px rgba(55, 172, 212, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-button-hover:
+    0 6px 20px rgba(55, 172, 212, 0.4), 0 3px 10px rgba(0, 0, 0, 0.15);
+
+  /* Typography - par défaut */
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    /* Mode couleur */
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: var(--bg-dark);
+
+    /* Optimisations de rendu */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/**
+ * Palette sombre (défaut)
+ */
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 320px;
+    color: var(--text-light);
+    background-color: var(--bg-dark);
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+    color: var(--primary); /* Bleu turquoise pour titres */
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--primary);
+}
+
+p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/**
+ * Styles de boutons par défaut
+ */
+button {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+button:hover {
+    background-color: #2ba3c7; /* Bleu légèrement plus foncé */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/**
+ * Boutons CTA secondaires (accent chaud)
+ */
+button.cta-secondary {
+    background-color: var(--accent-warm);
+    color: var(--text-dark);
+}
+
+button.cta-secondary:hover {
+    background-color: #f5ba30;
+    box-shadow: 0 4px 12px rgba(253, 203, 88, 0.3);
+}
+
+/**
+ * Liens
+ */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+@media (prefers-color-scheme: dark) {
+    h1 {
+        color: var(--text-light-blue);
+    }
+
+    a {
+        color: var(--text-light-blue);
+    }
+
+    #root {
+        background-color: var(--bg-dark-blue);
+    }
+}
+
+a:hover {
+    color: var(--accent-warm);
+    text-decoration: underline;
+}
+
+/**
+ * Palette claire (mode light)
+ */
+@media (prefers-color-scheme: light) {
+    :root {
+        color: var(--text-dark);
+        background-color: #ffffff;
+    }
+
+    body {
+        color: var(--text-dark);
+        background-color: #ffffff;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--primary);
+    }
+
+    p {
+        color: var(--text-dark);
+    }
+
+    button {
+        box-shadow: 0 2px 8px rgba(55, 172, 212, 0.2);
+    }
+}
+
+/**
+ * Responsive design
+ */
+@media (max-width: 768px) {
+    #root {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+/* Masque l'icône natif de révélation de mot de passe par défaut pour tous les inputs password */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input::-webkit-password-reveal-button {
+  -webkit-appearance: none;
+  display: none;
+}

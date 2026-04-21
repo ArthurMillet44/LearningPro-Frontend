@@ -1,0 +1,56 @@
+/**
+ * Styles pour la page d'attente de vérification d'email
+ */
+
+/* Boîte d'information principale */
+
+.emailDisplay {
+  background-color: #ffffff;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  display: inline-block;
+  margin: 0;
+  font-family: 'Monaco', 'Courier New', monospace;
+  border: 1px solid var(--primary);
+}
+
+/* Section de redenvoi */
+.resendSection {
+  background-color: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.resendLabel {
+  margin-bottom: 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.resendButton {
+  width: 100%;
+  color: var(--text-light);
+  max-width: 250px;
+}
+
+.resendButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Accessibilité  mode sombre*/
+@media (prefers-color-scheme: dark) {
+  .emailDisplay {
+    background-color: var(--bg-light-dark);
+  }
+
+  .resendSection {
+    background-color: var(--bg-light-dark);
+    border: 1px solid #444;
+  }
+}

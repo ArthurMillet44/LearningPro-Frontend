@@ -1,0 +1,69 @@
+/**
+ * Styles pour le composant InfoBox
+ */
+
+.infoBox {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+}
+
+/* Variants */
+.info {
+  background-color: #f0f9ff;
+  border-left: 4px solid var(--primary);
+  color: var(--text-dark);
+}
+
+.success {
+  background-color: #f0fdf4;
+  border-left: 4px solid #22c55e;
+  color: #22c55e;
+}
+
+.warning {
+  background-color: #fffbf0;
+  border-left: 4px solid var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.error {
+  background-color: #fff5f5;
+  border-left: 4px solid #e74c3c;
+  color: #e74c3c;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 480px) {
+  .infoBox {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .icon {
+    font-size: 1.25rem;
+  }
+}
+
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .infoBox {
+    background-color: var(--bg-light-dark);
+  }
+
+  .success {
+    color: var(--text-light);
+  }
+}
