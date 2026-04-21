@@ -1,93 +1,211 @@
-# LearningPro
+# 🎓 LearningPro – Plateforme de formation digitalisée
 
+## 🚀 À propos du projet
 
+**LearningPro** est un organisme de formation spécialisé dans la digitalisation de la formation et l'ingénierie pédagogique. Ce projet combine un site web vitrine moderne avec une plateforme LMS Moodle complète pour proposer une expérience d'apprentissage intégrée.
 
-## Getting started
+### 📋 Informations clés
+- **Fondatrice** : Latifa Lhami
+- **Responsable projet** : Christophe Herrou
+- **Équipe** : Étudiants Sup de Vinci (web, graphisme)
+- **Localisation** : Dreux (28), France
+- **Mise en ligne** : Juin 2026
+- **Domaine** : www.learningpro.fr
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🏗️ Architecture du projet
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Le projet se compose de **deux piliers majeurs** :
 
-## Add your files
+### 1. **Site Web Vitrine**
+- React 19 + TypeScript + Vite + React Router
+- Pages : Accueil, Formations, Services, Boutique, Blog, Contact
+- E-commerce intégré (paiement sécurisé, factures)
+- Newsletter, chatbot, intégrations réseaux sociaux
+- **Conformité** : RGPD, WCAG 2.1, responsive design
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 2. **Plateforme LMS**
+- Moodle (open source, 1900+ plugins disponibles)
+- Activités pédagogiques complètes (quizz, forums, travaux en groupe)
+- Intégrations : ERP Dolibarr, xAPI/LRS, classe virtuelle
+- Gamification, IA, analytics avancées
+- Hébergement France, sécurité renforcée
+
+## 📁 Structure du projet
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/learningpro1/learningpro.git
-git branch -M main
-git push -uf origin main
+LearningPro/
+├── .github/
+│   ├── copilot-instructions.md     # Instructions pour Copilot
+│   ├── git-commit-instructions.md  # Guide des messages de commit
+│   └── PERSONA.md                  # personnalité et directives IA
+├── doc/
+│   ├── INDEX.md                    # Point d'entrée documentation (lire d'abord)
+│   ├── guides/                     # Guides pour développeurs, designers, PM, QA
+│   ├── features/                   # Guides par fonctionnalité (ex : page contact)
+│   ├── technical/                  # Documentation technique (architecture, sécurité, intégrations)
+│   ├── project/                    # Cahier des charges, timeline
+│   └── design/                     # Charte graphique, composants UI, maquettes
+├── src/
+│	├── api/                        # Appels HTTP (fetch natif)
+│	├── assets/                     # Images, logos, fonts
+│	├── components/                 # Composants React réutilisables
+│	│   ├── common/                 # Button, Card, Header, Footer, Navbar
+│	│   │   └── App/                # Composant App (routage)
+│	│   │       └── App.tsx         # Routage principal
+│	│   └── pages/                  # Composants page-spécifiques
+│	├── hooks/                      # Custom hooks (useCourses, useCart, etc.)
+│	├── pages/                      # Pages organisées par sous-dossiers
+│	│   ├── contact/                # Page de contact
+│	│   ├── home/                   # Page d'accueil (futur)
+│	│   └── main.tsx                # Point d'entrée
+│	├── services/                   # Logique métier (auth, cart, payment, analytics)
+│	├── style/                      # CSS global (index.css)
+│	├── types/                      # Interfaces TypeScript
+│	└── utils/                      # Utilitaires (formatage, validation, constants)
+├── QUICKSTART.md                   # Guide rapide
+├── README.md                       # Ce fichier
+└── package.json                    # Dépendances et scripts
 ```
 
-## Integrate with your tools
+## 🎨 Charte graphique
 
-* [Set up project integrations](https://gitlab.com/learningpro1/learningpro/-/settings/integrations)
+### Couleurs principales
+- 🩵 **Bleu turquoise** (#37ACD4) : couleur dominante, identité de marque
+- 💛 **Jaune doux** (#FDCB58) : accents, boutons, survols
+- 🩷 **Rose corail** (#F78CA0) : éléments d'accent secondaires
+- ⚪ **Blanc** (#FFFFFF) : fond principal
+- 🌫️ **Gris clair** (#F5F5F5) : zones neutres
 
-## Collaborate with your team
+### Style graphique
+- Design flat et lumineux
+- Boutons arrondis avec effets de survol
+- Dégradés bleus
+- Visuels pédagogiques et bienveillants
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## 🚀 Installation et démarrage
 
-## Test and Deploy
+### Prérequis
+- Node.js 18+ 
+- npm ou yarn
 
-Use the built-in continuous integration in GitLab.
+### Installation
+```bash
+# Clone le repo
+git clone [repo-url]
+cd LearningPro
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+# Installe les dépendances
+npm install
 
-***
+# Lance le serveur de développement
+npm run dev
 
-# Editing this README
+# Build pour la production
+npm run build
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Lint le code
+npm run lint
+```
 
-## Suggestions for a good README
+## 📚 Documentation
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+La documentation complète est centralisée dans le dossier `doc/` pour faciliter la navigation.
 
-## Name
-Choose a self-explaining name for your project.
+### Autres ressources
+- **Cahier des charges complet** : `doc/project/cahier-des-charges.md` (source de vérité)
+- **Philosophie documentaire** : `PERSONA.md`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 🔧 Stack technique
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Frontend
+- React 19.2.0
+- TypeScript 5.9.3
+- React Router 7.12.0
+- Vite 7.2.4
+- ESLint 9.39.1
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Infrastructure
+- Hébergement : Clever Cloud (France)
+- Conformité : RGPD, WCAG 2.1
+- Domaine : www.learningpro.fr
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Intégrations prévues
+- Google Analytics 4
+- Paiement sécurisé (Stripe ou équivalent)
+- Moodle LMS
+- ERP Dolibarr
+- Réseaux sociaux
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 📊 Objectifs année 1 (2026-2027)
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+| Métrique | Objectif |
+|----------|----------|
+| Trafic mensuel | 300-600 visiteurs |
+| Taux de conversion | 2-3% |
+| Leads collectés | 10-20/mois |
+| Inscriptions newsletter | 5-10% du trafic |
+| Taux de rétention | 20% |
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 🤝 Contribution
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Veuillez consulter `CONTRIBUTING.md` pour les directives de contribution et les conventions du projet.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Points clés
+- TypeScript obligatoire pour les nouveaux fichiers
+- Respecter la séparation des responsabilités (SRP)
+- Centraliser la configuration dans `.env` (préfixe VITE_)
+- Commentaires en français, clairs et concis
+- Validations intermédiaires avec l'équipe pour les choix structurants
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 📅 Timeline du projet
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+| Phase | Dates | Jalons |
+|-------|-------|--------|
+| **Validation** | Nov 2025 | ✅ Cahier des charges validé |
+| **Conception** | Déc-Janv 2026 | Maquettes, wireframes |
+| **Développement** | Fév-Avril 2026 | Code, intégrations |
+| **Évaluation** | Mai 2026 | Tests, ajustements |
+| **Mise en ligne** | Juin 2026 | Production |
 
-## License
-For open source projects, say how it is licensed.
+## 📞 Contacts
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- **Commanditaire** : Latifa Lhami (lhamilatifa@gmail.com | 07.66.46.62.19)
+- **Responsable projet** : Christophe Herrou
+
+## 📋 License et propriété intellectuelle
+
+Ce projet est propriété de Learning Pro et développé par les étudiants de Sup de Vinci.
+
+---
+
+**Dernière mise à jour** : 26 janvier 2026
+install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x)
+and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom)
+for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+    globalIgnores(['dist']),
+    {
+        files: ['**/*.{ts,tsx}'],
+        extends: [
+            // Other configs...
+            // Enable lint rules for React
+            reactX.configs['recommended-typescript'],
+            // Enable lint rules for React DOM
+            reactDom.configs.recommended,
+        ],
+        languageOptions: {
+            parserOptions: {
+                project: ['./tsconfig.node.json', './tsconfig.app.json'],
+                tsconfigRootDir: import.meta.dirname,
+            },
+            // other options...
+        },
+    },
+])
+```

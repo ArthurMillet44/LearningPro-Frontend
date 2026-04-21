@@ -1,0 +1,15 @@
+/**
+ * Styles pour InternalLink
+ */
+
+.link {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition);
+}
+
+.link:hover,
+.link:focus-visible {
+    color: #2ba3c7;
+}
