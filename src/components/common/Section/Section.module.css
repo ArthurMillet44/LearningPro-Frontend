@@ -1,0 +1,85 @@
+/**
+ * Styles pour le composant Section
+ */
+
+.section {
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.content {
+  margin: 0;
+}
+
+/* Variants */
+.default {
+  background-color: #fafafa;
+  border-left: 4px solid var(--primary);
+  color: var(--text-dark);
+}
+
+.highlight {
+  background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+  border-left: 4px solid var(--primary);
+  color: var(--text-dark);
+}
+
+.neutral {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  color: #555;
+}
+
+.secondary {
+    background-color: #fafafa;
+  border-left: 4px solid var(--secondary);
+    color: var(--text-dark);
+}
+
+/* Responsive - Mobile */
+@media (max-width: 480px) {
+  .section {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .header {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .icon {
+    font-size: 1rem;
+  }
+
+  .title {
+    font-size: 0.95rem;
+  }
+}
+
+/* Accessibilité - Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .section {
+    background-color: var(--bg-light-dark);
+  }
+}

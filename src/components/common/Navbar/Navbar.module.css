@@ -1,0 +1,262 @@
+/**
+ * Styles pour la Navbar
+ */
+
+ .navbar {
+  background-color: var(--bg-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.menu a:hover {
+  color: var(--primary);
+}
+
+.activeLink {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 2px;
+}
+
+.activeLink:hover {
+  color: var(--bg-button-dark);
+  border-bottom-color: var(--bg-button-dark);
+}
+
+.iconButtons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.12s;
+}
+
+.iconSvg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.iconButton:hover {
+  background: rgba(55, 172, 212, 0.08);
+  transform: translateY(-1px);
+}
+
+.burger {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background-color: var(--bg-dark);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+  }
+
+  .logoText {
+    color: var(--text-light);
+  }
+
+  .logo:hover,
+  .logo a:hover {
+    text-decoration: none;
+  }
+
+  .menu a {
+    color: var(--text-light);
+  }
+
+  .menu a:hover {
+    color: var(--text-light-blue);
+  }
+
+  .activeLink {
+    color: var(--text-light) !important;
+    border-bottom: 2px solid var(--text-light-blue);
+    padding-bottom: 2px;
+  }
+
+  .activeLink:hover {
+    color: var(--text-light);
+    border-bottom-color: var(--text-light-blue);
+  }
+
+  .burger {
+    color: var(--text-light);
+  }
+
+  .burger.focus {
+    background-color: black;
+  }
+
+  .menu a {
+    color: var(--text-light);
+  }
+
+  .iconButton {
+    color: var(--text-light);
+  }
+
+  .iconButton:hover {
+    color: var(--text-light-blue);
+  }
+
+  .menu.active {
+    background-color: var(--bg-dark);
+    box-shadow: 0 12px 20px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1025px) {
+  .container {
+    padding: 1rem 1rem;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .menu {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .logoText {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    gap: 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Layout mobile avec burger menu */
+@media (max-width: 740px) {
+  .container {
+    padding: 0.75rem 0.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* colonnes: burger / centre / icônes */
+    align-items: center;
+    position: relative;
+    gap: 0.5rem;
+  }
+
+  /* Burger à gauche */
+  .burger {
+    justify-self: start;
+    display: block;
+    padding: 0.25rem;
+  }
+
+  /* Logo centré */
+  .logo {
+    justify-self: center;
+    padding-left: 4rem;
+  }
+
+  /* Icônes à droite */
+  .iconButtons {
+    justify-self: end;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .iconButton {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.05rem;
+  }
+
+  /* Menu burger déroulant */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background-color: var(--bg-light);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    gap: 1rem;
+    z-index: 100;
+    grid-column: 1 / -1;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu li {
+    text-align: center;
+  }
+
+  .logoText {
+    font-size: 1rem;
+  }
+}

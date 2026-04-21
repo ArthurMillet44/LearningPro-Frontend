@@ -1,0 +1,75 @@
+/**
+ * Styles du composant ContentSection
+ * Section de contenu principal avec centrage
+ */
+
+.contentSection {
+  padding: 3rem 1rem;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.content {
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Largeurs personnalisées */
+.narrow {
+  max-width: 700px;
+}
+
+.medium {
+  max-width: 900px;
+}
+
+.wide {
+  max-width: 1100px;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .contentSection {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contentSection {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .contentSection {
+    background-color: var(--bg-dark-blue);
+  }
+
+  .contentSection h2,
+  .contentSection h3,
+  .contentSection p,
+  .contentSection span,
+  .contentSection li {
+    color: var(--text-light);
+  }
+
+  .contentSection a {
+    color: var(--text-light-blue);
+    transition: color var(--transition);
+  }
+
+  .contentSection a:hover {
+    color: #5ac9f1;
+  }
+}
