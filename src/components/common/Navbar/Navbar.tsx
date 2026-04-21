@@ -1,6 +1,7 @@
 import { useState, type FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ShoppingBag } from "lucide-react";
+import LinkButton from "../../common/LinkButton/LinkButton";
 import styles from "./Navbar.module.css";
 
 const links = [
@@ -43,8 +44,10 @@ const Navbar: FC = () => {
           <Link to="/cart" className={styles.cartBtn} aria-label="Panier">
             <ShoppingBag size={20} />
           </Link>
-          <Link to="/login" className={styles.btnGhost}>Connexion</Link>
-          <Link to="/signup" className={styles.btnPrimary}>S'inscrire</Link>
+          <div className={styles.desktopBtns}>
+            <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
+            <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
+          </div>
           <button
             className={styles.burgerBtn}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -71,12 +74,8 @@ const Navbar: FC = () => {
           ))}
           <li>
             <div className={styles.mobileActions}>
-              <Link to="/login" className={styles.btnGhost} onClick={() => setOpen(false)}>
-                Connexion
-              </Link>
-              <Link to="/signup" className={styles.btnPrimary} onClick={() => setOpen(false)}>
-                S'inscrire
-              </Link>
+              <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
+              <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
             </div>
           </li>
         </ul>

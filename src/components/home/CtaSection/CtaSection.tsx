@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { Link } from "react-router-dom";
+import LinkButton from "../../common/LinkButton/LinkButton";
 import styles from "./CtaSection.module.css";
 
 const CtaSection: FC = () => (
@@ -13,12 +13,12 @@ const CtaSection: FC = () => (
           Échangeons pour comprendre vos enjeux et identifier les leviers les plus pertinents.
         </p>
         <div className={styles.btns}>
-          <Link to="/contact" className={styles.btnPrimary}>
+          <LinkButton to="/contact" variant="primary" size="lg">
             Prendre contact
-          </Link>
-          <Link to="/signup" className={styles.btnOutline}>
+          </LinkButton>
+          <LinkButton to="/signup" variant="outline" size="lg">
             Créer un compte
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </div>

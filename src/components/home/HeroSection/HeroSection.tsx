@@ -1,6 +1,6 @@
 import type { FC } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import LinkButton from "../../common/LinkButton/LinkButton";
 import heroImg from "../../../assets/hero-pedagogy.jpg";
 import styles from "./HeroSection.module.css";
 
@@ -20,12 +20,12 @@ const HeroSection: FC = () => (
             dispositifs d'apprentissage à fort impact. Méthode, pédagogie, mesure des résultats.
           </p>
           <div className={styles.ctas}>
-            <Link to="/formations" className={styles.btnPrimary}>
+            <LinkButton to="/formations" variant="primary" size="lg">
               Découvrir nos formations <ArrowRight size={16} />
-            </Link>
-            <Link to="/contact" className={styles.btnOutline}>
+            </LinkButton>
+            <LinkButton to="/contact" variant="outline" size="lg">
               Parler à un expert
-            </Link>
+            </LinkButton>
           </div>
           <ul className={styles.badges}>
             {badges.map((b) => (
