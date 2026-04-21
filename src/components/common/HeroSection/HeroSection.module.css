@@ -5,6 +5,10 @@
   overflow: hidden;
 }
 
+.borderBottom {
+  border-bottom: 1px solid var(--border);
+}
+
 .container {
   width: 100%;
   max-width: 72rem;
@@ -13,11 +17,25 @@
   padding-right: 1.5rem;
 }
 
+/* Layout par défaut (spacieux — HomePage) */
 .inner {
   display: grid;
   gap: 3rem;
   padding: 5rem 0;
   align-items: center;
+}
+
+/* Variante compacte (FormationsPage, FormationDetail) */
+.compact {
+  padding: 4rem 0;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .compact {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -26,8 +44,14 @@
     gap: 4rem;
     padding: 7rem 0;
   }
+
+  .compact {
+    grid-template-columns: 1.3fr 1fr;
+    padding: 4rem 0;
+  }
 }
 
+/* Contenu texte */
 .content {
   animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -99,6 +123,7 @@
   flex-shrink: 0;
 }
 
+/* Image */
 .imageWrapper {
   position: relative;
 }
