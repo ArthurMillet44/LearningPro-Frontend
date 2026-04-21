@@ -1,27 +1,20 @@
-/**
- * Mentions légales page component.
- * Affiche les informations légales obligatoires pour le site web.
- * Utilise des composants communs pour la mise en page et le style.
- */
-
 import type { FC } from "react";
-import PageHeader from "../../components/common/PageHeader/PageHeader";
-import ContentSection from "../../components/common/ContentSection/ContentSection";
-import Article from "../../components/common/Article/Article";
+import LegalLayout from "../../components/common/LegalLayout/LegalLayout";
 import Paragraph from "../../components/common/Paragraph/Paragraph";
 import ExternalLink from "../../components/common/ExternalLink/ExternalLink";
-import InternalLink from "../../components/common/InternalLink/InternalLink";
-import styles from "./MentionsLegales.module.css";
-import { AnimatedSection } from "../../components/common/AnimatedSection/AnimatedSection";
+import { Link } from "react-router-dom";
+
 
 const MentionsLegales: FC = () => {
   return (
-    <div>
-      <PageHeader title="Mentions légales" />
-
-      <ContentSection maxWidth="medium" className={styles.mentionsLegalesPage}>
-        <AnimatedSection>
-          <Article title="Préambule">
+    <LegalLayout
+      eyebrow="Légal"
+      title="Mentions légales"
+      lastUpdated="30/01/2026"
+    >
+      <div>
+        <section>
+          <h3>Préambule</h3>
             <Paragraph>En vigueur au 30/01/2026</Paragraph>
             <Paragraph>
               Conformément aux dispositions de la loi n°2004-575 du 21 juin 2004
@@ -38,11 +31,10 @@ const MentionsLegales: FC = () => {
               impliquent l'acceptation intégrale et sans réserve des présentes
               mentions légales.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
-        <AnimatedSection>
-          <Article title="Édition du site">
+        <section>
+          <h3>Édition du site</h3>
             <Paragraph>
               L'édition du Site est assurée par <strong>Learning Pro</strong>,
               entreprise individuelle enregistrée au RCS sous le numéro
@@ -58,11 +50,10 @@ const MentionsLegales: FC = () => {
               </ExternalLink>
             </Paragraph>
             <Paragraph>Directeur de la publication : Latifa Lhami</Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
-        <AnimatedSection>
-          <Article title="Hébergeur">
+        <section>
+          <h3>Hébergeur</h3>
             <Paragraph>
               L’hébergeur du site est la société Clever Cloud SAS, dont le siège
               social est situé au 4 Rue Voltaire, 44000 Nantes.
@@ -77,14 +68,13 @@ const MentionsLegales: FC = () => {
                 support@clever-cloud.com
               </ExternalLink>
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
-        <AnimatedSection>
-          <Article title="Informations complémentaires">
+        <section>
+          <h3>Informations complémentaires</h3>
             <Paragraph>
               Pour plus d'informations, se reporter aux{" "}
-              <InternalLink to="/cgu">CGU</InternalLink> du site{" "}
+              <Link to="/cgu">CGU</Link> du site{" "}
               <ExternalLink href="https://www.learning-pro.com">
                 www.learning-pro.com
               </ExternalLink>{" "}
@@ -92,7 +82,7 @@ const MentionsLegales: FC = () => {
             </Paragraph>
             <Paragraph>
               Pour plus d'informations, se reporter aux{" "}
-              <InternalLink to="/cgv">CGV</InternalLink> du site{" "}
+              <Link to="/cgv">CGV</Link> du site{" "}
               <ExternalLink href="http://www.learning-pro.com">
                 www.learning-pro.com
               </ExternalLink>{" "}
@@ -101,9 +91,9 @@ const MentionsLegales: FC = () => {
             <Paragraph>
               Pour plus d'informations en matière de protection des données à
               caractère personnel, se reporter à la{" "}
-              <InternalLink to="/politique-confidentialite">
+              <Link to="/politique-confidentialite">
                 Politique de confidentialité des données
-              </InternalLink>{" "}
+              </Link>{" "}
               du site{" "}
               <ExternalLink href="http://www.learning-pro.com">
                 www.learning-pro.com
@@ -112,20 +102,18 @@ const MentionsLegales: FC = () => {
             </Paragraph>
             <Paragraph>
               Pour plus d'informations en matière de cookies, se reporter à la{" "}
-              <InternalLink to="/politique-cookies">
+              <Link to="/politique-cookies">
                 Politique de cookies
-              </InternalLink>{" "}
+              </Link>{" "}
               du site{" "}
               <ExternalLink href="http://www.learning-pro.com">
                 www.learning-pro.com
               </ExternalLink>{" "}
               accessibles depuis la rubrique "Politique de cookies".
             </Paragraph>
-          </Article>
-        </AnimatedSection>
-      </ContentSection>
-    </div>
-  );
+          </section>
+      </div>
+    </LegalLayout>);
 };
 
 export default MentionsLegales;
