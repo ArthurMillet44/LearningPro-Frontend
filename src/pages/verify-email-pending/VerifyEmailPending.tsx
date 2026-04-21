@@ -1,165 +1,135 @@
-/**
- * Page d'attente de vérification d'email
- * Affichée après l'inscription jusqu'à ce que l'email soit validé
- */
-import type {FC} from 'react';
-import {Fragment, useEffect, useState} from 'react';
-import PageHeader from '../../components/common/PageHeader/PageHeader';
-import ContentSection from '../../components/common/ContentSection/ContentSection';
-import Article from '../../components/common/Article/Article';
-import Paragraph from '../../components/common/Paragraph/Paragraph';
-import Button from '../../components/common/Button/Button';
-import ExternalLink from '../../components/common/ExternalLink/ExternalLink';
-import List from '../../components/common/List/List';
-import InfoBox from '../../components/common/InfoBox/InfoBox';
-import Section from '../../components/common/Section/Section';
-import styles from './VerifyEmailPending.module.css';
+import type { FC } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Mail, Check } from "lucide-react";
+import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import Button from "../../components/common/Button/Button";
+import { Alert } from "../../components/common/Alert/Alert";
+import styles from "./VerifyEmailPending.module.css";
 
-const ERROR_MESSAGE = 'Une erreur est survenue. Veuillez réessayer.';
-const SUCCESS_RESET_TIME = 5000; // 5 secondes
+const SUCCESS_RESET_TIME = 5000;
 
 interface VerifyEmailPendingProps {
-    email?: string;
-    onResendEmail?: () => Promise<void>;
+  email?: string;
+  onResendEmail?: () => Promise<void>;
 }
 
-/**
- * Masque partiellement l'email pour l'affichage
- * @param email - Email complet
- * @returns Email masqué (ex : a***l@domain.com)
- */
 const maskEmail = (email: string): string => {
-    const parts = email.split('@');
-    if (parts.length !== 2) return email; // Retourner l'email inchangé si format invalide
-
-    const [localPart, domain] = parts;
-    const masked = localPart.length > 2
-        ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart[localPart.length - 1]
-        : localPart;
-    return `${masked}@${domain}`;
+  const parts = email.split("@");
+  if (parts.length !== 2) return email;
+  const [local, domain] = parts;
+  const masked =
+    local.length > 2
+      ? local[0] + "*".repeat(local.length - 2) + local[local.length - 1]
+      : local;
+  return `${masked}@${domain}`;
 };
 
-/**
- * Composant VerifyEmailPending
- * Affiche une page d'attente pour la vérification d'email avec possibilité de renvoi
- */
+const steps = [
+  "Consultez votre boîte email (ou dossier spam)",
+  "Cliquez sur le lien de vérification",
+  "Votre compte sera automatiquement activé",
+];
+
+const LeftContent = () => (
+  <div className={styles.leftContent}>
+    <p className={styles.eyebrow}>Vérification</p>
+    <h1 className={styles.title}>
+      Vérifiez votre email pour activer votre compte.
+    </h1>
+    <p className={styles.subtitle}>
+      Un email de vérification vous a été envoyé. Cliquez sur le lien
+      pour finaliser votre inscription.
+    </p>
+  </div>
+);
+
 const VerifyEmailPending: FC<VerifyEmailPendingProps> = ({
-                                                             email = 'votre@email.com',
-                                                             onResendEmail
-                                                         }) => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [isSent, setIsSent] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+  email = "votre@email.com",
+  onResendEmail,
+}) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSent, setIsSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-    // Réinitialiser le message de succès après quelques secondes
-    useEffect(() => {
-        if (!isSent) return;
-        const timer = setTimeout(() => setIsSent(false), SUCCESS_RESET_TIME);
-        return () => clearTimeout(timer);
-    }, [isSent]);
+  useEffect(() => {
+    if (!isSent) return;
+    const timer = setTimeout(() => setIsSent(false), SUCCESS_RESET_TIME);
+    return () => clearTimeout(timer);
+  }, [isSent]);
 
-    /**
-     * Gère le renvoi de l'email de vérification
-     */
-    const handleResendEmail = async () => {
-        if (!onResendEmail) return;
+  const handleResend = async () => {
+    if (!onResendEmail) return;
+    try {
+      setIsLoading(true);
+      setError(null);
+      await onResendEmail();
+      setIsSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Une erreur est survenue. Veuillez réessayer.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-        try {
-            setIsLoading(true);
-            setError(null);
-            await onResendEmail();
-            setIsSent(true);
-        } catch (err) {
-            const message = err instanceof Error ? err.message : ERROR_MESSAGE;
-            setError(message);
-        } finally {
-            setIsLoading(false);
-        }
-    };
+  return (
+    <Fragment>
+      <AuthLayout left={<LeftContent />}>
+        <div className={styles.iconBox}>
+          <Mail size={24} />
+        </div>
 
-    const maskedEmail = maskEmail(email);
+        <h2 className={styles.cardTitle}>Email de vérification envoyé</h2>
+        <p className={styles.cardSubtitle}>
+          Un lien a été envoyé à{" "}
+          <strong className={styles.maskedEmail}>{maskEmail(email)}</strong>
+        </p>
 
-    return (
-        <Fragment>
-            <PageHeader
-                title="Vérifiez votre email"
-                subtitle="Dernière étape pour sécuriser votre compte"
-            />
+        <ul className={styles.stepsList}>
+          {steps.map((s) => (
+            <li key={s} className={styles.step}>
+              <span className={styles.stepIcon}><Check size={13} /></span>
+              {s}
+            </li>
+          ))}
+        </ul>
 
-            <ContentSection maxWidth="narrow">
-                <Article title="Email de vérification envoyé" showBorder={false}>
-                    <InfoBox variant="info">
-                        <Paragraph className={styles.mainMessage}>
-                            Un email de vérification a été envoyé à :
-                        </Paragraph>
-                        <p className={styles.emailDisplay}>{maskedEmail}</p>
-                    </InfoBox>
+        {error && (
+          <div className={styles.alertWrapper}>
+            <Alert type="error" message={error} onClose={() => setError(null)} />
+          </div>
+        )}
 
-                    <Section title="Que faire maintenant ?">
-                        <Paragraph>
-                            Suivez ces étapes pour vérifier votre email :
-                        </Paragraph>
-                        <List
-                            items={[
-                                {content: 'Consultez votre boîte email (ou dossier spam)'},
-                                {content: 'Cliquez sur le lien de vérification'},
-                                {content: 'Votre compte sera automatiquement activé'}
-                            ]}
-                            type="notes-primary"
-                            icon="→"
-                        />
-                    </Section>
+        {isSent && (
+          <div className={styles.successBanner}>Email renvoyé avec succès !</div>
+        )}
 
-                    {error && <InfoBox variant="error">{error}</InfoBox>}
+        <div className={styles.resendSection}>
+          <p className={styles.resendLabel}>Vous n'avez pas reçu l'email ?</p>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            fullWidth
+            isLoading={isLoading}
+            disabled={isLoading || isSent}
+            onClick={handleResend}
+          >
+            {isLoading ? "Envoi en cours…" : "Renvoyer l'email"}
+          </Button>
+        </div>
 
-                    {isSent && (
-                        <InfoBox variant="success">
-                            Email renvoyé avec succès !
-                        </InfoBox>
-                    )}
+        <div className={styles.resendHints}>
+          <p className={styles.hint}>Le lien expire après 24 heures.</p>
+        </div>
 
-                    <section className={styles.resendSection}>
-                        <Paragraph className={styles.resendLabel}>
-                            Vous n'avez pas reçu l'email ?
-                        </Paragraph>
-                        <Button
-                            variant="secondary"
-                            onClick={handleResendEmail}
-                            disabled={isLoading || isSent}
-                            className={styles.resendButton}
-                            aria-label="Renvoyer l'email de vérification"
-                        >
-                            {isLoading ? 'Envoi en cours...' : 'Renvoyer l\'email'}
-                        </Button>
-                    </section>
-
-                    <Section title="Remarques importantes" variant="secondary">
-                        <List
-                            items={[
-                                {content: 'Le lien expire après 24 heures'},
-                                {content: 'Vérifiez votre dossier spam ou courrier indésirable'},
-                                {content: 'Vous ne pouvez pas vous connecter avant vérification'}
-                            ]}
-                            type="notes-secondary"
-                            icon="•"
-                        />
-                    </Section>
-
-                    <Section variant="neutral">
-                        <Paragraph>
-                            Des problèmes ? Contactez-nous à{' '}
-                            <ExternalLink
-                                href="mailto:support@learning-pro.com"
-                                variant="email"
-                            >
-                                support@learning-pro.com
-                            </ExternalLink>
-                        </Paragraph>
-                    </Section>
-                </Article>
-            </ContentSection>
-        </Fragment>
-    );
+        <div className={styles.footer}>
+          <span className={styles.footerText}>Déjà vérifié ?</span>
+          <Link to="/login" className={styles.footerLink}>Se connecter</Link>
+        </div>
+      </AuthLayout>
+    </Fragment>
+  );
 };
 
 export default VerifyEmailPending;
