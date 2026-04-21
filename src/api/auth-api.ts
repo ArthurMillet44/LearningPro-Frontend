@@ -1,8 +1,7 @@
 /**
  * Service API pour l'authentification et la vérification d'email
  */
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+import { API_BASE_URL } from '../config/api-config';
 
 /**
  * Renvoie l'email de vérification à l'utilisateur

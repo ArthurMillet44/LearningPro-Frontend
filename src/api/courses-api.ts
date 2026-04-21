@@ -3,8 +3,7 @@
  */
 
 import type { Course } from "../types/course";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+import { API_BASE_URL } from '../config/api-config';
 
 /**
  * Récupère la liste des cours actifs depuis l'API
