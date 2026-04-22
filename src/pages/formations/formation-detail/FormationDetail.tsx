@@ -4,7 +4,6 @@ import { ArrowLeft, Clock } from "lucide-react";
 import { useCourses } from "../../../hooks/useCourses";
 import { useAuth } from "../../../hooks/use-auth";
 import type { Course } from "../../../types/course";
-import { addCartItem } from "../../../api/cart-api";
 import LoadingScreen from "../../../components/common/LoadingScreen/LoadingScreen";
 import HeroSection from "../../../components/common/HeroSection/HeroSection";
 import InfoPill from "../../../components/formation-detail/InfoPill/InfoPill";
@@ -25,18 +24,13 @@ export default function FormationDetail() {
     return courses.find((c) => c.moodleCourseId === Number(id));
   }, [id, courses]);
 
-  const handleInscription = async () => {
+  const handleInscription = () => {
     if (!course) return;
     if (!isAuthenticated) {
       navigate("/login", { state: { from: location } });
       return;
     }
-    const resp = await addCartItem(course.moodleCourseId);
-    if (resp.success) {
-      navigate("/cart");
-    } else {
-      alert(resp.message || "Impossible d'ajouter au panier");
-    }
+    navigate("/checkout", { state: { course } });
   };
 
   if (loading) return <LoadingScreen text="Chargement de la formation…" />;
