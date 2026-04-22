@@ -18,6 +18,7 @@ import EmailVerification from "../../../pages/email-verification/EmailVerificati
 import {useVerifyEmail} from "../../../hooks/useVerifyEmail";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
+import { AuthProvider } from "./AuthProvider";
 import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
 import { useTokenRefresh } from "../../../hooks/useTokenRefresh.ts";
 import CheckoutPage from "../../../pages/checkout/CheckoutPage";
@@ -48,6 +49,7 @@ const TokenRefreshProvider: FC = () => {
 export const App: FC = () => {
 	return (
 		<Router>
+			<AuthProvider>
 			<TokenRefreshProvider />
 			<Navbar />
 			<Routes>
@@ -77,6 +79,7 @@ export const App: FC = () => {
 				/>
 			</Routes>
 			<Footer />
+			</AuthProvider>
 		</Router>
 	);
 };

@@ -2,6 +2,7 @@ import { useState, type FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import LinkButton from "../../common/LinkButton/LinkButton";
+import { useAuth } from "../../../hooks/use-auth";
 import styles from "./Navbar.module.css";
 
 const links = [
@@ -13,6 +14,7 @@ const links = [
 const Navbar: FC = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { isAuthenticated } = useAuth();
 
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
@@ -42,8 +44,14 @@ const Navbar: FC = () => {
 
         <div className={styles.actions}>
           <div className={styles.desktopBtns}>
-            <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
-            <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
+            {isAuthenticated ? (
+              <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+            ) : (
+              <>
+                <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
+                <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
+              </>
+            )}
           </div>
           <button
             className={styles.burgerBtn}
@@ -71,8 +79,14 @@ const Navbar: FC = () => {
           ))}
           <li>
             <div className={styles.mobileActions}>
-              <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
-              <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
+              {isAuthenticated ? (
+                <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+              ) : (
+                <>
+                  <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
+                  <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>
+                </>
+              )}
             </div>
           </li>
         </ul>
