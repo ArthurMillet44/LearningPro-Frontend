@@ -6,7 +6,7 @@
 import { useState, useCallback } from "react";
 import type { FC, ReactNode } from "react";
 import styles from "./Carousel.module.css";
-import SearchBar from "../SearchBar/SearchBar";
+import SearchBar from "../../common/SearchBar/SearchBar";
 
 interface ItemWithTitle {
   title: string;
@@ -70,7 +70,6 @@ const Carousel: FC<CarouselProps> = ({ items, className }) => {
     return (
       <div className={`${styles.wrapper} ${className || ""}`}>
         <SearchBar
-          value={searchQuery}
           onChange={(v) => {
             setSearchQuery(v);
             setCurrentIndex(0);
@@ -86,7 +85,6 @@ const Carousel: FC<CarouselProps> = ({ items, className }) => {
   return (
     <div className={`${styles.wrapper} ${className || ""}`}>
       <SearchBar
-        value={searchQuery}
         onChange={handleSearchChange}
         placeholder="Rechercher une formation"
         debounceMs={250}
