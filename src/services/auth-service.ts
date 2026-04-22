@@ -10,9 +10,7 @@ import type {
   SignupResponse,
   User,
 } from "../types/auth";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+import { API_BASE_URL } from '../config/api-config';
 
 // Les tokens (access et refresh) sont désormais stockés dans des cookies HttpOnly
 // gérés automatiquement par le navigateur — le frontend ne les voit jamais.
