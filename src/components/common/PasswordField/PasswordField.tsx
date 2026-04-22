@@ -13,6 +13,7 @@ interface PasswordFieldProps {
   placeholder?: string;
   autoComplete?: string;
   disabled?: boolean;
+  required?: boolean;
   labelExtra?: ReactNode;
 }
 
@@ -27,6 +28,7 @@ const PasswordField = ({
   placeholder,
   autoComplete,
   disabled,
+  required,
   labelExtra,
 }: PasswordFieldProps) => {
   const [show, setShow] = useState(false);
@@ -48,6 +50,7 @@ const PasswordField = ({
           placeholder={placeholder}
           autoComplete={autoComplete}
           disabled={disabled}
+          required={required}
           className={`${styles.input} ${error ? styles.inputError : ""}`}
         />
         <button
