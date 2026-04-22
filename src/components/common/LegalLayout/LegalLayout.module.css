@@ -1,0 +1,117 @@
+.hero {
+  background-image:
+    radial-gradient(at 20% 0%, rgba(16, 52, 115, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(16, 52, 115, 0.04) 0px, transparent 50%);
+  border-bottom: 1px solid var(--border);
+}
+
+.heroContainer {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.title {
+  margin-top: 0.625rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.lastUpdated {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.proseContainer {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.prose {
+  max-width: 48rem;
+}
+
+.prose section {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.prose section:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.prose h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-top: 1.25rem;
+  margin-bottom: 0.625rem;
+}
+
+.prose p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--foreground);
+  margin-bottom: 0.875rem;
+}
+
+.prose p:last-child { margin-bottom: 0; }
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.prose li {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.prose a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.prose a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}

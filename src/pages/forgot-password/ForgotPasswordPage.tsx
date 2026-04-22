@@ -1,165 +1,157 @@
-/**
- * Page d'oublié mot de passe
- * Permet aux utilisateurs de demander la réinitialisation de leur mot de passe
- */
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { MailCheck } from "lucide-react";
+import { useForgotPassword } from "../../hooks/useForgotPassword";
+import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import Button from "../../components/common/Button/Button";
+import { Alert } from "../../components/common/Alert/Alert";
+import styles from "./ForgotPasswordPage.module.css";
 
-import {useState} from 'react';
-import {useForgotPassword} from '../../hooks/useForgotPassword';
-import FormField from '../../components/common/FormField/FormField';
-import Button from '../../components/common/Button/Button';
-import {Alert} from '../../components/common/Alert/Alert';
-import styles from './ForgotPasswordPage.module.css';
+const LeftContent = () => (
+  <div className={styles.leftContent}>
+    <p className={styles.eyebrow}>Sécurité</p>
+    <h1 className={styles.title}>
+      Réinitialisez votre mot de passe.
+    </h1>
+    <p className={styles.subtitle}>
+      Saisissez votre adresse email et nous vous enverrons un lien de
+      réinitialisation en quelques secondes.
+    </p>
+  </div>
+);
 
 export const ForgotPasswordPage = () => {
-	const {loading, error, success, email, submitForgotPassword, clearError, resetForm} = useForgotPassword();
+  const { loading, error, success, email, submitForgotPassword, clearError, resetForm } =
+    useForgotPassword();
 
-	const [emailInput, setEmailInput] = useState('');
-	const [emailError, setEmailError] = useState('');
+  const [emailInput, setEmailInput] = useState("");
+  const [emailError, setEmailError] = useState("");
 
-	/**
-	 * Gère les changements de valeur du champ email
-	 */
-	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-		const {value} = e.target as HTMLInputElement;
-		setEmailInput(value);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmailInput(e.target.value);
+    if (emailError) setEmailError("");
+    if (error) clearError();
+  };
 
-		if (emailError) {
-			setEmailError('');
-		}
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!emailInput.trim()) {
+      setEmailError("L'adresse email est requise");
+      return;
+    }
+    await submitForgotPassword(emailInput.trim());
+  };
 
-		if (error) {
-			clearError();
-		}
-	};
+  const handleResend = async () => {
+    if (email) await submitForgotPassword(email);
+  };
 
-	/**
-	 * Gère la soumission du formulaire
-	 */
-	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-		e.preventDefault();
+  const handleNewEmail = () => {
+    resetForm();
+    setEmailInput("");
+    setEmailError("");
+  };
 
-		if (!emailInput.trim()) {
-			setEmailError('L\'adresse email est requise');
-			return;
-		}
+  return (
+    <AuthLayout left={<LeftContent />}>
+      {success ? (
+        /* ── État succès ── */
+        <>
+          <div className={styles.successWrapper}>
+            <div className={styles.successIconBox}>
+              <MailCheck size={24} />
+            </div>
+            <h2 className={styles.cardTitle}>Email envoyé !</h2>
+            <p className={styles.cardSubtitle}>
+              Un lien de réinitialisation a été envoyé à{" "}
+              <strong className={styles.successEmail}>{email}</strong>
+            </p>
+            <p className={styles.successHint}>
+              Vérifiez votre boîte email et le dossier spam si nécessaire.
+            </p>
+          </div>
 
-		const result = await submitForgotPassword(emailInput.trim());
+          <div className={styles.successActions}>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              fullWidth
+              isLoading={loading}
+              onClick={handleResend}
+            >
+              Renvoyer le lien
+            </Button>
+            <p className={styles.resendRow}>
+              Vous souhaitez utiliser une autre adresse ?{" "}
+              <button
+                type="button"
+                className={styles.textBtn}
+                onClick={handleNewEmail}
+              >
+                Modifier l'adresse
+              </button>
+            </p>
+          </div>
 
-		if (!result.success && result.error) {
-			setEmailError(result.error);
-		}
-	};
+          <div className={styles.footer}>
+            <span className={styles.footerText}>Retourner à la connexion ?</span>
+            <Link to="/login" className={styles.footerLink}>Se connecter</Link>
+          </div>
+        </>
+      ) : (
+        /* ── État formulaire ── */
+        <>
+          <h2 className={styles.cardTitle}>Mot de passe oublié ?</h2>
+          <p className={styles.cardSubtitle}>
+            Pas d'inquiétude, ça arrive à tout le monde.
+          </p>
 
-	/**
-	 * Gère la demande d'un nouveau lien
-	 */
-	const handleResend = async () => {
-		if (email) {
-			await submitForgotPassword(email);
-		}
-	};
+          {error && (
+            <div className={styles.alertWrapper}>
+              <Alert type="error" message={error} onClose={clearError} />
+            </div>
+          )}
 
-	/**
-	 * Gère le retour au formulaire
-	 */
-	const handleNewEmail = () => {
-		resetForm();
-		setEmailInput('');
-		setEmailError('');
-	};
+          <form onSubmit={handleSubmit} className={styles.form} noValidate>
+            <div className={styles.fieldGroup}>
+              <label htmlFor="email" className={styles.label}>
+                Adresse email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={emailInput}
+                onChange={handleInputChange}
+                placeholder="vous@exemple.com"
+                autoComplete="email"
+                disabled={loading}
+                className={`${styles.input} ${emailError ? styles.inputError : ""}`}
+                required
+              />
+              {emailError && <p className={styles.fieldError}>{emailError}</p>}
+            </div>
 
-	return (
-		<div className={styles['forgot-password-page']}>
-			<div className={styles['forgot-password-container']}>
-				<div className={styles['forgot-password-header']}>
-					<h1 className={styles['forgot-password-title']}>Réinitialiser votre mot de passe</h1>
-					<p className={styles['forgot-password-subtitle']}>
-						Saisissez votre adresse email pour recevoir un lien de réinitialisation
-					</p>
-				</div>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              fullWidth
+              isLoading={loading}
+            >
+              {loading ? "Envoi en cours…" : "Envoyer le lien de réinitialisation"}
+            </Button>
+          </form>
 
-				{error && (
-					<Alert
-						type="error"
-						message={error}
-						onClose={clearError}/>
-				)}
-
-				{success ? (
-					<div className={styles['success-message']}>
-						<div className={styles['success-icon']}>✅</div>
-						<h2 className={styles['success-title']}>Email envoyé avec succès</h2>
-						<p className={styles['success-text']}>
-							Un lien de réinitialisation a été envoyé à<br/>
-							<strong>{email}</strong>
-						</p>
-						<p className={styles['success-text-secondary']}>
-							Vérifiez votre boîte email (et le dossier spam si nécessaire)
-						</p>
-
-						<div className={styles['resend-section']}>
-							<p className={styles['resend-label']}>Vous n'avez pas reçu l'email ?</p>
-							<button
-								type="button"
-								className={styles['resend-button']}
-								onClick={handleResend}
-								disabled={loading}
-							>
-								Renvoyer le lien
-							</button>
-						</div>
-
-						<Button
-							type="button"
-							variant="primary"
-							size="large"
-							fullWidth
-							onClick={handleNewEmail}
-							style={{marginTop: '1.2rem'}}
-						>
-							Utiliser une autre adresse email
-						</Button>
-					</div>
-				) : (
-					<form onSubmit={handleSubmit} className={styles['forgot-password-form']} noValidate>
-						<FormField
-							name="email"
-							type="email"
-							label="Adresse email"
-							value={emailInput}
-							onChange={handleInputChange}
-							error={emailError}
-							placeholder="exemple@email.com"
-							required
-							autoComplete="email"
-							disabled={loading}/>
-
-						<Button
-							type="submit"
-							variant="primary"
-							size="large"
-							fullWidth
-							disabled={loading}
-						>
-							{loading ? 'Envoi en cours...' : 'Envoyer le lien de réinitialisation'}
-						</Button>
-					</form>
-				)}
-
-				<div className={styles['forgot-password-footer']}>
-					<p className={styles['footer-prompt']}>
-						Vous vous souvenez de votre mot de passe ?{' '}
-						<a href="/login" className={styles['footer-link']}>
-							Se connecter
-						</a>
-					</p>
-				</div>
-			</div>
-		</div>
-	);
+          <div className={styles.footer}>
+            <span className={styles.footerText}>Vous vous souvenez ?</span>
+            <Link to="/login" className={styles.footerLink}>Se connecter</Link>
+          </div>
+        </>
+      )}
+    </AuthLayout>
+  );
 };
 
 export default ForgotPasswordPage;
-
-
-

@@ -11,6 +11,7 @@ node_modules
 # dist/
 dist-ssr
 *.local
+.vite
 
 # Variables d'environnement (secrets)
 .env
@@ -29,6 +30,9 @@ dist-ssr
 *.sln
 *.sw?
 
+.claude/*
+.agents/*
+skills-lock.json
 # Environment
 *.env*
 .env.development.local

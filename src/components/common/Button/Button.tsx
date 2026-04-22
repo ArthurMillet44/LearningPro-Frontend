@@ -1,56 +1,60 @@
-/**
- * Composant Button réutilisable
- * Bouton stylisé avec gestion loading & variantes
- */
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import styles from "./Button.module.css";
 
-import * as React from 'react';
-import styles from './Button.module.css';
+type Variant = "primary" | "outline" | "ghost" | "secondary";
+type Size = "sm" | "md" | "lg" | "small" | "medium" | "large";
 
-interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'small' | 'medium' | 'large';
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: Variant;
+  size?: Size;
   isLoading?: boolean;
   fullWidth?: boolean;
+  children: ReactNode;
 }
 
+const VARIANT_MAP: Record<Variant, "primary" | "outline" | "ghost"> = {
+  primary: "primary",
+  outline: "outline",
+  ghost: "ghost",
+  secondary: "outline",
+};
+
+const SIZE_MAP: Record<Size, "sm" | "md" | "lg"> = {
+  sm: "sm", small: "sm",
+  md: "md", medium: "md",
+  lg: "lg", large: "lg",
+};
+
 const Button = ({
-  type = 'button',
-  variant = 'primary',
-  size = 'medium',
+  variant = "primary",
+  size = "md",
   isLoading = false,
   fullWidth = false,
   disabled,
-  className = '',
+  className = "",
   children,
   ...props
 }: ButtonProps) => {
-  const classes = [
-    styles.button,
-    styles[variant],
-    styles[size],
-    fullWidth ? styles.fullWidth : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const resolvedVariant = VARIANT_MAP[variant];
+  const resolvedSize = SIZE_MAP[size];
 
   return (
     <button
-      type={type}
-      className={classes}
+      {...props}
       disabled={disabled || isLoading}
       aria-busy={isLoading}
-      {...props}
+      className={[
+        styles.btn,
+        styles[resolvedVariant],
+        styles[resolvedSize],
+        fullWidth ? styles.fullWidth : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      {isLoading ? (
-        <span className={styles.loadingContainer}>
-          <span className={styles.spinner} aria-hidden="true" />
-          <span className={styles.loadingText}>Chargement...</span>
-        </span>
-      ) : (
-        children
-      )}
+      {isLoading ? <span className={styles.spinner} aria-hidden="true" /> : null}
+      {children}
     </button>
   );
 };
