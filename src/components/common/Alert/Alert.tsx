@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from "react";
-import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
+import { X } from "lucide-react";
 import styles from "./Alert.module.css";
 
 export interface AlertProps {
@@ -10,13 +10,6 @@ export interface AlertProps {
   className?: string;
 }
 
-const ICONS = {
-  success: CheckCircle2,
-  error:   XCircle,
-  warning: AlertTriangle,
-  info:    Info,
-} as const;
-
 export const Alert: FC<AlertProps> = ({
   type,
   message,
@@ -25,7 +18,6 @@ export const Alert: FC<AlertProps> = ({
   className = "",
 }) => {
   const [visible, setVisible] = useState(true);
-  const Icon = ICONS[type];
 
   useEffect(() => {
     if (!autoCloseDuration) return;
