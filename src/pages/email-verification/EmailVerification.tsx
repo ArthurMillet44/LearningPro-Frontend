@@ -1,69 +1,57 @@
-/**
- * Page de vérification d'email
- * Page de succès affichée après la vérification d'un email
- *
- * TODO: Intégrer la vérification du token lors du développement côté backend
- * - Valider le token avec l'API
- * - Gérer les erreurs (expired, invalid, etc.)
- * - Rediriger vers la page appropriée après succès
- */
 import type { FC } from "react";
-import PageHeader from "../../components/common/PageHeader/PageHeader";
-import ContentSection from "../../components/common/ContentSection/ContentSection";
-import Article from "../../components/common/Article/Article";
-import Button from "../../components/common/Button/Button";
-import ButtonGroup from "../../components/common/ButtonGroup/ButtonGroup";
-import InternalLink from "../../components/common/InternalLink/InternalLink";
-import InfoBox from "../../components/common/InfoBox/InfoBox";
-import Section from "../../components/common/Section/Section";
-import List from "../../components/common/List/List";
+import { Link } from "react-router-dom";
+import { MailCheck, Check } from "lucide-react";
+import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import LinkButton from "../../components/common/LinkButton/LinkButton";
 import styles from "./EmailVerification.module.css";
 
-/**
- * Composant EmailVerification
- * Affiche la page de succès de vérification d'email en mode démo
- */
-const EmailVerification: FC = () => {
-  return (
-    <div>
-      <PageHeader
-        title="Email vérifié !"
-        subtitle="Votre compte est maintenant actif"
-      />
-      <ContentSection maxWidth="narrow">
-        <Article title="Félicitations" showBorder={false}>
-          <InfoBox variant="success">
-            Votre email a été vérifié avec succès !
-          </InfoBox>
-          <Section title="Que faire maintenant ?">
-            <List
-              items={[
-                {
-                  content:
-                    "Vous pouvez maintenant vous connecter à votre compte",
-                },
-                {
-                  content:
-                    "Accédez à votre tableau de bord et commencez votre apprentissage",
-                },
-                { content: "Consultez les formations disponibles" },
-              ]}
-              type="notes-primary"
-              icon="→"
-            />
-          </Section>
-          <ButtonGroup align="center">
-            <InternalLink to="/login">
-              <Button className={styles.loginButton}>Se connecter</Button>
-            </InternalLink>
-          </ButtonGroup>
-          <ButtonGroup align="center">
-            <InternalLink to="/">Retour à l'accueil</InternalLink>
-          </ButtonGroup>
-        </Article>
-      </ContentSection>
+const steps = [
+  "Connectez-vous à votre espace personnel",
+  "Accédez à votre catalogue de formations",
+  "Suivez votre progression en temps réel",
+];
+
+const LeftContent = () => (
+  <div className={styles.leftContent}>
+    <p className={styles.eyebrow}>Vérification</p>
+    <h1 className={styles.title}>Votre compte est maintenant actif.</h1>
+    <p className={styles.subtitle}>
+      Le lien de vérification a bien été validé. Vous pouvez maintenant
+      accéder à l'ensemble de vos formations.
+    </p>
+  </div>
+);
+
+const EmailVerification: FC = () => (
+  <AuthLayout left={<LeftContent />}>
+    <div className={styles.iconBox}>
+      <MailCheck size={24} />
     </div>
-  );
-};
+
+    <h2 className={styles.cardTitle}>Email vérifié !</h2>
+    <p className={styles.cardSubtitle}>Votre compte est actif et prêt à l'emploi.</p>
+
+    <ul className={styles.stepsList}>
+      {steps.map((s) => (
+        <li key={s} className={styles.step}>
+          <span className={styles.stepIcon}><Check size={13} /></span>
+          {s}
+        </li>
+      ))}
+    </ul>
+
+    <div className={styles.actions}>
+      <LinkButton to="/login" variant="primary" size="lg" className={styles.fullWidth}>
+        Se connecter
+      </LinkButton>
+      <Link to="/" className={styles.homeLink}>Retour à l'accueil</Link>
+    </div>
+
+    <div className={styles.footer}>
+      <span className={styles.footerText}>Des questions ?</span>
+      <Link to="/contact" className={styles.footerLink}>Nous contacter</Link>
+    </div>
+  </AuthLayout>
+);
 
 export default EmailVerification;
