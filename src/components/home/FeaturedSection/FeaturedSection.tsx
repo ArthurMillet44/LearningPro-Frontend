@@ -44,7 +44,7 @@ const FeaturedSection: FC<FeaturedSectionProps> = ({ courses, loading }) => {
               >
                 <div className={styles.meta}>
                   {course.duration && (
-                    <span className={styles.tag}>{course.duration}</span>
+                    <span className={styles.tag}>{`${course.duration} heures`}</span>
                   )}
                   {course.targetAudience && (
                     <span className={styles.level}>{course.targetAudience}</span>
