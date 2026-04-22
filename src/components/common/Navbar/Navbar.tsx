@@ -1,6 +1,6 @@
 import { useState, type FC } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import LinkButton from "../../common/LinkButton/LinkButton";
 import styles from "./Navbar.module.css";
 
@@ -41,9 +41,6 @@ const Navbar: FC = () => {
         </nav>
 
         <div className={styles.actions}>
-          <Link to="/cart" className={styles.cartBtn} aria-label="Panier">
-            <ShoppingBag size={20} />
-          </Link>
           <div className={styles.desktopBtns}>
             <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
             <LinkButton to="/signup" variant="primary" size="sm">S'inscrire</LinkButton>

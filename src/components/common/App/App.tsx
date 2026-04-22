@@ -20,7 +20,6 @@ import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
 import { useTokenRefresh } from "../../../hooks/useTokenRefresh.ts";
-import CartPage from "../../../pages/cart/CartPage";
 import CheckoutPage from "../../../pages/checkout/CheckoutPage";
 import { ProtectedRoute } from "../ProtectedRoute/protected-route";
 import HomePageComponent from "../../../pages/home/HomePage";
@@ -68,14 +67,6 @@ export const App: FC = () => {
 				<Route path="/email-verification" element={<EmailVerification />} />
 				<Route path="/signup" element={<SignupPage />} />
 				<Route path="/logout" element={<HandleLogout />} />
-				<Route
-					path="/cart"
-					element={
-						<ProtectedRoute>
-							<CartPage />
-						</ProtectedRoute>
-					}
-				/>
 				<Route
 					path="/checkout"
 					element={
