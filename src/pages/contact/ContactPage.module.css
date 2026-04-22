@@ -1,122 +1,268 @@
-/**
- * Styles pour la page de contact
- * Les styles header/section sont maintenant gérés par les composants PageHeader et ContentSection
- */
-
-/* Conteneur du formulaire */
-.formCard {
-  background-color: var(--bg-light);
-  padding: 2rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-radius: 12px;
+/* ── HERO ── */
+.hero {
+  background-image:
+    radial-gradient(at 20% 0%, rgba(16, 52, 115, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(16, 52, 115, 0.04) 0px, transparent 50%);
+  border-bottom: 1px solid var(--border);
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-bottom: 2rem;
+.heroContainer {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
 }
 
-/* Empêcher le débordement des champs de formulaire */
-.form textarea {
-  resize: vertical;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-/* Erreur générale */
-.generalError {
-  padding: 1rem;
-  background-color: var(--bg-light);
-  border-left: 4px solid #e74c3c;
-  color: #e74c3c;
-  border-radius: var(--border-radius);
-  margin-bottom: 1rem;
+.heroEyebrow {
+  font-size: 0.8125rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
 
-.disclaimer {
-  font-size: 0.85rem;
-  color: #666;
-  text-align: left;
-  margin-top: -1rem;
-  margin-bottom: 3rem;
-  opacity: 0.9;
+.heroTitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  max-width: 48rem;
 }
 
-.required {
-  color: #e74c3c;
-  font-weight: 700;
+.heroSubtitle {
+  margin-top: 1rem;
+  max-width: 36rem;
+  font-size: 1rem;
+  color: var(--muted-foreground);
+  line-height: 1.7;
 }
 
-/* Message de succès */
-.successMessage {
-  text-align: center;
-  padding: 3rem 2rem;
-  background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
-  border-radius: var(--border-radius);
-  border: 2px solid var(--primary);
+/* ── MAIN ── */
+.main {
+  padding: 4rem 0 6rem;
 }
 
-.successIcon {
-  font-size: 3rem;
-  color: #22c55e;
-  margin-bottom: 1rem;
-  animation: scaleIn 0.4s ease-out;
+.mainContainer {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-.successTitle {
-  color: var(--text-dark);
+.grid {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: 2fr 3fr; }
+}
+
+/* ── COLONNE INFOS ── */
+.infoTitle {
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-.successText {
-  color: #666;
-  margin: 0;
+.infoSubtitle {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
   line-height: 1.6;
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.infoList {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-/* Responsive - Mobile */
-@media (max-width: 768px) {
-  .successMessage {
-    padding: 2rem 1rem;
-  }
-
-  .successIcon {
-    font-size: 2.5rem;
-  }
-
-  .successTitle {
-    font-size: 1.25rem;
-  }
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-/* Responsive - Petit mobile */
-@media (max-width: 480px) {
-  .form {
-    gap: 1rem;
-  }
+.infoIconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  flex-shrink: 0;
 }
 
-/* Accessibilité - Mode sombre */
-@media (prefers-color-scheme: dark) {
+.infoLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
 
-  /* Carte du formulaire */
-  .formCard {
-    background-color: var(--bg-light-dark);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
+.infoValue {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.infoValue:hover { color: var(--foreground); }
+
+/* ── FORMULAIRE CARD ── */
+.formCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background-color: var(--card);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .formCard { padding: 2.5rem; }
+}
+
+/* ── FORM GRID ── */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .formGrid { grid-template-columns: 1fr; }
+}
+
+.fullWidth { grid-column: 1 / -1; }
+
+/* ── CHAMPS ── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.required { color: var(--destructive); }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input::placeholder,
+.textarea::placeholder { color: var(--muted-foreground); }
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 52, 115, 0.1);
+}
+
+.select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.textarea { resize: vertical; min-height: 8rem; }
+
+.inputError { border-color: var(--destructive); }
+.inputError:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1); }
+
+.fieldError {
+  font-size: 0.8125rem;
+  color: var(--destructive);
+}
+
+/* ── CHECKBOX RGPD ── */
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.checkboxInput {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkboxLabel {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+/* ── SUBMIT ── */
+.submitRow { margin-top: 1.5rem; }
+
+/* ── SUCCÈS ── */
+.successCard {
+  border: 1px solid var(--alert-success-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--alert-success-bg);
+  padding: 2rem;
+  text-align: center;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--alert-success-color);
+}
+
+.successText {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--alert-success-color);
+  line-height: 1.6;
+}
+
+/* ── ERREUR GÉNÉRALE ── */
+.generalError {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--destructive);
+  background-color: var(--alert-error-bg);
+  color: var(--alert-error-color);
+  font-size: 0.875rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 1.25rem;
 }

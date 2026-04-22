@@ -1,66 +1,142 @@
-.badgesWrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-.badge {
-  color: var(--text-light);
-  border: 1px solid var(--bg-light);
-  border-radius: 9999px;
-  padding: 0.4rem 1rem;
-  font-size: 1rem;
+.breadcrumb {
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.breadcrumb .container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.breadcrumbLink:hover {
+  color: var(--foreground);
+}
+
+.breadcrumbSep {
+  color: var(--border);
+}
+
+.breadcrumbCurrent {
+  color: var(--foreground);
   font-weight: 500;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40ch;
 }
 
-.section {
-  padding: 3rem 1rem;
-  max-width: 80rem;
-  margin: 0 auto;
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.inscriptionCol {
-  margin-top: 2rem;
+.body {
+  padding: 4rem 0;
+}
+
+.bodyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.emptyContent {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sideTitle {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin: 0 0 0.25rem;
+}
+
+.notFound {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  text-align: center;
+  padding: 6rem 1.5rem;
 }
 
-.cartError {
-  font-size: 0.85rem;
-  color: var(--accent-soft);
+.notFoundCode {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
   margin: 0;
 }
 
-.cartLink {
-  font-size: 0.85rem;
-  color: var(--text-light-blue);
+.notFoundTitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.notFoundDesc {
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.notFoundLink {
+  margin-top: 1.5rem;
+  color: var(--primary);
+  font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: opacity var(--transition);
 }
 
-.cartLink:hover {
-  color: var(--text-dark-blue-subtitle);
-  text-decoration: underline;
+.notFoundLink:hover {
+  opacity: 0.75;
 }
 
-.tabContentDesc {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
+@media (min-width: 768px) {
+  .bodyGrid {
+    grid-template-columns: 1.3fr 1fr;
+  }
 
-.sentence {
-  display: block;
-  margin-bottom: 0.45rem;
-}
-@media (prefers-color-scheme: dark) {
-  .inscriptionButton {
-    background-color: var(--primary);
+  .sideCol {
+    position: sticky;
+    top: 5rem;
   }
 }
