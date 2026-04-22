@@ -1,9 +1,4 @@
-/**
- * Hook personnalisé useAuth
- * Gère l'état d'authentification de l'application
- */
-
-import { useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
 import type { AuthState, LoginCredentials } from "../types/auth";
 import {
   loginUser,
@@ -16,7 +11,21 @@ import {
   hasValidationErrors,
 } from "../utils/validation-utils";
 
-export const useAuth = () => {
+// ── Types ──────────────────────────────────────────────────────────────────
+
+export interface AuthContextValue extends AuthState {
+  login: (credentials: LoginCredentials) => Promise<{ success: boolean; errors?: Record<string, string | undefined>; message?: string }>;
+  logout: () => Promise<void>;
+  clearError: () => void;
+}
+
+// ── Context ────────────────────────────────────────────────────────────────
+
+export const AuthContext = createContext<AuthContextValue | null>(null);
+
+// ── Hook interne — logique partagée ───────────────────────────────────────
+
+export const useAuthState = () => {
   const [authState, setAuthState] = useState<AuthState>({
     isAuthenticated: isAuthenticated(),
     user: getCurrentUser(),
@@ -25,98 +34,54 @@ export const useAuth = () => {
     error: null,
   });
 
-  /**
-   * Connecte l'utilisateur
-   */
   const login = useCallback(async (credentials: LoginCredentials) => {
-    // Validation des champs
     const validationErrors = validateLoginForm(credentials);
     if (hasValidationErrors(validationErrors)) {
       const errorMessage = Object.values(validationErrors)[0];
-      setAuthState((prev) => ({
-        ...prev,
-        error: errorMessage || "Erreur de validation",
-      }));
+      setAuthState((prev) => ({ ...prev, error: errorMessage || "Erreur de validation" }));
       return { success: false, errors: validationErrors };
     }
 
-    // Début du chargement
-    setAuthState((prev) => ({
-      ...prev,
-      loading: true,
-      error: null,
-    }));
+    setAuthState((prev) => ({ ...prev, loading: true, error: null }));
 
     try {
       const response = await loginUser(credentials);
-
       if (response.success && response.user) {
-        setAuthState({
-          isAuthenticated: true,
-          user: response.user,
-          token: null,
-          loading: false,
-          error: null,
-        });
+        setAuthState({ isAuthenticated: true, user: response.user, token: null, loading: false, error: null });
         return { success: true };
       } else {
-        setAuthState((prev) => ({
-          ...prev,
-          loading: false,
-          error: response.message || "Identifiants incorrects",
-        }));
+        setAuthState((prev) => ({ ...prev, loading: false, error: response.message || "Identifiants incorrects" }));
         return { success: false, message: response.message };
       }
     } catch {
       const errorMessage = "Une erreur est survenue lors de la connexion";
-      setAuthState((prev) => ({
-        ...prev,
-        loading: false,
-        error: errorMessage,
-      }));
+      setAuthState((prev) => ({ ...prev, loading: false, error: errorMessage }));
       return { success: false, message: errorMessage };
     }
   }, []);
 
-  /**
-   * Déconnecte l'utilisateur
-   */
   const logout = useCallback(async () => {
     setAuthState((prev) => ({ ...prev, loading: true }));
-
     try {
       await logoutUser();
-      setAuthState({
-        isAuthenticated: false,
-        user: null,
-        token: null,
-        loading: false,
-        error: null,
-      });
     } catch {
       console.error("Erreur lors de la déconnexion");
-      // Même en cas d'erreur, on déconnecte l'utilisateur côté client
-      setAuthState({
-        isAuthenticated: false,
-        user: null,
-        token: null,
-        loading: false,
-        error: null,
-      });
+    } finally {
+      setAuthState({ isAuthenticated: false, user: null, token: null, loading: false, error: null });
     }
   }, []);
 
-  /**
-   * Efface l'erreur d'authentification
-   */
   const clearError = useCallback(() => {
     setAuthState((prev) => ({ ...prev, error: null }));
   }, []);
 
-  return {
-    ...authState,
-    login,
-    logout,
-    clearError,
-  };
+  return { ...authState, login, logout, clearError };
+};
+
+// ── Hook public ────────────────────────────────────────────────────────────
+
+export const useAuth = (): AuthContextValue => {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used within <AuthProvider>");
+  return ctx;
 };

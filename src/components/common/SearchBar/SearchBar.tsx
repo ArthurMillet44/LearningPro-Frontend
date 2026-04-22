@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import type { FC } from "react";
+import { Search } from "lucide-react";
 import styles from "./SearchBar.module.css";
 import useDelayedValue from "../../../hooks/useDelayedValue";
 
 interface SearchBarProps {
-  value?: string;
   onChange?: (value: string) => void;
   onSubmit?: (value: string) => void;
   placeholder?: string;
@@ -14,15 +14,14 @@ interface SearchBarProps {
 }
 
 const SearchBar: FC<SearchBarProps> = ({
-  value = "",
   onChange,
   onSubmit,
-  placeholder = "Rechercher...",
+  placeholder = "Rechercher…",
   debounceMs = 300,
   className = "",
   ariaLabel = "Recherche",
 }) => {
-  const [inputValue, setInputValue] = useState(value);
+  const [inputValue, setInputValue] = useState("");
 
   const delayedValue = useDelayedValue(inputValue, debounceMs);
 
@@ -37,7 +36,8 @@ const SearchBar: FC<SearchBarProps> = ({
   };
 
   return (
-    <div className={styles.wrapper + (className ? ` ${className}` : "")}>
+    <div className={`${styles.wrapper}${className ? ` ${className}` : ""}`}>
+      <Search className={styles.icon} size={16} />
       <input
         aria-label={ariaLabel}
         className={styles.input}

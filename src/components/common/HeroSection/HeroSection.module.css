@@ -1,0 +1,151 @@
+.hero {
+  background-image:
+    radial-gradient(at 20% 0%, rgba(16, 52, 115, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(16, 52, 115, 0.04) 0px, transparent 50%);
+  overflow: hidden;
+}
+
+.borderBottom {
+  border-bottom: 1px solid var(--border);
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Layout par défaut (spacieux — HomePage) */
+.inner {
+  display: grid;
+  gap: 3rem;
+  padding: 5rem 0;
+  align-items: center;
+}
+
+/* Variante compacte (FormationsPage, FormationDetail) */
+.compact {
+  padding: 4rem 0;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .compact {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+    padding: 7rem 0;
+  }
+
+  .compact {
+    grid-template-columns: 1.3fr 1fr;
+    padding: 4rem 0;
+  }
+}
+
+/* Contenu texte */
+.content {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.subtitle {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.badges {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.badgeIcon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Image */
+.imageWrapper {
+  position: relative;
+}
+
+.imageGlow {
+  position: absolute;
+  inset: -1rem;
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(135deg, #103473, #1a4d99);
+  opacity: 0.08;
+  filter: blur(24px);
+}
+
+.image {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  object-fit: cover;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

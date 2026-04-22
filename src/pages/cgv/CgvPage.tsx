@@ -1,30 +1,20 @@
-/**
- * Page des Conditions Générales de Vente (CGV)
- * Accessible à tous les visiteurs et utilisateurs connectés
- * Dernière mise à jour : 14/01/2026
- */
 import type { FC } from "react";
-import PageHeader from "../../components/common/PageHeader/PageHeader";
-import ContentSection from "../../components/common/ContentSection/ContentSection";
-import Article from "../../components/common/Article/Article";
-import Subsection from "../../components/common/Subsection/Subsection";
+import LegalLayout from "../../components/common/LegalLayout/LegalLayout";
 import Paragraph from "../../components/common/Paragraph/Paragraph";
 import List from "../../components/common/List/List";
 import ExternalLink from "../../components/common/ExternalLink/ExternalLink";
-import { AnimatedSection } from "../../components/common/AnimatedSection/AnimatedSection";
-import styles from "./CgvPage.module.css";
 
 const CgvPage: FC = () => {
   return (
-    <div>
-      {/* En-tête avec composant réutilisable */}
-      <PageHeader title="Conditions générales de vente" />
-
-      {/* Contenu principal avec composant réutilisable */}
-      <ContentSection maxWidth="medium" className={styles.cgvPage}>
+    <LegalLayout
+      eyebrow="Légal"
+      title="Conditions générales de vente"
+      lastUpdated="14/01/2026"
+    >
+      <div>
         {/* Section 1 : Objet */}
-        <AnimatedSection>
-          <Article title="1. Objet" id="objet">
+        <section id="objet">
+          <h3>1. Objet</h3>
             <Paragraph>
               Les présentes Conditions Générales de Vente (CGV) régissent les
               relations contractuelles entre Learning Pro et toute personne
@@ -37,12 +27,11 @@ const CgvPage: FC = () => {
               professionnels (B2B), avec ou sans financement par un tiers (CPF,
               OPCO, employeur, organisme public).
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 2 : Identification du prestataire */}
-        <AnimatedSection>
-          <Article title="2. Identification du prestataire" id="identification">
+        <section id="identification">
+          <h3>2. Identification du prestataire</h3>
             <Paragraph>
               <strong>Learning Pro</strong>
               <br />
@@ -56,12 +45,11 @@ const CgvPage: FC = () => {
               <br />
               Email : contact@learning-pro.com
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 3 : Prestations de formation */}
-        <AnimatedSection>
-          <Article title="3. Prestations de formation" id="prestations">
+        <section id="prestations">
+          <h3>3. Prestations de formation</h3>
             <Paragraph>Learning Pro propose :</Paragraph>
             <List
               items={[
@@ -76,12 +64,11 @@ const CgvPage: FC = () => {
               prérequis sont détaillés dans le programme de formation remis au
               Client avant l’inscription.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+          </section>
 
         {/* Section 4 : Modalités d'inscription */}
-        <AnimatedSection>
-          <Article title="4. Modalités d'inscription" id="inscription">
+        <section id="inscription">
+          <h3>4. Modalités d'inscription</h3>
             <Paragraph>L’inscription devient définitive après :</Paragraph>
             <List
               items={[
@@ -95,12 +82,11 @@ const CgvPage: FC = () => {
               Learning Pro se réserve le droit de refuser une inscription en cas
               de prérequis non remplis ou de dossier incomplet.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 5 : Tarifs */}
-        <AnimatedSection>
-          <Article title="5. Tarifs" id="tarifs">
+        <section id="tarifs">
+          <h3>5. Tarifs</h3>
             <Paragraph>Les prix sont exprimés :</Paragraph>
             <List
               items={[
@@ -112,20 +98,18 @@ const CgvPage: FC = () => {
               Les tarifs applicables sont ceux en vigueur au moment de
               l’inscription.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 6 : Modalités de financement */}
-        <AnimatedSection>
-          <Article title="6. Modalités de financement" id="financement">
-            <Subsection title="6.1 Financement personnel">
+        <section id="financement">
+          <h3>6. Modalités de financement</h3>
+            <h2>6.1 Financement personnel</h2>
               <Paragraph>
                 En cas d’autofinancement, le paiement est exigible selon les
                 modalités précisées lors de l’inscription.
               </Paragraph>
-            </Subsection>
 
-            <Subsection title="6.2 Financement par un OPCO / employeur">
+            <h2>6.2 Financement par un OPCO / employeur</h2>
               <Paragraph>L’inscription est conditionnée à :</Paragraph>
               <List
                 items={[
@@ -137,9 +121,8 @@ const CgvPage: FC = () => {
                 En cas de refus ou d’absence de prise en charge, le Client (ou
                 l’entreprise) reste redevable du coût total de la formation.
               </Paragraph>
-            </Subsection>
 
-            <Subsection title="6.3 Financement CPF">
+            <h2>6.3 Financement CPF</h2>
               <Paragraph>
                 Dans le cadre d’un financement via le Compte Personnel de
                 Formation (CPF) :
@@ -160,16 +143,11 @@ const CgvPage: FC = () => {
                   "l’obligation pour l’apprenant de régler personnellement les sommes dues.",
                 ]}
               />
-            </Subsection>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 7 : Droit de rétractation */}
-        <AnimatedSection>
-          <Article
-            title="7. Droit de rétractation (CPF - Particuliers)"
-            id="retractation"
-          >
+        <section id="retractation">
+          <h3>7. Droit de rétractation (CPF - Particuliers)</h3>
             <Paragraph>Conformément à la réglementation CPF :</Paragraph>
             <List
               items={[
@@ -181,22 +159,20 @@ const CgvPage: FC = () => {
               Passé ce délai, toute annulation est soumise aux règles du CPF et
               aux conditions prévues par la plateforme Mon Compte Formation.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 8 : Annulation - Report - Abandon */}
-        <AnimatedSection>
-          <Article title="8. Annulation - Report - Abandon" id="annulation">
-            <Subsection title="8.1 Annulation par le Client">
+        <section id="annulation">
+          <h3>8. Annulation - Report - Abandon</h3>
+            <h2>8.1 Annulation par le Client</h2>
               <List
                 items={[
                   "Annulation avant le début de la formation : selon les conditions du contrat ou du financeur",
                   "Abandon en cours de formation : facturation au prorata des heures réalisées, selon les règles applicables (CPF / OPCO / autofinancement)",
                 ]}
               />
-            </Subsection>
 
-            <Subsection title="8.2 Annulation par Learning Pro">
+            <h2>8.2 Annulation par Learning Pro</h2>
               <Paragraph>
                 Learning Pro se réserve le droit d’annuler ou reporter une
                 formation notamment en cas :
@@ -211,14 +187,12 @@ const CgvPage: FC = () => {
               <Paragraph>
                 Dans ce cas, les sommes versées sont remboursées ou reportées.
               </Paragraph>
-            </Subsection>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 9 : Obligation des parties */}
-        <AnimatedSection>
-          <Article title="9. Obligation des parties" id="obligations">
-            <Subsection title="9.1 Obligations du Client">
+        <section id="obligations">
+          <h3>9. Obligation des parties</h3>
+            <h2>9.1 Obligations du Client</h2>
               <Paragraph>Le Client s’engage à :</Paragraph>
               <List
                 items={[
@@ -232,9 +206,8 @@ const CgvPage: FC = () => {
                 Tout manquement pourra entraîner une exclusion sans
                 remboursement.
               </Paragraph>
-            </Subsection>
 
-            <Subsection title="9.2 Obligations de Learning Pro">
+            <h2>9.2 Obligations de Learning Pro</h2>
               <Paragraph>Learning Pro s’engage à :</Paragraph>
               <List
                 items={[
@@ -244,13 +217,11 @@ const CgvPage: FC = () => {
                   "délivrer les attestations ou certificats prévus.",
                 ]}
               />
-            </Subsection>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 10 : Propriété intellectuelle */}
-        <AnimatedSection>
-          <Article title="10. Propriété intellectuelle" id="propriete">
+        <section id="propriete">
+          <h3>10. Propriété intellectuelle</h3>
             <Paragraph>
               Les supports, contenus, méthodes et outils pédagogiques sont
               protégés par le droit de la propriété intellectuelle.
@@ -259,12 +230,11 @@ const CgvPage: FC = () => {
               Toute reproduction ou diffusion sans autorisation écrite est
               strictement interdite.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+        </section>
 
         {/* Section 11 : Responsabilité */}
-        <AnimatedSection>
-          <Article title="11. Responsabilité" id="responsabilite">
+        <section id="responsabilite">
+          <h3>11. Responsabilité</h3>
             <Paragraph>
               Learning Pro est tenu à une obligation de moyens.
             </Paragraph>
@@ -282,13 +252,12 @@ const CgvPage: FC = () => {
               La responsabilité est limitée au montant de la formation
               concernée, dans les limites légales.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
+          </section>
 
         {/* Section 12 : Réclamations - Médiation */}
-        <AnimatedSection>
-          <Article title="12. Réclamations - Médiation" id="reclamations">
-            <Subsection title="12.1 Réclamation">
+        <section id="reclamations">
+          <h3>12. Réclamations - Médiation</h3>
+            <h2>12.1 Réclamation</h2>
               <Paragraph>Toute réclamation doit être adressée à :</Paragraph>
               <Paragraph>
                 <ExternalLink
@@ -298,21 +267,18 @@ const CgvPage: FC = () => {
                   contact@learning-pro.com
                 </ExternalLink>
               </Paragraph>
-            </Subsection>
 
-            <Subsection title="12.2 Médiation (B2C)">
+            <h2>12.2 Médiation (B2C)</h2>
               <Paragraph>
                 Conformément au Code de la consommation, le Client particulier
                 peut saisir gratuitement le médiateur de la consommation :
               </Paragraph>
               <Paragraph>[Nom du médiateur – coordonnées complètes]</Paragraph>
-            </Subsection>
-          </Article>
-        </AnimatedSection>
+          </section>
 
         {/* Section 13 : Droit applicable - Litiges */}
-        <AnimatedSection>
-          <Article title="13. Droit applicable - Litiges" id="litiges">
+        <section id="litiges">
+          <h3>13. Droit applicable - Litiges</h3>
             <Paragraph>
               Les présentes CGV sont soumises au droit français.
             </Paragraph>
@@ -320,16 +286,11 @@ const CgvPage: FC = () => {
               B2C : le consommateur peut saisir la juridiction de son choix
             </Paragraph>
             <Paragraph>B2B : litiges soumis aux tribunaux compétents</Paragraph>
-          </Article>
-        </AnimatedSection>
+          </section>
 
         {/* Section 14 : Dispositions finales */}
-        <AnimatedSection>
-          <Article
-            title="14. Dispositions finales"
-            id="dispositions"
-            showBorder={false}
-          >
+        <section id="dispositions">
+          <h3>14. Dispositions finales</h3>
             <Paragraph>
               Les présentes CGV prévalent sur tout autre document.
             </Paragraph>
@@ -340,10 +301,9 @@ const CgvPage: FC = () => {
               Les CGV applicables sont celles en vigueur à la date de
               l’inscription.
             </Paragraph>
-          </Article>
-        </AnimatedSection>
-      </ContentSection>
-    </div>
+          </section>
+      </div>
+    </LegalLayout>
   );
 };
 
