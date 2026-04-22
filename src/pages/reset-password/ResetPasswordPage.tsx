@@ -1,305 +1,207 @@
-/**
- * Page de réinitialisation du mot de passe
- * Permet aux utilisateurs de réinitialiser leur mot de passe avec un token valide
- */
+import { useEffect, useState, type ChangeEvent, type FocusEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { AlertCircle, CheckCircle2, XCircle } from "lucide-react";
+import { useResetPassword } from "../../hooks/useResetPassword";
+import { validateResetPasswordForm } from "../../utils/validation-utils";
+import type { ResetPasswordErrors } from "../../types/reset-password";
+import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import PasswordField from "../../components/common/PasswordField/PasswordField";
+import Button from "../../components/common/Button/Button";
+import { Alert } from "../../components/common/Alert/Alert";
+import styles from "./ResetPasswordPage.module.css";
 
-import {useEffect, useState} from 'react';
-import {useNavigate, useSearchParams} from 'react-router-dom';
-import {useResetPassword} from '../../hooks/useResetPassword';
-import FormField from '../../components/common/FormField/FormField';
-import Button from '../../components/common/Button/Button';
-import {Alert} from '../../components/common/Alert/Alert';
-import {validateResetPasswordForm} from '../../utils/validation-utils';
-import type {ResetPasswordErrors} from '../../types/reset-password';
-import styles from './ResetPasswordPage.module.css';
+const LeftContent = () => (
+  <div className={styles.leftContent}>
+    <p className={styles.eyebrow}>Sécurité</p>
+    <h1 className={styles.title}>Choisissez un nouveau mot de passe.</h1>
+    <p className={styles.subtitle}>
+      Votre nouveau mot de passe doit être sécurisé et différent de l'ancien.
+    </p>
+  </div>
+);
+
+const strengthRules = [
+  { label: "Au moins 8 caractères", test: (v: string) => v.length >= 8 },
+  { label: "Au moins une lettre",   test: (v: string) => /[A-Za-z]/.test(v) },
+  { label: "Au moins un chiffre",   test: (v: string) => /\d/.test(v) },
+];
 
 export const ResetPasswordPage = () => {
-	const navigate = useNavigate();
-	const [searchParams] = useSearchParams();
-	const {loading, error, success, submitResetPassword, clearError} = useResetPassword();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { loading, error, success, submitResetPassword, clearError } = useResetPassword();
 
-	const token = searchParams.get('token');
+  const token = searchParams.get("token");
 
-	const [formData, setFormData] = useState({
-		newPassword: '',
-		confirmPassword: '',
-	});
+  const [formData, setFormData] = useState({ newPassword: "", confirmPassword: "" });
+  const [validationErrors, setValidationErrors] = useState<ResetPasswordErrors>({});
 
-	const [validationErrors, setValidationErrors] = useState<ResetPasswordErrors>({});
-	const [showPassword, setShowPassword] = useState(false);
-	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  useEffect(() => {
+    if (success) {
+      const t = setTimeout(() => navigate("/login"), 2000);
+      return () => clearTimeout(t);
+    }
+  }, [success, navigate]);
 
-	/**
-	 * Valide que le token est présent
-	 */
-	useEffect(() => {
-		if (!token) {
-			setValidationErrors({
-				general: 'Token de réinitialisation invalide ou manquant.',
-			});
-		}
-	}, [token]);
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (validationErrors[name as keyof ResetPasswordErrors]) {
+      setValidationErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+    if (error) clearError();
+  };
 
-	/**
-	 * Gère les changements de valeur des champs
-	 */
-	const handleInputChange = (
-		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-	) => {
-		const {name, value} = e.target as HTMLInputElement;
+  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+    const { name } = e.target;
+    const errors = validateResetPasswordForm(formData);
+    if (errors[name as keyof ResetPasswordErrors]) {
+      setValidationErrors((prev) => ({ ...prev, [name]: errors[name as keyof ResetPasswordErrors] }));
+    }
+  };
 
-		setFormData(prev => ({
-			...prev,
-			[name]: value,
-		}));
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!token) {
+      setValidationErrors({ general: "Token manquant. Veuillez utiliser le lien reçu par email." });
+      return;
+    }
+    const errors = validateResetPasswordForm(formData);
+    setValidationErrors(errors as ResetPasswordErrors);
+    if (Object.keys(errors).length > 0) return;
 
-		// Efface l'erreur du champ modifié
-		if (validationErrors[name as keyof ResetPasswordErrors]) {
-			setValidationErrors(prev => ({
-				...prev,
-				[name]: undefined,
-			}));
-		}
+    const result = await submitResetPassword(token, formData);
+    if (!result.success && result.errors) {
+      setValidationErrors(result.errors as ResetPasswordErrors);
+    }
+  };
 
-		// Efface l'erreur générale
-		if (error) {
-			clearError();
-		}
-	};
+  /* ── État token invalide ── */
+  if (!token) {
+    return (
+      <AuthLayout left={<LeftContent />}>
+        <div className={styles.invalidWrapper}>
+          <div className={styles.invalidIcon}>
+            <AlertCircle size={24} />
+          </div>
+          <h2 className={styles.cardTitle}>Lien invalide</h2>
+          <p className={styles.cardSubtitle}>
+            Ce lien de réinitialisation est manquant ou invalide. Veuillez en demander un nouveau.
+          </p>
+        </div>
 
-	/**
-	 * Gère la validation lors de la perte de focus
-	 */
-	const handleInputBlur = (
-		e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
-	) => {
-		const {name} = e.target as HTMLInputElement;
-		const errors = validateResetPasswordForm(formData);
+        <div className={styles.invalidAction}>
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            fullWidth
+            onClick={() => navigate("/forgot-password")}
+          >
+            Demander un nouveau lien
+          </Button>
+        </div>
 
-		if (errors[name as keyof ResetPasswordErrors]) {
-			setValidationErrors(prev => ({
-				...prev,
-				[name]: errors[name as keyof ResetPasswordErrors],
-			}));
-		}
-	};
+        <div className={styles.footer}>
+          <span className={styles.footerText}>Vous vous souvenez ?</span>
+          <Link to="/login" className={styles.footerLink}>Se connecter</Link>
+        </div>
+      </AuthLayout>
+    );
+  }
 
-	/**
-	 * Bascule l'affichage du mot de passe
-	 */
-	const togglePasswordVisibility = () => {
-		setShowPassword(prev => !prev);
-	};
+  /* ── État formulaire ── */
+  return (
+    <AuthLayout left={<LeftContent />}>
+      <h2 className={styles.cardTitle}>Nouveau mot de passe</h2>
+      <p className={styles.cardSubtitle}>
+        Choisissez un mot de passe sécurisé pour votre compte.
+      </p>
 
-	/**
-	 * Bascule l'affichage de la confirmation de mot de passe
-	 */
-	const toggleConfirmPasswordVisibility = () => {
-		setShowConfirmPassword(prev => !prev);
-	};
+      {success && (
+        <div className={styles.alertWrapper}>
+          <Alert type="success" message="Mot de passe réinitialisé ! Redirection en cours…" />
+        </div>
+      )}
+      {error && (
+        <div className={styles.alertWrapper}>
+          <Alert type="error" message={error} onClose={clearError} />
+        </div>
+      )}
+      {validationErrors.general && (
+        <div className={styles.alertWrapper}>
+          <Alert
+            type="error"
+            message={validationErrors.general}
+            onClose={() => setValidationErrors((p) => ({ ...p, general: undefined }))}
+          />
+        </div>
+      )}
 
-	/**
-	 * Gère la soumission du formulaire
-	 */
-	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-		e.preventDefault();
+      {!success && (
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+          <PasswordField
+            id="newPassword"
+            name="newPassword"
+            label="Nouveau mot de passe"
+            value={formData.newPassword}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={validationErrors.newPassword}
+            placeholder="Entrez votre nouveau mot de passe"
+            autoComplete="new-password"
+            disabled={loading}
+            required
+          />
 
-		if (!token) {
-			setValidationErrors({
-				general: 'Token manquant. Veuillez utiliser le lien reçu par email.',
-			});
-			return;
-		}
+          <ul className={styles.strengthList}>
+            {strengthRules.map((rule) => {
+              const ok = rule.test(formData.newPassword);
+              return (
+                <li key={rule.label} className={`${styles.strengthItem} ${ok ? styles.strengthOk : styles.strengthFail}`}>
+                  {ok
+                    ? <CheckCircle2 size={14} className={styles.strengthIcon} />
+                    : <XCircle size={14} className={styles.strengthIcon} />
+                  }
+                  {rule.label}
+                </li>
+              );
+            })}
+          </ul>
 
-		const errors = validateResetPasswordForm(formData);
-		setValidationErrors(errors as ResetPasswordErrors);
+          <PasswordField
+            id="confirmPassword"
+            name="confirmPassword"
+            label="Confirmer le mot de passe"
+            value={formData.confirmPassword}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={validationErrors.confirmPassword}
+            placeholder="Confirmez votre nouveau mot de passe"
+            autoComplete="new-password"
+            disabled={loading}
+            required
+          />
 
-		if (Object.keys(errors).length > 0) {
-			return;
-		}
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            fullWidth
+            isLoading={loading}
+            disabled={loading || !token}
+          >
+            {loading ? "Réinitialisation…" : "Réinitialiser mon mot de passe"}
+          </Button>
+        </form>
+      )}
 
-		const result = await submitResetPassword(token, formData);
-
-		if (result.success) {
-			setTimeout(() => {
-				navigate('/login');
-			}, 2000);
-		} else if (result.errors) {
-			setValidationErrors(result.errors as ResetPasswordErrors);
-		}
-	};
-
-	// Affichage si token invalide
-	if (!token) {
-		return (
-			<div className={styles['reset-password-page']}>
-				<div className={styles['reset-password-container']}>
-					<div className={styles['reset-password-header']}>
-						<h1 className={styles['reset-password-title']}>Lien invalide</h1>
-						<p className={styles['reset-password-subtitle']}>
-							Le lien de réinitialisation est manquant ou invalide.
-						</p>
-					</div>
-
-					<Alert
-						type="error"
-						message="Veuillez demander un nouveau lien de réinitialisation."
-						onClose={clearError}
-					/>
-
-					<Button
-						type="button"
-						variant="primary"
-						size="large"
-						fullWidth
-						onClick={() => navigate('/forgot-password')}
-					>
-						Demander un nouveau lien
-					</Button>
-
-					<div className={styles['reset-password-footer']}>
-						<p className={styles['footer-prompt']}>
-							Vous vous souvenez de votre mot de passe ?{' '}
-							<a href="/login" className={styles['footer-link']}>
-								Se connecter
-							</a>
-						</p>
-					</div>
-				</div>
-			</div>
-		);
-	}
-
-	return (
-		<div className={styles['reset-password-page']}>
-			<div className={styles['reset-password-container']}>
-				<div className={styles['reset-password-header']}>
-					<h1 className={styles['reset-password-title']}>Réinitialiser votre mot de passe</h1>
-					<p className={styles['reset-password-subtitle']}>
-						Choisissez un nouveau mot de passe sécurisé
-					</p>
-				</div>
-
-				{success && (
-					<Alert
-						type="success"
-						message="Mot de passe réinitialisé avec succès ! Redirection en cours..."
-					/>
-				)}
-
-				{error && (
-					<Alert
-						type="error"
-						message={error}
-						onClose={clearError}
-					/>
-				)}
-
-				{validationErrors.general && (
-					<Alert
-						type="error"
-						message={validationErrors.general}
-						onClose={() =>
-							setValidationErrors(prev => ({
-								...prev,
-								general: undefined,
-							}))
-						}
-					/>
-				)}
-
-				{!success && (
-					<form onSubmit={handleSubmit} className={styles['reset-password-form']} noValidate>
-						<div className={styles['password-input-wrapper']}>
-							<FormField
-								name="newPassword"
-								type={showPassword ? 'text' : 'password'}
-								label="Nouveau mot de passe"
-								value={formData.newPassword}
-								onChange={handleInputChange}
-								onBlur={handleInputBlur}
-								error={validationErrors.newPassword}
-								placeholder="Entrez votre nouveau mot de passe"
-								required
-								disabled={loading}
-							/>
-
-							<button
-								type="button"
-								className={styles['password-toggle']}
-								onClick={togglePasswordVisibility}
-								aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-								disabled={loading}
-							>
-								{showPassword ? '🙈' : '👁️'}
-							</button>
-						</div>
-
-						<div className={styles['password-requirements']}>
-							<div className={styles['requirement-title']}>Critères de sécurité :</div>
-							<div className={styles['requirement']}>
-								<span>{formData.newPassword.length >= 8 ? '✅' : '❌'}</span>
-								<span>Au moins 8 caractères</span>
-							</div>
-							<div className={styles['requirement']}>
-								<span>{/[A-Za-z]/.test(formData.newPassword) ? '✅' : '❌'}</span>
-								<span>Au moins une lettre</span>
-							</div>
-							<div className={styles['requirement']}>
-								<span>{/\d/.test(formData.newPassword) ? '✅' : '❌'}</span>
-								<span>Au moins un chiffre</span>
-							</div>
-						</div>
-
-						<div className={styles['password-input-wrapper']}>
-							<FormField
-								name="confirmPassword"
-								type={showConfirmPassword ? 'text' : 'password'}
-								label="Confirmer le mot de passe"
-								value={formData.confirmPassword}
-								onChange={handleInputChange}
-								onBlur={handleInputBlur}
-								error={validationErrors.confirmPassword}
-								placeholder="Confirmez votre nouveau mot de passe"
-								required
-								disabled={loading}
-							/>
-
-							<button
-								type="button"
-								className={styles['password-toggle']}
-								onClick={toggleConfirmPasswordVisibility}
-								aria-label={showConfirmPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-								disabled={loading}
-							>
-								{showConfirmPassword ? '🙈' : '👁️'}
-							</button>
-						</div>
-
-						<Button
-							type="submit"
-							variant="primary"
-							size="large"
-							fullWidth
-							disabled={loading || !token}
-						>
-							{loading ? 'Réinitialisation en cours...' : 'Réinitialiser mon mot de passe'}
-						</Button>
-					</form>
-				)}
-
-				<div className={styles['reset-password-footer']}>
-					<p className={styles['footer-prompt']}>
-						Vous vous souvenez de votre mot de passe ?{' '}
-						<a href="/login" className={styles['footer-link']}>
-							Se connecter
-						</a>
-					</p>
-				</div>
-			</div>
-		</div>
-	);
+      <div className={styles.footer}>
+        <span className={styles.footerText}>Vous vous souvenez ?</span>
+        <Link to="/login" className={styles.footerLink}>Se connecter</Link>
+      </div>
+    </AuthLayout>
+  );
 };
 
 export default ResetPasswordPage;
-

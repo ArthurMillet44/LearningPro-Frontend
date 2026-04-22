@@ -1,292 +1,179 @@
-/* Styles globaux LearningPro */
+/* LearningPro — Design System
+   Charte : Bleu nuit #103473 + Blanc */
 
-/**
- * Charte graphique officielle
- * Ref: doc/design/branding.md
- */
- :root {
-    /* Couleurs de marque - LearningPro */
-    --primary: #1c4857; /* Bleu turquoise - dominante */
-    --secondary: #f5ba30;
-    --accent-warm: #2f6475; /* Jaune doux - CTA secondaires */
-    --accent-soft: #f78ca0; /* Rose corail - accents doux */
+:root {
+  /* Typographies */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Inter", serif;
 
-    /* Couleurs neutres */
-    --bg-light: #ffffff; /* Gris clair - zones neutres */
-    --text-dark: #333333; /* Gris foncé - textes contrastés */
-    --text-light: #ffffff; /* Blanc - textes sur fond sombre */
-    --text-light-blue: #30a6d1; /* Bleu clair - liens et accents */
-    --text-dark-blue-subtitle: #5ac9f1; /* Bleu très clair - sous-titres */
-    --text-light-gray: #c2bdbd; /* Gris clair - textes secondaires et placeholder */
-    --text-gray: #777272; /* Gris moyen - textes neutres */
-    --text-black: #000000; /* Noir pur - titres et éléments très contrastés */
-  --bg-dark: #242424; /* Gris très foncé - fond alternative */
-    --bg-button-dark: #031d25; /* Gris très foncé - fond des boutons */
-    --bg-dark-blue: #0a2630; /* Bleu très foncé */
-    --bg-light-dark: #1a1a1a; /* Noir clair - cartes et sections */
-    --bg-light-silver: #e0e0e0; /* Argent clair - éléments secondaires */
-  --bg-orange-light: #ff512f; /* Orange clair - accents chauds */
-  --bg-light-red: #cc3f47; /* Rouge clair - accents chauds */
-  --bg-yellow: #f09819; /* Jaune clair - accents chauds */
+  /* Brand : #103473 */
+  --primary: #103473;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef2fb;
+  --primary-hover: #0d2a5e;
 
-    /* Couleurs d'alerte */
-    --alert-success-bg: #e8f5e9; /* Vert clair */
-    --alert-success-color: #2e7d32; /* Vert foncé */
-    --alert-success-border: #4caf50; /* Vert */
-    --alert-success-shadow: 0 4px 16px rgba(76, 175, 80, 0.25); /* Ombre verte */
-    --alert-error-bg: #ffebee; /* Rose clair */
-    --alert-error-color: #c62828; /* Rose foncé */
-    --alert-error-border: #f78ca0; /* Rose corail */
-    --alert-error-shadow: 0 4px 16px rgba(244, 67, 54, 0.25); /* Ombre rouge */
-    --alert-warning-bg: #fff3e0; /* Orange clair */
-    --alert-warning-color: #e65100; /* Orange foncé */
-    --alert-warning-border: #ff9800; /* Orange */
-    --alert-warning-shadow: 0 4px 16px rgba(255, 152, 0, 0.25); /* Ombre orange */
-    --alert-info-bg: #e3f2fd; /* Bleu clair */
-    --alert-info-color: #1565c0; /* Bleu foncé */
-    --alert-info-border: #2196f3; /* Bleu */
-    --alert-info-shadow: 0 4px 16px rgba(33, 150, 243, 0.25); /* Ombre bleue */
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #1a2340;
+  --surface: #f8f9fc;
+  --card: #ffffff;
+  --card-foreground: #1a2340;
 
-    /* Mode sombre - couleurs d'alerte */
-    --alert-success-bg-dark: rgba(76, 175, 80, 0.25);
-    --alert-success-color-dark: #66bb6a;
-    --alert-success-border-dark: #66bb6a;
-    --alert-success-shadow-dark: 0 4px 16px rgba(76, 175, 80, 0.3);
-    --alert-error-bg-dark: rgba(244, 67, 54, 0.25);
-    --alert-error-color-dark: #ef5350;
-    --alert-error-border-dark: #ef5350;
-    --alert-error-shadow-dark: 0 4px 16px rgba(244, 67, 54, 0.3);
-    --alert-warning-bg-dark: rgba(255, 152, 0, 0.25);
-    --alert-warning-color-dark: #ffa726;
-    --alert-warning-border-dark: #ffa726;
-    --alert-warning-shadow-dark: 0 4px 16px rgba(255, 152, 0, 0.3);
-    --alert-info-bg-dark: rgba(33, 150, 243, 0.25);
-    --alert-info-color-dark: #42a5f5;
-    --alert-info-border-dark: #42a5f5;
-    --alert-info-shadow-dark: 0 4px 16px rgba(33, 150, 243, 0.3);
+  /* Neutres */
+  --muted: #f3f4f8;
+  --muted-foreground: #6b7280;
+  --border: #e5e8f0;
+  --input: #e5e8f0;
 
-    /* Dimensions et transitions */
-    --border-radius: 8px; /* Boutons arrondis */
-    --transition: 0.3s ease; /* Transitions fluides */
+  /* Accent */
+  --accent: #eef2fb;
+  --accent-foreground: #103473;
 
-    /* Box Shadows - Cards */
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-card-hover:
-    0 8px 30px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
-  --shadow-card-dark:
-    0 4px 20px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(255, 255, 255, 0.08),
-    0 1px 4px rgba(255, 255, 255, 0.05);
-  --shadow-card-hover-dark:
-    0 8px 30px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(255, 255, 255, 0.12),
-    0 2px 6px rgba(255, 255, 255, 0.08);
+  /* États */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
 
-  /* Box Shadows - Carousel Cards */
-  --shadow-carousel-card:
-    0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1),
-    0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-carousel-card-hover:
-    0 15px 50px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.15),
-    0 4px 10px rgba(0, 0, 0, 0.1);
-  --shadow-carousel-card-dark:
-    0 10px 40px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(255, 255, 255, 0.08),
-    0 2px 6px rgba(255, 255, 255, 0.05);
-  --shadow-carousel-card-hover-dark:
-    0 15px 50px rgba(255, 255, 255, 0.18), 0 8px 20px rgba(255, 255, 255, 0.12),
-    0 4px 10px rgba(255, 255, 255, 0.08);
+  /* Couleurs d'alerte */
+  --alert-success-bg: #e8f5e9;
+  --alert-success-color: #2e7d32;
+  --alert-success-border: #4caf50;
+  --alert-success-shadow: 0 4px 16px rgba(76, 175, 80, 0.25);
+  --alert-error-bg: #ffebee;
+  --alert-error-color: #c62828;
+  --alert-error-border: #f78ca0;
+  --alert-error-shadow: 0 4px 16px rgba(244, 67, 54, 0.25);
+  --alert-warning-bg: #fff3e0;
+  --alert-warning-color: #e65100;
+  --alert-warning-border: #ff9800;
+  --alert-warning-shadow: 0 4px 16px rgba(255, 152, 0, 0.25);
+  --alert-info-bg: #e3f2fd;
+  --alert-info-color: #1565c0;
+  --alert-info-border: #2196f3;
+  --alert-info-shadow: 0 4px 16px rgba(33, 150, 243, 0.25);
 
-  /* Box Shadows - Boutons */
-  --shadow-button:
-    0 4px 16px rgba(55, 172, 212, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
-  --shadow-button-hover:
-    0 6px 20px rgba(55, 172, 212, 0.4), 0 3px 10px rgba(0, 0, 0, 0.15);
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(16, 52, 115, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(16, 52, 115, 0.06);
+  --shadow-md: 0 8px 24px -8px rgba(16, 52, 115, 0.12);
+  --shadow-lg: 0 24px 48px -16px rgba(16, 52, 115, 0.18);
 
-  /* Typography - par défaut */
-    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    font-weight: 400;
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #103473 0%, #1a4d99 100%);
+  --gradient-soft: linear-gradient(180deg, #ffffff 0%, #eef2fb 100%);
+  --gradient-mesh: radial-gradient(at 20% 0%, rgba(16, 52, 115, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(16, 52, 115, 0.04) 0px, transparent 50%);
 
-    /* Mode couleur */
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: var(--bg-dark);
+  /* Transitions */
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Optimisations de rendu */
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  /* Border radius */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 }
 
-/**
- * Palette sombre (défaut)
- */
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
 html {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    min-width: 320px;
-    color: var(--text-light);
-    background-color: var(--bg-dark);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--foreground);
+  background-color: var(--background);
+  color-scheme: light;
 }
 
 #root {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
-    color: var(--primary); /* Bleu turquoise pour titres */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin: 0;
 }
 
-h2,
-h3,
-h4,
-h5,
-h6 {
-    color: var(--primary);
-}
+p { margin: 0; }
 
-p {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-/**
- * Styles de boutons par défaut
- */
-button {
-    background-color: var(--primary);
-    color: var(--text-light);
-    border: none;
-    border-radius: var(--border-radius);
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all var(--transition);
-}
-
-button:hover {
-    background-color: #2ba3c7; /* Bleu légèrement plus foncé */
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-/**
- * Boutons CTA secondaires (accent chaud)
- */
-button.cta-secondary {
-    background-color: var(--accent-warm);
-    color: var(--text-dark);
-}
-
-button.cta-secondary:hover {
-    background-color: #f5ba30;
-    box-shadow: 0 4px 12px rgba(253, 203, 88, 0.3);
-}
-
-/**
- * Liens
- */
 a {
-    color: var(--primary);
-    text-decoration: none;
-    transition: color var(--transition);
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
 }
 
-@media (prefers-color-scheme: dark) {
-    h1 {
-        color: var(--text-light-blue);
-    }
+a:hover { color: var(--primary-hover); }
 
-    a {
-        color: var(--text-light-blue);
-    }
-
-    #root {
-        background-color: var(--bg-dark-blue);
-    }
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
 }
 
-a:hover {
-    color: var(--accent-warm);
-    text-decoration: underline;
+img { max-width: 100%; height: auto; display: block; }
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
-/**
- * Palette claire (mode light)
- */
-@media (prefers-color-scheme: light) {
-    :root {
-        color: var(--text-dark);
-        background-color: #ffffff;
-    }
+/* Masque l'icône native de révélation de mot de passe */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+input::-webkit-password-reveal-button { -webkit-appearance: none; display: none; }
 
-    body {
-        color: var(--text-dark);
-        background-color: #ffffff;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        color: var(--primary);
-    }
-
-    p {
-        color: var(--text-dark);
-    }
-
-    button {
-        box-shadow: 0 2px 8px rgba(55, 172, 212, 0.2);
-    }
+/* Utilitaires layout */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  max-width: 72rem;
 }
 
-/**
- * Responsive design
- */
-@media (max-width: 768px) {
-    #root {
-        padding: 1rem;
-    }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    h1 {
-        font-size: 2rem;
-    }
+.animate-fade-up {
+  animation: fadeUp 0.8s var(--transition-smooth) both;
 }
 
 pre {
-    white-space: pre-wrap;
-    font-family: inherit;
-    line-height: 1.6;
-}
-
-/* Masque l'icône natif de révélation de mot de passe par défaut pour tous les inputs password */
-input[type="password"]::-ms-reveal,
-input[type="password"]::-ms-clear {
-  display: none;
-}
-
-input::-webkit-password-reveal-button {
-  -webkit-appearance: none;
-  display: none;
+  white-space: pre-wrap;
+  font-family: inherit;
+  line-height: 1.6;
 }

@@ -1,121 +1,134 @@
 import { useMemo } from "react";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
+import { ArrowLeft, Clock } from "lucide-react";
 import { useCourses } from "../../../hooks/useCourses";
 import { useAuth } from "../../../hooks/use-auth";
 import type { Course } from "../../../types/course";
-import Button from "../../../components/common/Button/Button";
-import TabPanel from "../../../components/common/TabPanel/TabPanel";
-import PageHeader from "../../../components/common/PageHeader/PageHeader";
 import LoadingScreen from "../../../components/common/LoadingScreen/LoadingScreen";
+import HeroSection from "../../../components/common/HeroSection/HeroSection";
+import InfoPill from "../../../components/formation-detail/InfoPill/InfoPill";
+import PracticalRow from "../../../components/formation-detail/PracticalRow/PracticalRow";
+import ContentSection from "../../../components/formation-detail/ContentSection/ContentSection";
+import PurchaseCard from "../../../components/formation-detail/PurchaseCard/PurchaseCard";
 import styles from "./FormationDetail.module.css";
-import { addCartItem } from "../../../api/cart-api";
 
-type Section = { label: string; field: keyof Course };
-
-const SECTIONS: Section[] = [
-  { label: "Objectifs", field: "objectives" },
-  { label: "Public visé", field: "targetAudience" },
-  { label: "Prérequis", field: "prerequisites" },
-  { label: "Méthode pédagogique", field: "teachingMethod" },
-  { label: "Équipe pédagogique", field: "teachingTeam" },
-  { label: "Accessibilité", field: "accessibilityInfo" },
-  { label: "Évaluation", field: "evaluationMethod" },
-  { label: "Certification", field: "certificateDelivered" },
-];
-
-function TargetAudienceTabs({ course }: { course?: Course }) {
+export default function FormationDetail() {
+  const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { courses, loading } = useCourses();
   const { isAuthenticated } = useAuth();
 
-  const renderTextWithBreaks = (text?: string) => {
-    if (!text) return "Information non disponible.";
-    const parts = text.split(/(?<=[.?!])\s+/);
-    return (
-      <>
-        {parts.map((p, i) => (
-          <span key={i} className={styles.sentence}>
-            {p}
-          </span>
-        ))}
-      </>
-    );
-  };
+  const course = useMemo<Course | undefined>(() => {
+    if (!id) return undefined;
+    return courses.find((c) => c.moodleCourseId === Number(id));
+  }, [id, courses]);
 
-  const handleInscription = async () => {
+  const handleInscription = () => {
     if (!course) return;
     if (!isAuthenticated) {
       navigate("/login", { state: { from: location } });
       return;
     }
-    const resp = await addCartItem(course.moodleCourseId);
-    if (resp.success) {
-      navigate("/cart");
-    } else {
-      alert(resp.message || "Impossible d'ajouter au panier");
-    }
+    navigate("/checkout", { state: { course } });
   };
 
-  const tabs = SECTIONS.map((s) => ({
-    label: s.label,
-    content: course ? (
-      <p className={styles.tabContentDesc}>
-        {renderTextWithBreaks(
-          (course[s.field] as string | undefined) ??
-            "Information non disponible.",
-        )}
-      </p>
-    ) : (
-      <LoadingScreen text="Chargement..." />
-    ),
-  }));
+  if (loading) return <LoadingScreen text="Chargement de la formation…" />;
 
-  return (
-    <section className={styles.section}>
-      <TabPanel tabs={tabs} />
-      <div className={styles.inscriptionCol}>
-        <Button
-          className={styles.inscriptionButton}
-          variant="primary"
-          size="large"
-          onClick={handleInscription}
-        >
-          S'inscrire à la formation
-        </Button>
+  if (!course) {
+    return (
+      <div className={styles.notFound}>
+        <p className={styles.notFoundCode}>404</p>
+        <h1 className={styles.notFoundTitle}>Formation introuvable</h1>
+        <p className={styles.notFoundDesc}>
+          Cette formation n'existe pas ou n'est plus disponible.
+        </p>
+        <Link to="/formations" className={styles.notFoundLink}>
+          ← Retour aux formations
+        </Link>
       </div>
-    </section>
-  );
-}
+    );
+  }
 
-export default function FormationDetail() {
-  const { id } = useParams();
-  const { courses } = useCourses();
+  const mainSections = [
+    { title: "Objectifs", text: course.objectives },
+    { title: "Public visé", text: course.targetAudience },
+    { title: "Méthode pédagogique", text: course.teachingMethod },
+    { title: "Prérequis", text: course.prerequisites },
+    { title: "Évaluation", text: course.evaluationMethod },
+    { title: "Certification", text: course.certificateDelivered },
+    { title: "Équipe pédagogique", text: course.teachingTeam },
+    { title: "Accessibilité", text: course.accessibilityInfo },
+  ].filter((s): s is { title: string; text: string } => Boolean(s.text));
 
-  const course = useMemo(() => {
-    if (!id) return undefined;
-    const parsed = Number(id);
-    return courses.find((c: Course) => c.moodleCourseId === parsed);
-  }, [id, courses]);
+  const heroDescription = course.objectives
+    ? course.objectives.split(/(?<=[.?!])\s+/)[0]
+    : "Découvrez le détail de cette formation.";
 
   return (
-    <main className={styles.main}>
-      <PageHeader
-        title={course?.title ?? ""}
-        subtitle={
-          <div className={styles.badgesWrapper}>
-            {course?.duration && (
-              <span className={styles.badge}>{course.duration} heure(s)</span>
-            )}
-            {course?.price && (
-              <span className={styles.badge}>{course.price} €</span>
-            )}
-            {course?.courseVersion && (
-              <span className={styles.badge}>Version : {course.courseVersion}</span>
-            )}
-          </div>
+    <main>
+      <div className={styles.breadcrumb}>
+        <div className={styles.container}>
+          <Link to="/formations" className={styles.breadcrumbLink}>
+            <ArrowLeft size={14} />
+            Formations
+          </Link>
+          <span className={styles.breadcrumbSep}>/</span>
+          <span className={styles.breadcrumbCurrent}>{course.title}</span>
+        </div>
+      </div>
+
+      <HeroSection
+        eyebrow="Formation"
+        title={course.title}
+        description={heroDescription}
+        borderBottom
+        compact
+        rightContent={
+          <PurchaseCard
+            price={course.price}
+            onInscription={handleInscription}
+          />
+        }
+        ctas={
+          course.duration ? (
+            <div className={styles.heroPills}>
+              <InfoPill icon={Clock} label={`${course.duration} heures`} />
+            </div>
+          ) : undefined
         }
       />
-      <TargetAudienceTabs course={course} />
+
+      <section className={styles.body}>
+        <div className={styles.container}>
+          <div className={styles.bodyGrid}>
+            <div className={styles.mainCol}>
+              {mainSections.length > 0 ? (
+                mainSections.map((s) => (
+                  <ContentSection key={s.title} title={s.title} text={s.text} />
+                ))
+              ) : (
+                <p className={styles.emptyContent}>
+                  Le détail de cette formation sera disponible prochainement.
+                </p>
+              )}
+            </div>
+
+            <aside className={styles.sideCol}>
+              <h3 className={styles.sideTitle}>Informations pratiques</h3>
+              {course.price && (
+                <PracticalRow label="Prix" value={`${course.price} €`} />
+              )}
+              {course.duration && (
+                <PracticalRow label="Durée(h)" value={course.duration} />
+              )}
+              {course.courseVersion && (
+                <PracticalRow label="Version" value={course.courseVersion} />
+              )}
+            </aside>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

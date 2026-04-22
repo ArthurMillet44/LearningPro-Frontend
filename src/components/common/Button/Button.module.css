@@ -1,148 +1,94 @@
-/**
- * Styles pour le composant Button
- */
-
-.button {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: none;
-  border-radius: var(--border-radius);
-  font-size: clamp(0.9rem, 2.5vw, 1rem); /* Taille adaptative */
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: all var(--transition);
-  font-family: inherit;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
   white-space: nowrap;
+  line-height: 1;
 }
 
-/* Variantes */
-.primary {
-  background-color: var(--primary);
-  color: #ffffff;
-}
-
-.primary:hover:not(:disabled) {
-  background-color: #031d25;
-  box-shadow: 0 4px 12px rgba(55, 172, 212, 0.3);
-}
-
-.primary:active:not(:disabled) {
-  background-color: #258da6;
-}
-
-.secondary {
-  background-color: var(--accent-warm);
-  color: var(--text-dark);
-}
-
-.secondary:hover:not(:disabled) {
-  background-color: #f5b83e;
-  box-shadow: 0 4px 12px rgba(253, 203, 88, 0.3);
-}
-
-.secondary:active:not(:disabled) {
-  background-color: #f3a823;
-}
-
-/* Tailles */
-.small {
-  padding: clamp(0.4rem, 1.5vw, 0.5rem) clamp(0.8rem, 2.5vw, 1rem); /* Padding adaptatif */
-  font-size: clamp(0.8rem, 2vw, 0.875rem); /* Taille adaptative */
-}
-
-.medium {
-  padding: clamp(0.6rem, 2vw, 0.75rem) clamp(1.2rem, 3vw, 1.5rem); /* Padding adaptatif */
-  font-size: clamp(0.9rem, 2.5vw, 1rem); /* Taille adaptative */
-}
-
-.large {
-  padding: clamp(0.8rem, 2.5vw, 1rem) clamp(1.5rem, 4vw, 2rem); /* Padding adaptatif */
-  font-size: clamp(1rem, 3vw, 1.1rem); /* Taille adaptative */
-}
-
-/* État désactivé */
-.button:disabled {
+.btn:disabled,
+.btn[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
+  pointer-events: none;
 }
 
-/* Spinner de chargement */
+.fullWidth { width: 100%; }
+
+.sm {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+}
+
+.md {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 16px rgba(16, 52, 115, 0.25);
+}
+
+.outline {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.outline:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--foreground);
+}
+
+.ghost:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
 .spinner {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-.loadingContainer {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.fullWidth {
-  width: 100%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Accessibilité - Mode sombre */
-@media (prefers-color-scheme: dark) {
-  .primary {
-    background-color: var(--bg-dark-blue);
-    color: var(--text-light);
-  }
-
-  .primary:hover:not(:disabled) {
-    background-color: var(--bg-dark-blue);
-    box-shadow: 0 4px 12px rgba(48, 166, 209, 0.4);
-  }
-
-  .primary:active:not(:disabled) {
-    background-color: #194353;
-  }
-
-  .secondary {
-    background-color: var(--accent-warm);
-    color: var(--text-light);
-  }
-
-  .secondary:hover:not(:disabled) {
-    background-color: #3d7a8e;
-    box-shadow: 0 4px 12px rgba(47, 100, 117, 0.4);
-  }
-
-  .secondary:active:not(:disabled) {
-    background-color: #2a5a6a;
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .button {
-    font-size: 0.85rem; /* Taille de base plus petite */
-  }
-
-  .small {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.75rem;
-  }
-
-  .medium {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-  }
-
-  .large {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
-  }
+  to { transform: rotate(360deg); }
 }
