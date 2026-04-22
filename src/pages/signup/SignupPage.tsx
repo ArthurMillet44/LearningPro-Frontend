@@ -5,6 +5,7 @@ import { validateSignupForm, hasValidationErrors } from "../../utils/validation-
 import type { SignupData, SignupValidationErrors } from "../../types/auth";
 import { registerUser } from "../../services/auth-service";
 import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import InputField from "../../components/common/InputField/InputField";
 import PasswordField from "../../components/common/PasswordField/PasswordField";
 import Button from "../../components/common/Button/Button";
 import { Alert } from "../../components/common/Alert/Alert";
@@ -107,41 +108,26 @@ export const SignupPage = () => {
 
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <div className={styles.nameGrid}>
-          <div className={styles.fieldGroup}>
-            <label htmlFor="firstName" className={styles.label}>Prénom</label>
-            <input
-              id="firstName" name="firstName" value={formData.firstName}
-              onChange={handleChange} onBlur={handleBlur}
-              placeholder="Jean" autoComplete="given-name" maxLength={80}
-              className={`${styles.input} ${validationErrors.firstName ? styles.inputError : ""}`}
-              required
-            />
-            {validationErrors.firstName && <p className={styles.fieldError}>{validationErrors.firstName}</p>}
-          </div>
-          <div className={styles.fieldGroup}>
-            <label htmlFor="lastName" className={styles.label}>Nom</label>
-            <input
-              id="lastName" name="lastName" value={formData.lastName}
-              onChange={handleChange} onBlur={handleBlur}
-              placeholder="Dupont" autoComplete="family-name" maxLength={80}
-              className={`${styles.input} ${validationErrors.lastName ? styles.inputError : ""}`}
-              required
-            />
-            {validationErrors.lastName && <p className={styles.fieldError}>{validationErrors.lastName}</p>}
-          </div>
+          <InputField
+            id="firstName" name="firstName" label="Prénom"
+            value={formData.firstName} onChange={handleChange} onBlur={handleBlur}
+            error={validationErrors.firstName} placeholder="Jean"
+            autoComplete="given-name" maxLength={80} required
+          />
+          <InputField
+            id="lastName" name="lastName" label="Nom"
+            value={formData.lastName} onChange={handleChange} onBlur={handleBlur}
+            error={validationErrors.lastName} placeholder="Dupont"
+            autoComplete="family-name" maxLength={80} required
+          />
         </div>
 
-        <div className={styles.fieldGroup}>
-          <label htmlFor="email" className={styles.label}>Email professionnel</label>
-          <input
-            id="email" name="email" type="email" value={formData.email}
-            onChange={handleChange} onBlur={handleBlur}
-            placeholder="vous@exemple.com" autoComplete="email" maxLength={255}
-            className={`${styles.input} ${validationErrors.email ? styles.inputError : ""}`}
-            required
-          />
-          {validationErrors.email && <p className={styles.fieldError}>{validationErrors.email}</p>}
-        </div>
+        <InputField
+          id="email" name="email" type="email" label="Email professionnel"
+          value={formData.email} onChange={handleChange} onBlur={handleBlur}
+          error={validationErrors.email} placeholder="vous@exemple.com"
+          autoComplete="email" maxLength={255} required
+        />
 
         <PasswordField
           id="password" name="password" label="Mot de passe"

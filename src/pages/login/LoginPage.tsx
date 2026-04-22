@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/use-auth";
 import { validateLoginForm, hasValidationErrors } from "../../utils/validation-utils";
 import type { LoginCredentials, ValidationErrors } from "../../types/auth";
 import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import InputField from "../../components/common/InputField/InputField";
 import PasswordField from "../../components/common/PasswordField/PasswordField";
 import Button from "../../components/common/Button/Button";
 import { Alert } from "../../components/common/Alert/Alert";
@@ -12,9 +13,7 @@ import styles from "./LoginPage.module.css";
 const LeftContent = () => (
   <div className={styles.leftContent}>
     <p className={styles.eyebrow}>Espace membre</p>
-    <h1 className={styles.title}>
-      Reprenez là où vous vous êtes arrêté.
-    </h1>
+    <h1 className={styles.title}>Reprenez là où vous vous êtes arrêté.</h1>
     <p className={styles.subtitle}>
       Accédez à vos formations, suivez votre progression et prolongez votre apprentissage.
     </p>
@@ -92,17 +91,12 @@ export const LoginPage = () => {
       )}
 
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        <div className={styles.fieldGroup}>
-          <label htmlFor="email" className={styles.label}>Email</label>
-          <input
-            id="email" name="email" type="email"
-            value={credentials.email} onChange={handleChange} onBlur={handleBlur}
-            placeholder="vous@exemple.com" autoComplete="email" disabled={loading}
-            className={`${styles.input} ${validationErrors.email ? styles.inputError : ""}`}
-            required
-          />
-          {validationErrors.email && <p className={styles.fieldError}>{validationErrors.email}</p>}
-        </div>
+        <InputField
+          id="email" name="email" type="email" label="Email"
+          value={credentials.email} onChange={handleChange} onBlur={handleBlur}
+          error={validationErrors.email} placeholder="vous@exemple.com"
+          autoComplete="email" disabled={loading} required
+        />
 
         <PasswordField
           id="password" name="password" label="Mot de passe"

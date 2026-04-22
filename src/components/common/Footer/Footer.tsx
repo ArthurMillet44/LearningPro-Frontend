@@ -32,7 +32,7 @@ const Footer: FC = () => {
             <ul className={styles.linkList}>
               <li><Link to="/login">Connexion</Link></li>
               <li><Link to="/signup">S'inscrire</Link></li>
-              <li><Link to="/cart">Mon panier</Link></li>
+              <li><Link to="/">Mon espace personnel</Link></li>
             </ul>
           </div>
         </div>
