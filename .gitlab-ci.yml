@@ -1,0 +1,96 @@
+stages:
+  - build
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+    - .npm/
+
+# ==========================================
+# JOB 1 : BUILD
+# ==========================================
+build:
+  stage: build
+  image: node:22-alpine
+
+  script:
+    - echo "📦 Installation des dépendances..."
+    - npm ci --cache .npm --prefer-offline
+
+    - echo "🔨 Build de l'application frontend..."
+    - npm run build
+
+    - echo "✅ Vérification du build..."
+    - ls -la dist/
+    - test -f dist/index.html || (echo "❌ dist/index.html introuvable !" && exit 1)
+
+  artifacts:
+    paths:
+      - dist/
+      - node_modules/
+      - package.json
+      - package-lock.json
+    expire_in: 1 hour
+
+  only:
+    - main
+
+# ==========================================
+# JOB 2 : DEPLOY SUR CLEVER CLOUD
+# ==========================================
+deploy_production:
+  stage: deploy
+  image: node:22-alpine
+  dependencies:
+    - build
+
+  variables:
+    GIT_DEPTH: 0
+
+  before_script:
+    - echo "📦 Installation de Clever Tools..."
+    - npm install -g clever-tools@latest
+
+    - echo "🔐 Configuration de l'authentification..."
+    - mkdir -p ~/.config/clever-cloud
+    - |
+      cat > ~/.config/clever-cloud/clever-tools.json <<EOF
+      {
+        "token": "$CLEVER_TOKEN",
+        "secret": "$CLEVER_SECRET"
+      }
+      EOF
+
+    - echo "✅ Vérification de la connexion..."
+    - clever profile
+
+  script:
+    - echo "🚀 Déploiement du frontend sur Clever Cloud..."
+    - echo "Organisation - $CLEVER_ORG_ID"
+    - echo "Application - $CLEVER_APP_ID"
+
+    - echo "🔗 Liaison de l'application..."
+    - clever link $CLEVER_APP_ID --org $CLEVER_ORG_ID
+
+    - echo "📦 Déploiement en cours..."
+    - clever deploy --force --exit-on deploy-end
+
+    - echo "✅ Déploiement terminé avec succès !"
+
+  after_script:
+    - |
+      if [ "$CI_JOB_STATUS" == "success" ]; then
+        echo "🎉 ✅ DÉPLOIEMENT RÉUSSI !"
+        echo "🌍 Frontend accessible sur : $CI_ENVIRONMENT_URL"
+      else
+        echo "❌ DÉPLOIEMENT ÉCHOUÉ"
+        echo "📋 Vérifiez les logs ci-dessus"
+      fi
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+  environment:
+    name: production
+    url: https://app-app_efd7814f-712b-44e3-a1b5-3a8444b02450.cleverapps.io
