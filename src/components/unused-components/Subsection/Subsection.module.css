@@ -1,0 +1,34 @@
+/**
+ * Styles du composant Subsection
+ * Sous-section avec titre H3
+ */
+
+.subsection {
+  margin: 1.5rem 0;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 1rem 0;
+}
+
+.content {
+  /* Contenu de la sous-section */
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.05rem;
+  }
+}

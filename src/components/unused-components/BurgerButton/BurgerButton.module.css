@@ -1,0 +1,32 @@
+/**
+ * Styles pour le BurgerButton
+ */
+
+.burger {
+  /* Le display est géré par le composant parent (Navbar) */
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  padding: 0.5rem;
+  transition: color var(--transition);
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.burger:hover {
+  color: var(--primary);
+  background-color: rgb(235, 229, 229);
+}
+
+.burger:active {
+  color: var(--bg-button-dark);
+}
+
+.burger:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

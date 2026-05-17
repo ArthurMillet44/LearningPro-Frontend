@@ -1,19 +1,7 @@
-/**
- * Page de contact
- * Permet aux visiteurs et utilisateurs connectés de soumettre une demande
- */
 import type { FC } from "react";
+import { Mail, Phone, Send } from "lucide-react";
 import { useContactForm } from "../../hooks/useContactForm";
-import PageHeader from "../../components/common/PageHeader/PageHeader";
-import ContentSection from "../../components/common/ContentSection/ContentSection";
-import Article from "../../components/common/Article/Article";
-import Paragraph from "../../components/common/Paragraph/Paragraph";
-import FormField from "../../components/common/FormField/FormField";
-import SelectField from "../../components/common/SelectField/SelectField";
-import { CheckboxField } from "../../components/common/CheckboxField/CheckboxField";
-import FormRow from "../../components/common/FormRow/FormRow";
 import Button from "../../components/common/Button/Button";
-import ButtonGroup from "../../components/common/ButtonGroup/ButtonGroup";
 import { CONTACT_SUBJECTS } from "../../utils/contact-constants";
 import styles from "./ContactPage.module.css";
 
@@ -30,152 +18,264 @@ const ContactPage: FC = () => {
 
   return (
     <div>
-      {/* En-tête de la page avec composant réutilisable */}
-      <PageHeader
-        title="Nous contacter"
-        subtitle="Une question sur nos formations ou nos services ? Remplissez le formulaire ci-dessous et nous vous répondrons dans les meilleurs délais."
-      />
+      {/* ── HERO ── */}
+      <section className={styles.hero}>
+        <div className={styles.heroContainer}>
+          <p className={styles.heroEyebrow}>Contact</p>
+          <h1 className={styles.heroTitle}>
+            Discutons de votre projet pédagogique.
+          </h1>
+          <p className={styles.heroSubtitle}>
+            Décrivez-nous votre contexte, nous revenons vers vous avec une première
+            analyse sous 24h ouvrées.
+          </p>
+        </div>
+      </section>
 
-      {/* Contenu principal avec composant réutilisable */}
-      <ContentSection maxWidth="medium" className={styles.contactPage}>
-        <Article title="Formulaire de contact" className={styles.formCard}>
-          <Paragraph className={styles.disclaimer}>
-            Les champs marqués d&apos;un{" "}
-            <span className={styles.required}>*</span> sont obligatoires.
-          </Paragraph>
-          {isSubmitted ? (
-            <section className={styles.successMessage}>
-              <Paragraph className={styles.successTitle}>
-                <strong>Merci pour votre message !</strong>
-              </Paragraph>
-              <Paragraph className={styles.successText}>
-                Nous avons bien reçu votre demande. Notre équipe vous répondra
-                dans les plus brefs délais.
-              </Paragraph>
-            </section>
-          ) : (
-            <form onSubmit={handleSubmit} className={styles.form}>
-              {/* Erreur générale */}
-              {errors.message && (
-                <Paragraph className={styles.generalError}>
-                  {errors.message}
-                </Paragraph>
+      {/* ── MAIN ── */}
+      <section className={styles.main}>
+        <div className={styles.mainContainer}>
+          <div className={styles.grid}>
+
+            {/* Colonne infos */}
+            <div className={styles.infoCol}>
+              <h2 className={styles.infoTitle}>Nous joindre</h2>
+              <p className={styles.infoSubtitle}>
+                Une question rapide ? Contactez-nous directement.
+              </p>
+              <ul className={styles.infoList}>
+                <li className={styles.infoItem}>
+                  <div className={styles.infoIconBox}>
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <p className={styles.infoLabel}>Email</p>
+                    <a href="mailto:contact@learningpro.fr" className={styles.infoValue}>
+                      contact@learningpro.fr
+                    </a>
+                  </div>
+                </li>
+                <li className={styles.infoItem}>
+                  <div className={styles.infoIconBox}>
+                    <Phone size={20} />
+                  </div>
+                  <div>
+                    <p className={styles.infoLabel}>Téléphone</p>
+                    <p className={styles.infoValue}>+33 1 23 45 67 89</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            {/* Formulaire */}
+            <div className={styles.formCard}>
+              {isSubmitted ? (
+                <div className={styles.successCard}>
+                  <p className={styles.successTitle}>Message envoyé !</p>
+                  <p className={styles.successText}>
+                    Nous avons bien reçu votre demande et vous répondrons sous 24h ouvrées.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate>
+                  {errors.message && (
+                    <p className={styles.generalError}>{errors.message}</p>
+                  )}
+
+                  <div className={styles.formGrid}>
+                    {/* Prénom */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="firstName" className={styles.label}>
+                        Prénom <span className={styles.required}>*</span>
+                      </label>
+                      <input
+                        id="firstName"
+                        name="firstName"
+                        className={`${styles.input} ${errors.firstName ? styles.inputError : ""}`}
+                        placeholder="Jean"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        maxLength={80}
+                        required
+                      />
+                      {errors.firstName && (
+                        <p className={styles.fieldError}>{errors.firstName}</p>
+                      )}
+                    </div>
+
+                    {/* Nom */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="lastName" className={styles.label}>
+                        Nom <span className={styles.required}>*</span>
+                      </label>
+                      <input
+                        id="lastName"
+                        name="lastName"
+                        className={`${styles.input} ${errors.lastName ? styles.inputError : ""}`}
+                        placeholder="Dupont"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        maxLength={80}
+                        required
+                      />
+                      {errors.lastName && (
+                        <p className={styles.fieldError}>{errors.lastName}</p>
+                      )}
+                    </div>
+
+                    {/* Email */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="email" className={styles.label}>
+                        Email <span className={styles.required}>*</span>
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
+                        placeholder="jean@exemple.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                        maxLength={255}
+                        required
+                      />
+                      {errors.email && (
+                        <p className={styles.fieldError}>{errors.email}</p>
+                      )}
+                    </div>
+
+                    {/* Téléphone */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="phone" className={styles.label}>Téléphone</label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        className={`${styles.input} ${errors.phone ? styles.inputError : ""}`}
+                        placeholder="+33 6 12 34 56 78"
+                        value={formData.phone ?? ""}
+                        onChange={handleChange}
+                        maxLength={30}
+                      />
+                      {errors.phone && (
+                        <p className={styles.fieldError}>{errors.phone}</p>
+                      )}
+                    </div>
+
+                    {/* Sujet */}
+                    <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
+                      <label htmlFor="subject" className={styles.label}>
+                        Sujet <span className={styles.required}>*</span>
+                      </label>
+                      <select
+                        id="subject"
+                        name="subject"
+                        className={`${styles.select} ${errors.subject ? styles.inputError : ""}`}
+                        value={formData.subject}
+                        onChange={handleChange}
+                        required
+                      >
+                        <option value="">Sélectionnez un sujet</option>
+                        {CONTACT_SUBJECTS.map((s) => (
+                          <option key={s.value} value={s.value}>
+                            {s.label}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.subject && (
+                        <p className={styles.fieldError}>{errors.subject}</p>
+                      )}
+                    </div>
+
+                    {/* Entreprise */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="company" className={styles.label}>Entreprise</label>
+                      <input
+                        id="company"
+                        name="company"
+                        className={styles.input}
+                        placeholder="Nom de votre entreprise"
+                        value={formData.company ?? ""}
+                        onChange={handleChange}
+                        maxLength={120}
+                      />
+                    </div>
+
+                    {/* Fonction */}
+                    <div className={styles.fieldGroup}>
+                      <label htmlFor="jobTitle" className={styles.label}>Fonction</label>
+                      <input
+                        id="jobTitle"
+                        name="jobTitle"
+                        className={styles.input}
+                        placeholder="Votre fonction"
+                        value={formData.jobTitle ?? ""}
+                        onChange={handleChange}
+                        maxLength={120}
+                      />
+                    </div>
+
+                    {/* Message */}
+                    <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
+                      <label htmlFor="message" className={styles.label}>
+                        Votre message <span className={styles.required}>*</span>
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        className={`${styles.textarea} ${errors.message ? styles.inputError : ""}`}
+                        placeholder="Décrivez votre demande en détail..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={6}
+                        maxLength={2000}
+                        required
+                      />
+                      {errors.message && (
+                        <p className={styles.fieldError}>{errors.message}</p>
+                      )}
+                    </div>
+
+                    {/* RGPD */}
+                    <div className={`${styles.checkboxRow} ${styles.fullWidth}`}>
+                      <input
+                        id="acceptTerms"
+                        name="acceptTerms"
+                        type="checkbox"
+                        className={styles.checkboxInput}
+                        checked={formData.acceptTerms}
+                        onChange={handleCheckboxChange}
+                      />
+                      <label htmlFor="acceptTerms" className={styles.checkboxLabel}>
+                        J'accepte que mes données soient traitées dans le cadre de ma demande,
+                        conformément à la politique de confidentialité.{" "}
+                        <span className={styles.required}>*</span>
+                      </label>
+                    </div>
+                    {errors.acceptTerms && (
+                      <p className={`${styles.fieldError} ${styles.fullWidth}`}>
+                        {errors.acceptTerms}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className={styles.submitRow}>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="lg"
+                      isLoading={isLoading}
+                    >
+                      <Send size={16} />
+                      {isLoading ? "Envoi…" : "Envoyer le message"}
+                    </Button>
+                  </div>
+                </form>
               )}
-
-              {/* Prénom et Nom */}
-              <FormRow>
-                <FormField
-                  label="Prénom"
-                  name="firstName"
-                  placeholder="Jean"
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  error={errors.firstName}
-                  required
-                />
-                <FormField
-                  label="Nom"
-                  name="lastName"
-                  placeholder="Dupont"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  error={errors.lastName}
-                  required
-                />
-              </FormRow>
-
-              {/* Email et Téléphone */}
-              <FormRow>
-                <FormField
-                  label="Email"
-                  name="email"
-                  type="email"
-                  placeholder="jean@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  error={errors.email}
-                  required
-                />
-                <FormField
-                  label="Téléphone"
-                  name="phone"
-                  type="tel"
-                  placeholder="+33 6 12 34 56 78"
-                  value={formData.phone ?? ""}
-                  onChange={handleChange}
-                  error={errors.phone}
-                />
-              </FormRow>
-
-              {/* Sujet */}
-              <SelectField
-                label="Sujet"
-                name="subject"
-                options={CONTACT_SUBJECTS}
-                placeholder="Sélectionnez un sujet"
-                value={formData.subject}
-                onChange={handleChange}
-                error={errors.subject}
-                required
-              />
-
-              {/* Entreprise et Fonction */}
-              <FormRow>
-                <FormField
-                  label="Entreprise (optionnel)"
-                  name="company"
-                  placeholder="Nom de votre entreprise"
-                  value={formData.company ?? ""}
-                  onChange={handleChange}
-                  error={errors.company}
-                />
-                <FormField
-                  label="Fonction (optionnel)"
-                  name="jobTitle"
-                  placeholder="Votre fonction"
-                  value={formData.jobTitle ?? ""}
-                  onChange={handleChange}
-                  error={errors.jobTitle}
-                />
-              </FormRow>
-
-              {/* Message */}
-              <FormField
-                label="Message"
-                name="message"
-                placeholder="Décrivez votre demande en détail..."
-                value={formData.message}
-                onChange={handleChange}
-                error={errors.message}
-                required
-                multiline
-                rows={6}
-              />
-
-              {/* Acceptation des conditions */}
-              <CheckboxField
-                label="En soumettant ce formulaire, vous acceptez que les informations recueillies soient utilisées afin de traiter votre demande de contact et ne soient pas utilisées à d'autres fins."
-                name="acceptTerms"
-                checked={formData.acceptTerms}
-                onChange={handleCheckboxChange}
-                error={errors.acceptTerms}
-              />
-
-              {/* Boutons */}
-              <ButtonGroup>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="large"
-                  isLoading={isLoading}
-                >
-                  Envoyer votre message
-                </Button>
-              </ButtonGroup>
-            </form>
-          )}
-        </Article>
-      </ContentSection>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -1,237 +1,126 @@
-/**
- * Page de connexion
- * Permet aux utilisateurs de se connecter à leur compte
- */
+import { useState, useEffect, type ChangeEvent, type FocusEvent } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../hooks/use-auth";
+import { validateLoginForm, hasValidationErrors } from "../../utils/validation-utils";
+import type { LoginCredentials, ValidationErrors } from "../../types/auth";
+import AuthLayout from "../../components/common/AuthLayout/AuthLayout";
+import InputField from "../../components/common/InputField/InputField";
+import PasswordField from "../../components/common/PasswordField/PasswordField";
+import Button from "../../components/common/Button/Button";
+import { Alert } from "../../components/common/Alert/Alert";
+import styles from "./LoginPage.module.css";
 
-import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../hooks/use-auth';
-import FormField from '../../components/common/FormField/FormField';
-import Button from '../../components/common/Button/Button';
-import { Alert } from '../../components/common/Alert/Alert';
-import type { LoginCredentials, ValidationErrors } from '../../types/auth';
-import { validateLoginForm, hasValidationErrors } from '../../utils/validation-utils';
-import styles from './LoginPage.module.css';
+const LeftContent = () => (
+  <div className={styles.leftContent}>
+    <p className={styles.eyebrow}>Espace membre</p>
+    <h1 className={styles.title}>Reprenez là où vous vous êtes arrêté.</h1>
+    <p className={styles.subtitle}>
+      Accédez à vos formations, suivez votre progression et prolongez votre apprentissage.
+    </p>
+  </div>
+);
 
 export const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, loading, error, clearError, isAuthenticated } = useAuth();
 
-  const [credentials, setCredentials] = useState<LoginCredentials>({
-    email: '',
-    password: '',
-  });
+  const [credentials, setCredentials] = useState<LoginCredentials>({ email: "", password: "" });
+  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
 
-  const [validationErrors, setValidationErrors] =
-    useState<ValidationErrors>({});
+  const signupMessage = (location.state as { signupMessage?: string } | null)?.signupMessage ?? null;
+  const redirectTo = (location.state as { from?: string } | null)?.from ?? "/";
 
-  const [showPassword, setShowPassword] = useState(false);
-  const signupMessage =
-    (location.state as { signupMessage?: string } | null)?.signupMessage ?? null;
-
-  const redirectTo = (location.state as { from?: string } | null)?.from ?? '/';
-
-  // Redirection si déjà authentifié
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate(redirectTo, { replace: true });
-    }
+    if (isAuthenticated) navigate(redirectTo, { replace: true });
   }, [isAuthenticated, navigate, redirectTo]);
 
   useEffect(() => {
     const state = location.state as { signupMessage?: string } | null;
-    if (state?.signupMessage) {
-      navigate('/login', { replace: true, state: null });
-    }
+    if (state?.signupMessage) navigate("/login", { replace: true, state: null });
   }, [location.state, navigate]);
 
-  /**
-   * Gère les changements de valeur des champs
-   */
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target as HTMLInputElement;
-
-    setCredentials(prev => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    // Efface l'erreur du champ modifié
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setCredentials((prev) => ({ ...prev, [name]: value }));
     if (validationErrors[name as keyof ValidationErrors]) {
-      setValidationErrors(prev => ({
-        ...prev,
-        [name]: undefined,
-      }));
+      setValidationErrors((prev) => ({ ...prev, [name]: undefined }));
     }
-
-    // Efface l'erreur générale
-    if (error) {
-      clearError();
-    }
+    if (error) clearError();
   };
 
-  /**
-   * Gère la validation lors de la perte de focus
-   */
-  const handleInputBlur = (
-    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name } = e.target as HTMLInputElement;
+  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+    const { name } = e.target;
     const errors = validateLoginForm(credentials);
-
     if (errors[name as keyof ValidationErrors]) {
-      setValidationErrors(prev => ({
-        ...prev,
-        [name]: errors[name as keyof ValidationErrors],
-      }));
+      setValidationErrors((prev) => ({ ...prev, [name]: errors[name as keyof ValidationErrors] }));
     }
   };
 
-  /**
-   * Gère la soumission du formulaire
-   */
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     const errors = validateLoginForm(credentials);
     setValidationErrors(errors);
-
-    if (hasValidationErrors(errors)) {
-      return;
-    }
+    if (hasValidationErrors(errors)) return;
 
     const result = await login(credentials);
-
     if (result.success) {
-      // Si une route précédente a été stockée dans `location.state.from`, y revenir.
-      // Sinon rediriger vers la page d'accueil `/`.
-      type LoginLocationState = { from?: { pathname?: string } | string } | null;
-      const state = location.state as LoginLocationState;
-
-      let redirectTo = "/";
+      type State = { from?: any } | null;
+      const state = location.state as State;
+      
       if (state?.from) {
-        if (typeof state.from === "string") {
-          redirectTo = state.from;
-        } else if (
-          typeof state.from === "object" &&
-          state.from !== null &&
-          "pathname" in state.from &&
-          typeof state.from.pathname === "string"
-        ) {
-          redirectTo = state.from.pathname;
-        }
+        // Redirige vers la route précédente en conservant tout son état (ex: course dans state)
+        navigate(state.from, { replace: true });
+      } else {
+        navigate("/", { replace: true });
       }
-
-      navigate(redirectTo, { replace: true });
     }
-  };
-
-  /**
-   * Bascule l'affichage du mot de passe
-   */
-  const togglePasswordVisibility = () => {
-    setShowPassword(prev => !prev);
   };
 
   return (
-    <div className={styles['login-page']}>
-      <div className={styles['login-container']}>
-        <div className={styles['login-header']}>
-          <h1 className={styles['login-title']}>Connexion</h1>
-          <p className={styles['login-subtitle']}>
-            Accédez à votre espace personnel
-          </p>
+    <AuthLayout left={<LeftContent />}>
+      <h2 className={styles.cardTitle}>Connexion</h2>
+      <p className={styles.cardSubtitle}>Heureux de vous revoir.</p>
+
+      {signupMessage && (
+        <div className={styles.alertWrapper}>
+          <Alert type="success" message={signupMessage} />
         </div>
-
-        {signupMessage && <Alert type="success" message={signupMessage} />}
-
-        {error && (
-          <Alert
-            type="error"
-            message={error}
-            onClose={clearError}
-          />
-        )}
-
-        <form onSubmit={handleSubmit} className={styles['login-form']} noValidate>
-          <FormField
-            name="email"
-            type="email"
-            label="Adresse email"
-            value={credentials.email}
-            onChange={handleInputChange}
-            onBlur={handleInputBlur}
-            error={validationErrors.email}
-            placeholder="exemple@email.com"
-            required
-            autoComplete="email"
-            disabled={loading}
-          />
-
-          <div className={styles['password-input-wrapper']}>
-            <FormField
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              label="Mot de passe"
-              value={credentials.password}
-              onChange={handleInputChange}
-              onBlur={handleInputBlur}
-              error={validationErrors.password}
-              placeholder="Entrez votre mot de passe"
-              required
-              autoComplete="current-password"
-              disabled={loading}
-            />
-
-            <button
-              type="button"
-              className={styles['password-toggle']}
-              onClick={togglePasswordVisibility}
-              aria-label={
-                showPassword
-                  ? 'Masquer le mot de passe'
-                  : 'Afficher le mot de passe'
-              }
-            >
-              {showPassword ? '🙈' : '👁️'}
-            </button>
-          </div>
-
-          <div className={styles['login-options']}>
-            <label className={styles['remember-me']}>
-              <input type="checkbox" />
-              <span>Se souvenir de moi</span>
-            </label>
-
-            <a href="/forgot-password" className={styles['forgot-password-link']}>
-              Mot de passe oublié ?
-            </a>
-          </div>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="large"
-            fullWidth
-            disabled={loading}
-          >
-            {loading ? 'Connexion en cours...' : 'Se connecter'}
-          </Button>
-        </form>
-
-        <div className={styles['login-footer']}>
-          <p className={styles['signup-prompt']}>
-            Vous n'avez pas de compte ?{' '}
-            <a href="/signup" className={styles['signup-link']}>
-              Créer un compte
-            </a>
-          </p>
+      )}
+      {error && (
+        <div className={styles.alertWrapper}>
+          <Alert type="error" message={error} onClose={clearError} />
         </div>
+      )}
+
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <InputField
+          id="email" name="email" type="email" label="Email"
+          value={credentials.email} onChange={handleChange} onBlur={handleBlur}
+          error={validationErrors.email} placeholder="vous@exemple.com"
+          autoComplete="email" disabled={loading} required
+        />
+
+        <PasswordField
+          id="password" name="password" label="Mot de passe"
+          value={credentials.password} onChange={handleChange} onBlur={handleBlur}
+          error={validationErrors.password} placeholder="Votre mot de passe"
+          autoComplete="current-password" disabled={loading}
+          labelExtra={
+            <Link to="/forgot-password" className={styles.forgotLink}>Oublié ?</Link>
+          }
+        />
+
+        <Button type="submit" variant="primary" size="lg" fullWidth isLoading={loading}>
+          {loading ? "Connexion…" : "Se connecter"}
+        </Button>
+      </form>
+
+      <div className={styles.footer}>
+        <span className={styles.footerText}>Pas encore de compte ?</span>
+        <Link to="/signup" className={styles.footerLink}>Créer un compte</Link>
       </div>
-    </div>
+    </AuthLayout>
   );
 };
 
