@@ -65,15 +65,12 @@ export const LoginPage = () => {
 
     const result = await login(credentials);
     if (result.success) {
-      type State = { from?: any } | null;
+      type State = { from?: { pathname?: string } | string } | null;
       const state = location.state as State;
-      
-      if (state?.from) {
-        // Redirige vers la route précédente en conservant tout son état (ex: course dans state)
-        navigate(state.from, { replace: true });
-      } else {
-        navigate("/", { replace: true });
-      }
+      let to = "/";
+      if (typeof state?.from === "string") to = state.from;
+      else if (typeof state?.from === "object" && state?.from?.pathname) to = state.from.pathname;
+      navigate(to, { replace: true });
     }
   };
 

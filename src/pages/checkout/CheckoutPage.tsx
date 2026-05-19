@@ -5,8 +5,8 @@ import type { Course } from "../../types/course";
 import { useAuth } from "../../hooks/use-auth";
 import InputField from "../../components/common/InputField/InputField";
 import Button from "../../components/common/Button/Button";
+import { createCheckoutSession } from "../../api/payment-api";
 import styles from "./CheckoutPage.module.css";
-import { createCheckoutSession } from "../../services/payment-service";
 
 const formatPrice = (amount: number) =>
   new Intl.NumberFormat("fr-FR", {
@@ -20,6 +20,8 @@ export default function CheckoutPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const course = (location.state as { course?: Course } | null)?.course;
 
@@ -33,29 +35,30 @@ export default function CheckoutPage() {
   const tva = priceHT * 0.2;
   const priceTTC = priceHT + tva;
 
-  const [loading, setLoading] = useState(false);
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
 
     try {
-      const url = await createCheckoutSession([
-        {
-          moodleCourseId: course.moodleCourseId,
-          price: priceTTC,
-        },
-      ]);
+      const response = await createCheckoutSession({
+        courses: [
+          {
+            moodleCourseId: course.moodleCourseId,
+            price: priceHT,
+          },
+        ],
+      });
 
-      if (url) {
-        window.location.href = url;
+      if (response.success && response.url) {
+        window.location.href = response.url;
       } else {
-        alert("Une erreur est survenue lors de l'initialisation du paiement Stripe.");
-        setLoading(false);
+        setError(response.message || "Impossible de démarrer la session de paiement.");
       }
-    } catch (err) {
+    } catch (err: any) {
+      setError("Une erreur est survenue lors de la redirection vers Stripe.");
       console.error(err);
-      alert("Erreur lors de la redirection vers la plateforme de paiement.");
+    } finally {
       setLoading(false);
     }
   };
@@ -121,47 +124,22 @@ export default function CheckoutPage() {
             {/* Paiement */}
             <section className={styles.formSection}>
               <div className={styles.sectionHeader}>
-                <h2 className={styles.sectionTitle}>Méthode de paiement</h2>
+                <h2 className={styles.sectionTitle}>Paiement sécurisé</h2>
                 <div className={styles.paymentMeta}>
                   <ShieldCheck size={16} className={styles.paymentMetaIcon} />
                   <span>Stripe</span>
                 </div>
               </div>
-
-              <div className={styles.formGrid}>
-                <div className={`${styles.fullWidth}`}>
-                  <InputField
-                    id="cardNumber" name="cardNumber" label="Numéro de carte"
-                    placeholder="1234123412341234"
-                    inputMode="numeric" maxLength={16}
-                    required
-                  />
-                </div>
-
-                <InputField
-                  id="expiry" name="expiry" label="Expiration (MM/AA)"
-                  placeholder="12/28" maxLength={5}
-                  required
-                />
-                <InputField
-                  id="cvc" name="cvc" label="CVC"
-                  placeholder="123" maxLength={4}
-                  inputMode="numeric"
-                  required
-                />
-                <InputField
-                  id="cardName" name="cardName" label="Nom sur la carte"
-                  placeholder="JEAN DUPONT"
-                  wrapperClassName={styles.fullWidth}
-                  required
-                />
-              </div>
+              <p style={{ fontSize: "0.875rem", color: "var(--muted-foreground)", lineHeight: "1.5" }}>
+                Vous allez être redirigé vers la plateforme sécurisée de **Stripe** pour finaliser votre paiement. Nous ne stockons aucune information bancaire.
+              </p>
             </section>
 
+            {error && <div className={styles.errorMessage}>{error}</div>}
             <div className={styles.submitArea}>
               <Button type="submit" variant="primary" size="lg" fullWidth disabled={loading}>
                 <Lock size={16} />
-                {loading ? "Redirection..." : `Payer ${formatPrice(priceTTC)}`}
+                {loading ? "Redirection vers Stripe..." : `Payer ${formatPrice(priceTTC)}`}
               </Button>
             </div>
           </form>
