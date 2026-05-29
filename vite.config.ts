@@ -12,5 +12,10 @@ export default defineConfig(({mode }) => {
       // Expose la variable d'environnement API_BASE_URL
       'import.meta.env.API_BASE_URL': JSON.stringify(env.API_BASE_URL),
     },
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.ts',
+      css: false,
+    },
   }
 })

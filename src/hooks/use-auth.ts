@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useCallback } from "react";
-import type { AuthState, LoginCredentials } from "../types/auth";
+import type { AuthState, LoginCredentials, User } from "../types/auth";
 import {
   loginUser,
   logoutUser,
   getCurrentUser,
   isAuthenticated,
+  storeUserData,
+  removeUserData,
 } from "../services/auth-service";
 import {
   validateLoginForm,
@@ -16,6 +18,7 @@ import {
 export interface AuthContextValue extends AuthState {
   login: (credentials: LoginCredentials) => Promise<{ success: boolean; errors?: Record<string, string | undefined>; message?: string }>;
   logout: () => Promise<void>;
+  setUser: (user: User | null) => void;
   clearError: () => void;
 }
 
@@ -75,7 +78,18 @@ export const useAuthState = () => {
     setAuthState((prev) => ({ ...prev, error: null }));
   }, []);
 
-  return { ...authState, login, logout, clearError };
+  const setUser = useCallback((user: User | null) => {
+    if (user) {
+      storeUserData(user);
+      setAuthState((prev) => ({ ...prev, isAuthenticated: true, user }));
+      return;
+    }
+
+    removeUserData();
+    setAuthState((prev) => ({ ...prev, isAuthenticated: false, user: null }));
+  }, []);
+
+  return { ...authState, login, logout, setUser, clearError };
 };
 
 // ── Hook public ────────────────────────────────────────────────────────────

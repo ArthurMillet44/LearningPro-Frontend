@@ -67,18 +67,39 @@ const normalizeUser = (rawUser: RawUser): User => ({
   createdAt: rawUser.createdAt,
 });
 
+const postJsonWithFallback = async (
+  primaryPath: string,
+  fallbackPath: string,
+  body: unknown,
+  includeCredentials = false,
+): Promise<Response> => {
+  const requestInit: RequestInit = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    ...(includeCredentials ? { credentials: "include" as const } : {}),
+  };
+
+  const primaryResponse = await fetch(`${API_BASE_URL}${primaryPath}`, requestInit);
+  if (primaryResponse.status !== 404) {
+    return primaryResponse;
+  }
+
+  return fetch(`${API_BASE_URL}${fallbackPath}`, requestInit);
+};
+
 export const loginUser = async (
   credentials: LoginCredentials,
 ): Promise<LoginResponse> => {
   try {
     // credentials: 'include' est indispensable pour que le navigateur
     // sauvegarde les cookies HttpOnly retournés par le serveur
-    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(credentials),
-    });
+    const response = await postJsonWithFallback(
+      "/api/auth/login",
+      "/api/auth/signin",
+      credentials,
+      true,
+    );
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
@@ -129,13 +150,11 @@ export const registerUser = async (
       address: null as string | null,
     };
 
-    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+    const response = await postJsonWithFallback(
+      "/api/auth/register",
+      "/api/auth/signup",
+      payload,
+    );
 
     const responseBody = await response.json().catch(() => ({}));
 

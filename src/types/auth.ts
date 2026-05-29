@@ -38,8 +38,8 @@ export interface User {
   firstName: string;
   lastName: string;
   role: string;
-  phone?: string;
-  address?: string;
+  phone?: string | null;
+  address?: string | null;
   avatar?: string;
   createdAt?: string;
 }
