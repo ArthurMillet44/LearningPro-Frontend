@@ -13,8 +13,7 @@ const Footer: FC = () => {
               <span className={styles.logoText}>LearningPro</span>
             </Link>
             <p className={styles.tagline}>
-              L'expertise en ingénierie pédagogique au service des organisations
-              qui veulent transformer leurs apprenants.
+              Le digital learning au service de ceux qui transmettent.
             </p>
           </div>
 
