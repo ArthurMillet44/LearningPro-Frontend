@@ -5,18 +5,18 @@ import styles from "./ApproachesSection.module.css";
 const approaches = [
   {
     icon: HeartHandshake,
-    title: "Approche humaine",
-    text: "L'apprenant au cœur de chaque dispositif. Nous concevons des expériences qui respectent les rythmes, les profils et les motivations.",
+    title: "L'humain comme boussole",
+    text: "Au-delà des outils, c'est la satisfaction de nos apprenants qui guide nos actions. Nous créons un environnement bienveillant pour transformer chaque apprentissage en une réussite personnelle et collective.",
   },
   {
     icon: Lightbulb,
-    title: "Innovation pédagogique",
-    text: "IA générative, serious games, immersive learning : nous testons et intégrons ce qui produit un vrai impact, jamais l'innovation pour l'innovation.",
+    title: "Innover pour mieux transmettre",
+    text: "IA générative, serious games, immersive learning... Nous sélectionnons les meilleures technologies pour garantir un ancrage mémoriel fort et un impact pédagogique durable.",
   },
   {
     icon: Wand2,
-    title: "Approche sur-mesure",
-    text: "Pas de catalogue figé : chaque parcours est calibré sur vos enjeux, votre culture et vos contraintes opérationnelles.",
+    title: "Vos enjeux, notre feuille de route",
+    text: "Oubliez les catalogues figés. Nous co-construisons des parcours uniques qui épousent vos enjeux, vos contraintes terrain et vos objectifs de performance pour une efficacité maximale.",
   },
 ];
 

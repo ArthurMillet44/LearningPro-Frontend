@@ -5,7 +5,7 @@ const stats = [
   { value: "+3", label: "années d'expertise" },
   { value: "320", label: "parcours conçus" },
   { value: "98%", label: "taux de satisfaction" },
-  { value: "30", label: "clients formés" },
+  { value: "30", label: "apprenants formés" },
 ];
 
 const StatsSection: FC = () => (

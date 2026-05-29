@@ -1,32 +1,41 @@
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Users, CheckCircle2, ArrowRight } from "lucide-react";
 import styles from "./PillarsSection.module.css";
 
-const pillars = [
+interface Pillar {
+  icon: FC<{ size: number }>;
+  eyebrow: string;
+  title: string;
+  text: ReactNode;
+  bullets: ReactNode[];
+  cta: { to: "/formations" | "/contact"; label: string };
+}
+
+const pillars: Pillar[] = [
   {
     icon: BookOpen,
     eyebrow: "Formations",
-    title: "Des parcours certifiants pour des formations digitales performantes.",
-    text: "Nos parcours certifiants vous donnent les compétences pour concevoir, animer et piloter des formations digitales performantes. De la maîtrise des outils à la conception pédagogique, développez des compétences immédiatement opérationnelles.",
+    title: "Maîtrisez l'art du Digital Learning avec nos parcours certifiants",
+    text: <>Nos parcours vous offrent les clés pour <strong>concevoir, animer et piloter</strong> des dispositifs innovants. De l'ingénierie pédagogique à la maîtrise technique, acquérez des compétences immédiatement exploitables pour créer des expériences d'apprentissage qui marquent les esprits.</>,
     bullets: [
-      "Les outils numériques incontournables du digital learning",
-      "La scénarisation pédagogique engageante",
-      "L'animation de formations",
-      "La création de contenus interactifs et impactants",
+      <><strong>Dominer</strong> les outils incontournables du Digital Learning.</>,
+      <><strong>Exceller</strong> en ingénierie et conception pédagogique.</>,
+      <><strong>Maîtriser</strong> l'art de l'animation pour engager vos apprenants.</>,
+      <><strong>Créer</strong> des contenus interactifs, modernes et mémorables.</>,
     ],
     cta: { to: "/formations" as const, label: "Voir les formations" },
   },
   {
     icon: Users,
     eyebrow: "Animations",
-    title: "Un moment unique alliant cohésion d'équipe et montée en compétences.",
-    text: "Offrez à vos collaborateurs un moment unique alliant cohésion d'équipe et montée en compétences. Nos animations interactives permettent à vos équipes d'explorer ensemble, de manière ludique et engageante, les grandes thématiques qui façonnent notre société.",
+    title: "Plus qu'une animation, un catalyseur de performance collective.",
+    text: <>Nos animations interactives offrent à vos collaborateurs une parenthèse stimulante où la <strong>cohésion</strong> rencontre la <strong>montée en compétences</strong>. Ensemble, explorez les enjeux qui façonnent notre société de manière ludique et participative.</>,
     bullets: [
-      "Formats interactifs et immersifs",
-      "Sur site ou en distanciel",
-      "Sujets sociétaux & métiers",
-      "Débrief et plan d'action",
+      <><strong>Formats immersifs</strong> pour une implication totale.</>,
+      <><strong>Sur mesure</strong> : sur site ou en distanciel selon vos besoins.</>,
+      <><strong>Expertise</strong> sur les sujets sociétaux et l'évolution des métiers.</>,
+      <><strong>Impact durable</strong> grâce à un débriefing et un plan d'action concret.</>,
     ],
     cta: { to: "/contact" as const, label: "Organiser une animation" },
   },
@@ -36,7 +45,7 @@ const PillarsSection: FC = () => (
   <section className={styles.pillars}>
     <div className={styles.container}>
       <p className={styles.eyebrow}>Nos expertises</p>
-      <h2 className={styles.title}>Deux leviers pour faire grandir vos équipes.</h2>
+      <h2 className={styles.title}>Deux leviers pour développer vos compétences et faire du digital votre force.</h2>
       <div className={styles.grid}>
         {pillars.map((p) => (
           <article key={p.eyebrow} className={styles.card}>
@@ -47,8 +56,8 @@ const PillarsSection: FC = () => (
             <h3 className={styles.cardTitle}>{p.title}</h3>
             <p className={styles.cardText}>{p.text}</p>
             <ul className={styles.bullets}>
-              {p.bullets.map((b) => (
-                <li key={b} className={styles.bullet}>
+              {p.bullets.map((b, i) => (
+                <li key={i} className={styles.bullet}>
                   <CheckCircle2 size={16} className={styles.bulletIcon} />
                   <span>{b}</span>
                 </li>

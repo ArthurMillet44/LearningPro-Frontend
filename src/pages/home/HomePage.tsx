@@ -32,8 +32,8 @@ const HomePage: FC = () => {
     <div className={styles.page}>
       <HeroSection
         eyebrow="Ingénierie pédagogique"
-        title={<>Concevez des formations qui <em>transforment</em>.</>}
-        description="LearningPro accompagne les organisations exigeantes dans la conception de dispositifs d'apprentissage à fort impact. Méthode, pédagogie, mesure des résultats."
+        title={<>Devenez expert de la <em>FORMATION DIGITALE</em></>}
+        description="LearningPro : Votre partenaire stratégique pour une transition digitale maîtrisée."
         image={heroImg}
         imageAlt="Ingénierie pédagogique — LearningPro"
         ctas={heroCtas}
