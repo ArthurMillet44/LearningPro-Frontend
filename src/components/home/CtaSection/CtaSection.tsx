@@ -7,10 +7,10 @@ const CtaSection: FC = () => (
     <div className={styles.container}>
       <div className={styles.card}>
         <h2 className={styles.title}>
-          Prêt à transformer votre dispositif de formation ?
+          Parlons de votre prochain défi !
         </h2>
         <p className={styles.subtitle}>
-          Échangeons pour comprendre vos enjeux et identifier les leviers les plus pertinents.
+          Formation, conseil ou création de contenus : nous activons les bons leviers pour transformer vos idées en expériences performantes.
         </p>
         <div className={styles.btns}>
           <LinkButton to="/contact" variant="primary" size="lg">

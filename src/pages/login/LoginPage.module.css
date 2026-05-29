@@ -82,3 +82,10 @@
   color: var(--primary-hover);
   text-decoration: underline;
 }
+
+@media (max-width: 480px) {
+  .footer {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
