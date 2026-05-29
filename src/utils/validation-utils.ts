@@ -3,6 +3,14 @@
  */
 
 import type {LoginCredentials, SignupData, SignupValidationErrors, ValidationErrors,} from '../types/auth';
+import type {
+	ChangePasswordErrors,
+	ChangePasswordFormData,
+	DeleteAccountErrors,
+	DeleteAccountFormData,
+	ProfileUpdateErrors,
+	ProfileUpdateInput,
+} from '../types/profile';
 
 /**
  * Valide le format d'un email
@@ -122,6 +130,100 @@ export const validateResetPasswordForm = (data: {
 		errors.confirmPassword = 'Veuillez confirmer votre mot de passe';
 	} else if (data.newPassword !== data.confirmPassword) {
 		errors.confirmPassword = 'Les mots de passe ne correspondent pas';
+	}
+
+	return errors;
+};
+
+/**
+ * Valide le format d'un numero de telephone.
+ */
+export const isValidPhone = (phone: string): boolean => {
+	const phoneRegex = /^\+?[0-9().\s-]{6,20}$/;
+	return phoneRegex.test(phone);
+};
+
+/**
+ * Valide les champs du formulaire de profil.
+ */
+export const validateProfileUpdateForm = (
+	data: ProfileUpdateInput,
+): ProfileUpdateErrors => {
+	const errors: ProfileUpdateErrors = {};
+	const firstName = data.firstName.trim();
+	const lastName = data.lastName.trim();
+	const phone = (data.phone ?? '').trim();
+	const address = (data.address ?? '').trim();
+
+	if (!firstName) {
+		errors.firstName = 'Le prenom est requis';
+	} else if (firstName.length > 50) {
+		errors.firstName = 'Le prenom ne doit pas depasser 50 caracteres';
+	}
+
+	if (!lastName) {
+		errors.lastName = 'Le nom est requis';
+	} else if (lastName.length > 50) {
+		errors.lastName = 'Le nom ne doit pas depasser 50 caracteres';
+	}
+
+	if (phone.length > 0 && !isValidPhone(phone)) {
+		errors.phone = 'Le format du telephone est invalide';
+	}
+
+	if (address.length > 255) {
+		errors.address = 'L\'adresse ne doit pas depasser 255 caracteres';
+	}
+
+	return errors;
+};
+
+/**
+ * Valide le changement de mot de passe d'un utilisateur connecte.
+ */
+export const validateChangePasswordForm = (
+	data: ChangePasswordFormData,
+): ChangePasswordErrors => {
+	const errors: ChangePasswordErrors = {};
+
+	if (!data.currentPassword) {
+		errors.currentPassword = 'Le mot de passe actuel est requis';
+	}
+
+	if (!data.newPassword) {
+		errors.newPassword = 'Le nouveau mot de passe est requis';
+	} else if (!isValidPasswordStrength(data.newPassword)) {
+		errors.newPassword =
+			'Le mot de passe doit contenir au moins 8 caracteres, au moins 1 lettre et 1 chiffre';
+	}
+
+	if (data.currentPassword && data.newPassword && data.currentPassword === data.newPassword) {
+		errors.newPassword = 'Le nouveau mot de passe doit etre different de l\'ancien';
+	}
+
+	if (!data.confirmPassword) {
+		errors.confirmPassword = 'Veuillez confirmer le nouveau mot de passe';
+	} else if (data.confirmPassword !== data.newPassword) {
+		errors.confirmPassword = 'Les mots de passe ne correspondent pas';
+	}
+
+	return errors;
+};
+
+/**
+ * Valide le formulaire de suppression du compte.
+ */
+export const validateDeleteAccountForm = (
+	data: DeleteAccountFormData,
+): DeleteAccountErrors => {
+	const errors: DeleteAccountErrors = {};
+
+	if (!data.password) {
+		errors.password = 'Le mot de passe est requis';
+	}
+
+	if (data.confirmationText.trim().toUpperCase() !== 'SUPPRIMER') {
+		errors.confirmationText = 'Veuillez saisir SUPPRIMER pour confirmer';
 	}
 
 	return errors;

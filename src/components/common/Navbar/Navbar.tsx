@@ -45,7 +45,10 @@ const Navbar: FC = () => {
         <div className={styles.actions}>
           <div className={styles.desktopBtns}>
             {isAuthenticated ? (
-              <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+              <>
+                <LinkButton to="/profile" variant="outline" size="sm">Mon profil</LinkButton>
+                <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+              </>
             ) : (
               <>
                 <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
@@ -80,7 +83,10 @@ const Navbar: FC = () => {
           <li>
             <div className={styles.mobileActions}>
               {isAuthenticated ? (
-                <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+                <>
+                  <LinkButton to="/profile" variant="outline" size="sm">Mon profil</LinkButton>
+                  <LinkButton to="/logout" variant="ghost" size="sm">Déconnexion</LinkButton>
+                </>
               ) : (
                 <>
                   <LinkButton to="/login" variant="ghost" size="sm">Connexion</LinkButton>
