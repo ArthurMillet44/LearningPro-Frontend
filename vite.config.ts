@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 
-export default defineConfig(({mode }) => {
+export default defineConfig(({ mode }) => {
   // Charge les variables d'environnement
   const env = loadEnv(mode, process.cwd(), '')
 
@@ -15,7 +15,7 @@ export default defineConfig(({mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: './src/test/setup.ts',
-      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'api-develop/**/*'],
+      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache'],
       css: false,
     },
   }
