@@ -20,28 +20,34 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
-  const [checking, setChecking] = useState(!isAuthenticated);
-  const [allowed, setAllowed] = useState(isAuthenticated);
+  const [refreshAllowed, setRefreshAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
-    // L'utilisateur est déjà connecté -> pas besoin de vérifier
     if (isAuthenticated) {
-      setAllowed(true);
-      setChecking(false);
       return;
     }
 
     // L'utilisateur n'est pas connecté → on tente un refresh silencieux
     // Le cookie de refresh token est envoyé automatiquement par le navigateur
     // si  pas de cookie valide ->  échec
+    let cancelled = false;
+
     const tryRefresh = async () => {
       const success = await refreshTokens();
-      setAllowed(success);
-      setChecking(false);
+      if (!cancelled) {
+        setRefreshAllowed(success);
+      }
     };
 
-    tryRefresh();
+    void tryRefresh();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isAuthenticated]);
+
+  const checking = !isAuthenticated && refreshAllowed === null;
+  const allowed = isAuthenticated || refreshAllowed === true;
 
   if (checking) {
     return <LoadingScreen text="Vérification de la session..." />;

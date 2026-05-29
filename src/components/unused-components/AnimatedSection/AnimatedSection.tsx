@@ -15,6 +15,12 @@ export const AnimatedSection: FC<AnimatedSectionProps> = ({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const node = ref.current;
+
+    if (!node) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,17 +32,13 @@ export const AnimatedSection: FC<AnimatedSectionProps> = ({
       { threshold: 0.1 },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-      if (delay > 0) {
-        ref.current.style.animationDelay = `${delay}s`;
-      }
+    observer.observe(node);
+    if (delay > 0) {
+      node.style.animationDelay = `${delay}s`;
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
+      observer.unobserve(node);
     };
   }, [delay]);
 

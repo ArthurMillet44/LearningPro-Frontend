@@ -24,6 +24,7 @@ import { useTokenRefresh } from "../../../hooks/useTokenRefresh.ts";
 import CheckoutPage from "../../../pages/checkout/CheckoutPage";
 import { ProtectedRoute } from "../ProtectedRoute/protected-route";
 import HomePageComponent from "../../../pages/home/HomePage";
+import ProfilePage from "../../../pages/profile/ProfilePage";
 
 const VerifyEmailPendingPage: FC = () => {
 	const {email, handleResendEmail} = useVerifyEmail();
@@ -74,6 +75,14 @@ export const App: FC = () => {
 					element={
 						<ProtectedRoute>
 							<CheckoutPage />
+						</ProtectedRoute>
+					}
+				/>
+				<Route
+					path="/profile"
+					element={
+						<ProtectedRoute>
+							<ProfilePage />
 						</ProtectedRoute>
 					}
 				/>
