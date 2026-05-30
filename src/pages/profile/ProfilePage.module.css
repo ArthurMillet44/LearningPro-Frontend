@@ -1,5 +1,4 @@
 .page {
-  padding: 2.5rem 0;
   background: linear-gradient(180deg, #f6fbfe 0%, #ffffff 60%);
 }
 
@@ -24,7 +23,9 @@
   color: var(--muted-foreground);
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
-  transition: color var(--transition), border-color var(--transition);
+  transition:
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .tabBtn:hover {
