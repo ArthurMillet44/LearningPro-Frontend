@@ -44,3 +44,9 @@ export interface ProfileActionResult {
   success: boolean;
   message?: string;
 }
+
+export interface Transaction {
+  courseTitle: string;
+  price: number;
+  createdAt: string;
+}
