@@ -8,6 +8,8 @@ import SearchBar from "../../components/common/SearchBar/SearchBar";
 import HeroSection from "../../components/common/HeroSection/HeroSection";
 import heroImg from "../../assets/hero-pedagogy.jpg";
 import { useAnimations } from "../../hooks/useAnimations";
+import { useRole } from "../../hooks/useRole";
+import AdminAnimationsPanel from "../../components/boutique/AdminAnimationsPanel/AdminAnimationsPanel";
 import styles from "./BoutiquePage.module.css";
 
 type Filter = "all" | "formations" | "animations";
@@ -21,7 +23,8 @@ const filters: { id: Filter; label: string }[] = [
 
 const BoutiquePage: FC = () => {
   const { courses, loading, error } = useCourses();
-  const { animations, loading: animationsLoading, error: animationsError } = useAnimations();
+  const { animations, loading: animationsLoading, error: animationsError, refetch } = useAnimations();
+  const { isAdmin } = useRole();
   const navigate = useNavigate();
 
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
@@ -144,6 +147,10 @@ const BoutiquePage: FC = () => {
                     ))}
                   </div>
                 </>
+              )}
+
+              {showAnimations && isAdmin && (
+                <AdminAnimationsPanel animations={animations} onRefetch={refetch} />
               )}
 
               {showAnimations && filteredAnimations.length > 0 && (
