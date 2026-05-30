@@ -1,4 +1,4 @@
-import {BrowserRouter as Router, Route, Routes, useNavigate} from "react-router-dom";
+import {BrowserRouter as Router, Navigate, Route, Routes, useNavigate} from "react-router-dom";
 import type {FC} from "react";
 import {useEffect} from "react";
 import "../../../style/index.css";
@@ -8,7 +8,7 @@ import {CguPage} from "../../../pages/cgu/CguPage";
 import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
 import { SignupPage } from "../../../pages/signup/SignupPage";
-import FormationsPage from "../../../pages/formations/FormationsPage";
+import BoutiquePage from "../../../pages/boutique/BoutiquePage";
 import FormationDetail from "../../../pages/formations/formation-detail/FormationDetail.tsx";
 import {ForgotPasswordPage} from "../../../pages/forgot-password/ForgotPasswordPage";
 import {ResetPasswordPage} from "../../../pages/reset-password/ResetPasswordPage";
@@ -57,7 +57,8 @@ export const App: FC = () => {
 			<Navbar />
 			<Routes>
 				<Route path="/" element={<HomePageComponent />} />
-				<Route path="/formations" element={<FormationsPage />} />
+				<Route path="/boutique" element={<BoutiquePage />} />
+				<Route path="/formations" element={<Navigate to="/boutique" replace />} />
 				<Route path="/formations/:id" element={<FormationDetail />} />
 				<Route path="/contact" element={<ContactPage />} />
 				<Route path="/cgv" element={<CgvPage />} />

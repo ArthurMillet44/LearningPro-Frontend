@@ -7,7 +7,7 @@ import styles from "./Navbar.module.css";
 
 const links = [
   { to: "/", label: "Accueil" },
-  { to: "/formations", label: "Formations" },
+  { to: "/boutique", label: "Boutique" },
   { to: "/contact", label: "Contact" },
 ];
 
