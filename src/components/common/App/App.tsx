@@ -26,8 +26,10 @@ import CheckoutPage from "../../../pages/checkout/CheckoutPage";
 import CheckoutSuccessPage from "../../../pages/checkout/CheckoutSuccessPage";
 import CheckoutCancelPage from "../../../pages/checkout/CheckoutCancelPage";
 import { ProtectedRoute } from "../ProtectedRoute/protected-route";
+import AdminRoute from "../AdminRoute/AdminRoute";
 import HomePageComponent from "../../../pages/home/HomePage";
 import ProfilePage from "../../../pages/profile/ProfilePage";
+import BackofficePage from "../../../pages/backoffice/BackofficePage";
 
 const VerifyEmailPendingPage: FC = () => {
 	const {email, handleResendEmail} = useVerifyEmail();
@@ -105,6 +107,14 @@ export const App: FC = () => {
 						<ProtectedRoute>
 							<ProfilePage />
 						</ProtectedRoute>
+					}
+				/>
+				<Route
+					path="/backoffice"
+					element={
+						<AdminRoute>
+							<BackofficePage />
+						</AdminRoute>
 					}
 				/>
 			</Routes>
