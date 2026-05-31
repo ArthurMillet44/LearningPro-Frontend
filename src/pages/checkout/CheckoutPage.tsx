@@ -1,10 +1,12 @@
-import { useEffect, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Lock, ShieldCheck } from "lucide-react";
 import type { Course } from "../../types/course";
 import { useAuth } from "../../hooks/use-auth";
 import InputField from "../../components/common/InputField/InputField";
 import Button from "../../components/common/Button/Button";
+import { Alert } from "../../components/common/Alert/Alert";
+import { createCheckoutSession } from "../../api/payment-api";
 import styles from "./CheckoutPage.module.css";
 
 const formatPrice = (amount: number) =>
@@ -20,6 +22,9 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const course = (location.state as { course?: Course } | null)?.course;
 
   useEffect(() => {
@@ -32,10 +37,30 @@ export default function CheckoutPage() {
   const tva = priceHT * 0.2;
   const priceTTC = priceHT + tva;
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: Implémenter la logique de paiement avec Stripe
-    alert("Paiement simulé ! Aucune transaction réelle n'est effectuée.");
+    setLoading(true);
+    setError(null);
+
+    // Arrondir le prix TTC à 2 décimales pour éviter les problèmes de virgule flottante
+    const priceToSend = Math.round(priceTTC * 100) / 100;
+
+    const result = await createCheckoutSession({
+      courses: [
+        {
+          moodleCourseId: course.moodleCourseId,
+          price: priceToSend,
+        },
+      ],
+    });
+
+    if (result.success && result.url) {
+      // Redirection de l'utilisateur vers Stripe Checkout
+      window.location.href = result.url;
+    } else {
+      setError(result.message || "Une erreur est survenue lors de l'initialisation du paiement. Veuillez réessayer.");
+      setLoading(false);
+    }
   };
 
   return (
@@ -59,9 +84,17 @@ export default function CheckoutPage() {
           {/* ── Formulaire ── */}
           <form onSubmit={handleSubmit} className={styles.formCol}>
 
+            {error && (
+              <Alert
+                type="error"
+                message={error}
+                onClose={() => setError(null)}
+              />
+            )}
+
             {/* Coordonnées */}
             <section className={styles.formSection}>
-              <h2 className={styles.sectionTitle}>Coordonnées</h2>
+              <h2 className={styles.sectionTitle}>Coordonnées de facturation</h2>
               <div className={styles.formGrid}>
                 <InputField
                   id="email" name="email" type="email" label="Email"
@@ -69,7 +102,8 @@ export default function CheckoutPage() {
                   placeholder="vous@exemple.com"
                   autoComplete="email"
                   wrapperClassName={styles.fullWidth}
-                  required
+                  disabled
+                  readOnly
                 />
                 <InputField
                   id="firstName" name="firstName" label="Prénom"
@@ -77,7 +111,8 @@ export default function CheckoutPage() {
                   placeholder="Jean"
                   autoComplete="given-name"
                   maxLength={80}
-                  required
+                  disabled
+                  readOnly
                 />
                 <InputField
                   id="lastName" name="lastName" label="Nom"
@@ -85,13 +120,8 @@ export default function CheckoutPage() {
                   placeholder="Dupont"
                   autoComplete="family-name"
                   maxLength={80}
-                  required
-                />
-                <InputField
-                  id="company" name="company" label="Organisation"
-                  placeholder="Nom de votre organisation"
-                  maxLength={120}
-                  wrapperClassName={styles.fullWidth}
+                  disabled
+                  readOnly
                 />
               </div>
             </section>
@@ -106,38 +136,23 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <div className={styles.formGrid}>
-                <div className={`${styles.fullWidth}`}>
-                  <InputField
-                    id="cardNumber" name="cardNumber" label="Numéro de carte"
-                    placeholder="1234123412341234"
-                    inputMode="numeric" maxLength={16}
-                    required
-                  />
+              <div className={styles.stripeNotice}>
+                <div className={styles.stripeLogoContainer}>
+                  <span className={styles.stripeText}>stripe</span>
                 </div>
-
-                <InputField
-                  id="expiry" name="expiry" label="Expiration (MM/AA)"
-                  placeholder="12/28" maxLength={5}
-                  required
-                />
-                <InputField
-                  id="cvc" name="cvc" label="CVC"
-                  placeholder="123" maxLength={4}
-                  inputMode="numeric"
-                  required
-                />
-                <InputField
-                  id="cardName" name="cardName" label="Nom sur la carte"
-                  placeholder="JEAN DUPONT"
-                  wrapperClassName={styles.fullWidth}
-                  required
-                />
+                <p className={styles.stripeInfoText}>
+                  Vous allez être redirigé vers la page de paiement sécurisée de <strong>Stripe</strong> pour finaliser votre achat de formation.
+                </p>
+                <ul className={styles.stripeFeatures}>
+                  <li>🔒 Connexion chiffrée SSL de bout en bout</li>
+                  <li>💳 Cartes bancaires (Visa, Mastercard, Carte Bancaire)</li>
+                  <li>🛡️ Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs</li>
+                </ul>
               </div>
             </section>
 
             <div className={styles.submitArea}>
-              <Button type="submit" variant="primary" size="lg" fullWidth>
+              <Button type="submit" variant="primary" size="lg" isLoading={loading} fullWidth>
                 <Lock size={16} />
                 Payer {formatPrice(priceTTC)}
               </Button>
@@ -183,3 +198,4 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
