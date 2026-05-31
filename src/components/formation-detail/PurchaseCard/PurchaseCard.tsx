@@ -6,7 +6,7 @@ import styles from "./PurchaseCard.module.css";
 
 interface PurchaseCardProps {
   price: string | number;
-  onInscription: () => void;
+  onInscription?: () => void;
   actionLabel?: string;
 }
 
@@ -20,16 +20,18 @@ const PurchaseCard: FC<PurchaseCardProps> = ({
     <p className={styles.price}>{price} €</p>
     <p className={styles.sub}>TVA non applicable</p>
 
-    <Button
-      variant="primary"
-      size="lg"
-      fullWidth
-      className={styles.btn}
-      onClick={onInscription}
-    >
-      <ShoppingBag size={16} />
-      {actionLabel}
-    </Button>
+    {onInscription && (
+      <Button
+        variant="primary"
+        size="lg"
+        fullWidth
+        className={styles.btn}
+        onClick={onInscription}
+      >
+        <ShoppingBag size={16} />
+        {actionLabel}
+      </Button>
+    )}
 
     <Link to="/contact" className={styles.quote}>
       Demander un devis

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Clock, MapPin, BadgeCheck } from "lucide-react";
 import { useAnimations } from "../../../hooks/useAnimations";
 import type { Animation } from "../../../types/animation";
@@ -18,7 +18,6 @@ import styles from "./AnimationDetail.module.css";
 
 export default function AnimationDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { animations, loading } = useAnimations();
 
   const animation = useMemo<Animation | undefined>(
@@ -65,11 +64,7 @@ export default function AnimationDetail() {
         borderBottom
         compact
         rightContent={
-          <PurchaseCard
-            price={animation.price}
-            onInscription={() => navigate("/contact")}
-            actionLabel="Acheter maintenant"
-          />
+          <PurchaseCard price={animation.price} />
         }
         ctas={
           <div className={styles.heroPills}>
