@@ -10,7 +10,7 @@ import { LoginPage } from "../../../pages/login/LoginPage";
 import { SignupPage } from "../../../pages/signup/SignupPage";
 import BoutiquePage from "../../../pages/boutique/BoutiquePage";
 import AnimationDetail from "../../../pages/boutique/animation-detail/AnimationDetail";
-import FormationDetail from "../../../pages/formations/formation-detail/FormationDetail.tsx";
+import FormationDetail from "../../../pages/boutique/formation-detail/FormationDetail";
 import {ForgotPasswordPage} from "../../../pages/forgot-password/ForgotPasswordPage";
 import {ResetPasswordPage} from "../../../pages/reset-password/ResetPasswordPage";
 import PolitiqueConfidentialite from "../../../pages/politique-confidentialite/PolitiqueConfidentialite";
