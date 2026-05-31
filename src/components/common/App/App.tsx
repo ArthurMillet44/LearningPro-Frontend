@@ -22,6 +22,8 @@ import { AuthProvider } from "./AuthProvider";
 import HandleLogout from "../HandleLogOut/HandleLogOut.tsx";
 import { useTokenRefresh } from "../../../hooks/useTokenRefresh.ts";
 import CheckoutPage from "../../../pages/checkout/CheckoutPage";
+import CheckoutSuccessPage from "../../../pages/checkout/CheckoutSuccessPage";
+import CheckoutCancelPage from "../../../pages/checkout/CheckoutCancelPage";
 import { ProtectedRoute } from "../ProtectedRoute/protected-route";
 import HomePageComponent from "../../../pages/home/HomePage";
 import ProfilePage from "../../../pages/profile/ProfilePage";
@@ -75,6 +77,22 @@ export const App: FC = () => {
 					element={
 						<ProtectedRoute>
 							<CheckoutPage />
+						</ProtectedRoute>
+					}
+				/>
+				<Route
+					path="/checkout/success"
+					element={
+						<ProtectedRoute>
+							<CheckoutSuccessPage />
+						</ProtectedRoute>
+					}
+				/>
+				<Route
+					path="/checkout/cancel"
+					element={
+						<ProtectedRoute>
+							<CheckoutCancelPage />
 						</ProtectedRoute>
 					}
 				/>

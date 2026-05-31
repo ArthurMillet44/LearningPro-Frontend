@@ -1,8 +1,16 @@
+import { useState } from "react";
 import type { FC } from "react";
 import { Link } from "react-router-dom";
+import MoodleInstructionsModal from "../MoodleInstructionsModal/MoodleInstructionsModal";
 import styles from "./Footer.module.css";
 
+const MOODLE_URL =
+  import.meta.env.VITE_MOODLE_BASE_URL ||
+  "https://app-fb0cb478-2d9b-47b3-b009-78034e38f968.cleverapps.io/";
+
 const Footer: FC = () => {
+  const [showMoodleInstructions, setShowMoodleInstructions] = useState(false);
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -20,18 +28,49 @@ const Footer: FC = () => {
           <div>
             <p className={styles.colTitle}>Navigation</p>
             <ul className={styles.linkList}>
-              <li><Link to="/">Accueil</Link></li>
-              <li><Link to="/formations">Formations</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+              <li>
+                <Link to="/">Accueil</Link>
+              </li>
+              <li>
+                <Link to="/formations">Formations</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <p className={styles.colTitle}>Compte</p>
             <ul className={styles.linkList}>
-              <li><Link to="/login">Connexion</Link></li>
-              <li><Link to="/signup">S'inscrire</Link></li>
-              <li><Link to="/profile">Mon espace personnel</Link></li>
+              <li>
+                <Link to="/login">Connexion</Link>
+              </li>
+              <li>
+                <Link to="/signup">S'inscrire</Link>
+              </li>
+              <li>
+                <Link to="/profile">Mon espace personnel</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className={styles.colTitle}>Formations</p>
+            <ul className={styles.linkList}>
+              <li>
+                <a href={MOODLE_URL} target="_blank" rel="noopener noreferrer">
+                  Accéder à Moodle
+                </a>
+              </li>
+              <li>
+                <button
+                  className={styles.footerBtn}
+                  onClick={() => setShowMoodleInstructions(true)}
+                >
+                  Accès aux cours après achat
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -48,6 +87,11 @@ const Footer: FC = () => {
           </div>
         </div>
       </div>
+      <MoodleInstructionsModal
+        isOpen={showMoodleInstructions}
+        onClose={() => setShowMoodleInstructions(false)}
+        moodleUrl={MOODLE_URL}
+      />
     </footer>
   );
 };
