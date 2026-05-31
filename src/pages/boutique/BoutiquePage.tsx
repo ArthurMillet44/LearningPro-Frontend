@@ -184,7 +184,7 @@ const BoutiquePage: FC = () => {
                         duration={animation.duration}
                         targetAudience={animation.targetAudience}
                         badge="Animation"
-                        onNavigate={() => {}}
+                        onNavigate={() => navigate(`/boutique/animations/${animation.id}`)}
                       />
                     ))}
                   </div>

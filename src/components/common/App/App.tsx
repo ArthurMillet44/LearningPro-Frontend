@@ -9,6 +9,7 @@ import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
 import { SignupPage } from "../../../pages/signup/SignupPage";
 import BoutiquePage from "../../../pages/boutique/BoutiquePage";
+import AnimationDetail from "../../../pages/boutique/animation-detail/AnimationDetail";
 import FormationDetail from "../../../pages/formations/formation-detail/FormationDetail.tsx";
 import {ForgotPasswordPage} from "../../../pages/forgot-password/ForgotPasswordPage";
 import {ResetPasswordPage} from "../../../pages/reset-password/ResetPasswordPage";
@@ -58,6 +59,7 @@ export const App: FC = () => {
 			<Routes>
 				<Route path="/" element={<HomePageComponent />} />
 				<Route path="/boutique" element={<BoutiquePage />} />
+				<Route path="/boutique/animations/:id" element={<AnimationDetail />} />
 				<Route path="/formations" element={<Navigate to="/boutique" replace />} />
 				<Route path="/formations/:id" element={<FormationDetail />} />
 				<Route path="/contact" element={<ContactPage />} />
