@@ -1,11 +1,14 @@
 import { useMemo } from "react";
-import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
-import { ArrowLeft, Clock } from "lucide-react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { Clock } from "lucide-react";
 import { useCourses } from "../../../hooks/useCourses";
 import { useAuth } from "../../../hooks/use-auth";
 import type { Course } from "../../../types/course";
 import LoadingScreen from "../../../components/common/LoadingScreen/LoadingScreen";
 import HeroSection from "../../../components/common/HeroSection/HeroSection";
+import DetailBreadcrumb from "../../../components/common/DetailNavbar/DetailNavbar";
+import DetailPageLayout from "../../../components/common/DetailPageLayout/DetailPageLayout";
+import DetailNotFound from "../../../components/common/DetailNotFound/DetailNotFound";
 import InfoPill from "../../../components/formation-detail/InfoPill/InfoPill";
 import PracticalRow from "../../../components/formation-detail/PracticalRow/PracticalRow";
 import ContentSection from "../../../components/formation-detail/ContentSection/ContentSection";
@@ -37,16 +40,12 @@ export default function FormationDetail() {
 
   if (!course) {
     return (
-      <div className={styles.notFound}>
-        <p className={styles.notFoundCode}>404</p>
-        <h1 className={styles.notFoundTitle}>Formation introuvable</h1>
-        <p className={styles.notFoundDesc}>
-          Cette formation n'existe pas ou n'est plus disponible.
-        </p>
-        <Link to="/formations" className={styles.notFoundLink}>
-          ← Retour aux formations
-        </Link>
-      </div>
+      <DetailNotFound
+        title="Formation introuvable"
+        description="Cette formation n'existe pas ou n'est plus disponible."
+        backTo="/formations"
+        backLabel="Retour aux formations"
+      />
     );
   }
 
@@ -67,16 +66,11 @@ export default function FormationDetail() {
 
   return (
     <main>
-      <div className={styles.breadcrumb}>
-        <div className={styles.container}>
-          <Link to="/formations" className={styles.breadcrumbLink}>
-            <ArrowLeft size={14} />
-            Formations
-          </Link>
-          <span className={styles.breadcrumbSep}>/</span>
-          <span className={styles.breadcrumbCurrent}>{course.title}</span>
-        </div>
-      </div>
+      <DetailBreadcrumb
+        backTo="/formations"
+        backLabel="Formations"
+        current={course.title}
+      />
 
       <HeroSection
         eyebrow="Formation"
@@ -99,36 +93,33 @@ export default function FormationDetail() {
         }
       />
 
-      <section className={styles.body}>
-        <div className={styles.container}>
-          <div className={styles.bodyGrid}>
-            <div className={styles.mainCol}>
-              {mainSections.length > 0 ? (
-                mainSections.map((s) => (
-                  <ContentSection key={s.title} title={s.title} text={s.text} />
-                ))
-              ) : (
-                <p className={styles.emptyContent}>
-                  Le détail de cette formation sera disponible prochainement.
-                </p>
-              )}
-            </div>
-
-            <aside className={styles.sideCol}>
-              <h3 className={styles.sideTitle}>Informations pratiques</h3>
-              {course.price && (
-                <PracticalRow label="Prix" value={`${course.price} €`} />
-              )}
-              {course.duration && (
-                <PracticalRow label="Durée(h)" value={course.duration} />
-              )}
-              {course.courseVersion && (
-                <PracticalRow label="Version" value={course.courseVersion} />
-              )}
-            </aside>
-          </div>
-        </div>
-      </section>
+      <DetailPageLayout
+        main={
+          mainSections.length > 0 ? (
+            mainSections.map((s) => (
+              <ContentSection key={s.title} title={s.title} text={s.text} />
+            ))
+          ) : (
+            <p className={styles.emptyContent}>
+              Le détail de cette formation sera disponible prochainement.
+            </p>
+          )
+        }
+        side={
+          <>
+            <h3 className={styles.sideTitle}>Informations pratiques</h3>
+            {course.price && (
+              <PracticalRow label="Prix" value={`${course.price} €`} />
+            )}
+            {course.duration && (
+              <PracticalRow label="Durée(h)" value={course.duration} />
+            )}
+            {course.courseVersion && (
+              <PracticalRow label="Version" value={course.courseVersion} />
+            )}
+          </>
+        }
+      />
     </main>
   );
 }
