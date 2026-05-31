@@ -1,14 +1,17 @@
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Check, HelpCircle } from "lucide-react";
 import Button from "../../components/common/Button/Button";
 import LinkButton from "../../components/common/LinkButton/LinkButton";
+import MoodleInstructionsModal from "../../components/common/MoodleInstructionsModal/MoodleInstructionsModal";
 import styles from "./CheckoutFeedback.module.css";
 
 export default function CheckoutSuccessPage() {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
+  const [showInstructions, setShowInstructions] = useState(false);
 
-  const moodleUrl = import.meta.env.VITE_MOODLE_BASE_URL || "https://moodle.learningpro.fr";
+  const moodleUrl = import.meta.env.VITE_MOODLE_BASE_URL || "https://app-fb0cb478-2d9b-47b3-b009-78034e38f968.cleverapps.io/";
 
   // Raccourcir le session_id pour l'affichage
   const displayId = sessionId 
@@ -39,12 +42,6 @@ export default function CheckoutSuccessPage() {
               <span className={styles.detailsLabel}>Moyen de paiement</span>
               <span className={styles.detailsValue}>Stripe (Carte bancaire)</span>
             </li>
-            <li className={styles.detailsItem}>
-              <span className={styles.detailsLabel}>Statut</span>
-              <span className={styles.detailsValue} style={{ color: "rgb(34, 197, 94)", fontWeight: 600 }}>
-                En cours de traitement
-              </span>
-            </li>
           </ul>
         </div>
 
@@ -58,7 +55,21 @@ export default function CheckoutSuccessPage() {
             Mon profil
           </LinkButton>
         </div>
+
+        <button
+          onClick={() => setShowInstructions(true)}
+          className={styles.helpLink}
+        >
+          <HelpCircle size={14} />
+          Comment accéder à ma formation sur Moodle ?
+        </button>
       </div>
+
+      <MoodleInstructionsModal
+        isOpen={showInstructions}
+        onClose={() => setShowInstructions(false)}
+        moodleUrl={moodleUrl}
+      />
     </div>
   );
 }
