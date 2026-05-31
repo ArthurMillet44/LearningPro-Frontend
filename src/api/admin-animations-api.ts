@@ -5,9 +5,16 @@ type AnimationPayload = Omit<Animation, "id">;
 
 const normalizePayload = (data: AnimationPayload) => ({
   title: data.title.trim(),
-  price: parseFloat(data.price),
+  price: Number(data.price),
   duration: data.duration?.trim() || null,
   targetAudience: data.targetAudience?.trim() || null,
+  programme: data.programme?.trim() || null,
+  teachingMethod: data.teachingMethod?.trim() || null,
+  modality: data.modality?.trim() || null,
+  cpfEligible: Boolean(data.cpfEligible),
+  maxParticipants: data.maxParticipants?.trim() || null,
+  sessions: data.sessions?.trim() || null,
+  reference: data.reference?.trim() || null,
 });
 
 export const createAnimation = async (data: AnimationPayload): Promise<Animation> => {

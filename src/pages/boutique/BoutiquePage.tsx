@@ -23,7 +23,12 @@ const filters: { id: Filter; label: string }[] = [
 
 const BoutiquePage: FC = () => {
   const { courses, loading, error } = useCourses();
-  const { animations, loading: animationsLoading, error: animationsError, refetch } = useAnimations();
+  const {
+    animations,
+    loading: animationsLoading,
+    error: animationsError,
+    refetch,
+  } = useAnimations();
   const { isAdmin } = useRole();
   const navigate = useNavigate();
 
@@ -31,7 +36,9 @@ const BoutiquePage: FC = () => {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("default");
 
-  const applySearchAndSort = <T extends { title: string; price: string }>(
+  const applySearchAndSort = <
+    T extends { title: string; price: string | number },
+  >(
     list: T[],
   ): T[] => {
     let result = list;
@@ -40,13 +47,9 @@ const BoutiquePage: FC = () => {
       result = result.filter((item) => item.title.toLowerCase().includes(q));
     }
     if (sort === "price-asc")
-      result = [...result].sort(
-        (a, b) => parseFloat(a.price) - parseFloat(b.price),
-      );
+      result = [...result].sort((a, b) => Number(a.price) - Number(b.price));
     if (sort === "price-desc")
-      result = [...result].sort(
-        (a, b) => parseFloat(b.price) - parseFloat(a.price),
-      );
+      result = [...result].sort((a, b) => Number(b.price) - Number(a.price));
     return result;
   };
 
@@ -118,9 +121,20 @@ const BoutiquePage: FC = () => {
 
       <section className={styles.gridSection}>
         <div className={styles.container}>
-          {(loading || animationsLoading) && <LoadingScreen text="Chargement…" />}
-          {error && <p className={styles.errorMsg}>Erreur lors du chargement : {error.message}</p>}
-          {animationsError && <p className={styles.errorMsg}>Erreur lors du chargement des animations : {animationsError.message}</p>}
+          {(loading || animationsLoading) && (
+            <LoadingScreen text="Chargement…" />
+          )}
+          {error && (
+            <p className={styles.errorMsg}>
+              Erreur lors du chargement : {error.message}
+            </p>
+          )}
+          {animationsError && (
+            <p className={styles.errorMsg}>
+              Erreur lors du chargement des animations :{" "}
+              {animationsError.message}
+            </p>
+          )}
 
           {!loading && !animationsLoading && !error && !animationsError && (
             <>
@@ -150,7 +164,10 @@ const BoutiquePage: FC = () => {
               )}
 
               {showAnimations && isAdmin && (
-                <AdminAnimationsPanel animations={animations} onRefetch={refetch} />
+                <AdminAnimationsPanel
+                  animations={animations}
+                  onRefetch={refetch}
+                />
               )}
 
               {showAnimations && filteredAnimations.length > 0 && (
