@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import styles from "./DetailBreadcrumb.module.css";
+import styles from "./DetailNavbar.module.css";
 
 interface Props {
   backTo: string;
@@ -8,7 +8,7 @@ interface Props {
   current: string;
 }
 
-const DetailBreadcrumb = ({ backTo, backLabel, current }: Props) => (
+const DetailNavbar = ({ backTo, backLabel, current }: Props) => (
   <div className={styles.breadcrumb}>
     <div className={styles.container}>
       <Link to={backTo} className={styles.backLink}>
@@ -21,4 +21,4 @@ const DetailBreadcrumb = ({ backTo, backLabel, current }: Props) => (
   </div>
 );
 
-export default DetailBreadcrumb;
+export default DetailNavbar;

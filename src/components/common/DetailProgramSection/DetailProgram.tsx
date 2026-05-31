@@ -1,12 +1,12 @@
 import { CircleCheck } from "lucide-react";
-import styles from "./BulletSection.module.css";
+import styles from "./DetailProgram.module.css";
 
 interface Props {
   title: string;
   bullets: string[];
 }
 
-const BulletSection = ({ title, bullets }: Props) => (
+const DetailProgram = ({ title, bullets }: Props) => (
   <div className={styles.block}>
     <h2 className={styles.title}>{title}</h2>
     <ul className={styles.list}>
@@ -20,4 +20,4 @@ const BulletSection = ({ title, bullets }: Props) => (
   </div>
 );
 
-export default BulletSection;
+export default DetailProgram;
