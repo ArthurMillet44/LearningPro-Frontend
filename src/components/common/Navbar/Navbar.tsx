@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import LinkButton from "../../common/LinkButton/LinkButton";
 import { useAuth } from "../../../hooks/use-auth";
+import { useRole } from "../../../hooks/useRole";
 import styles from "./Navbar.module.css";
 
 const links = [
@@ -15,6 +16,7 @@ const Navbar: FC = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const { isAuthenticated } = useAuth();
+  const { isAdmin } = useRole();
 
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
@@ -39,6 +41,16 @@ const Navbar: FC = () => {
                 </Link>
               </li>
             ))}
+            {isAdmin && (
+              <li>
+                <Link
+                  to="/backoffice"
+                  className={`${styles.navLink} ${styles.adminLink} ${isActive("/backoffice") ? styles.navLinkActive : ""}`}
+                >
+                  Backoffice
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
 
@@ -80,6 +92,17 @@ const Navbar: FC = () => {
               </Link>
             </li>
           ))}
+          {isAdmin && (
+            <li>
+              <Link
+                to="/backoffice"
+                className={`${styles.mobileNavLink} ${styles.adminLink}`}
+                onClick={() => setOpen(false)}
+              >
+                Backoffice
+              </Link>
+            </li>
+          )}
           <li>
             <div className={styles.mobileActions}>
               {isAuthenticated ? (
