@@ -5,11 +5,16 @@ import Button from "../../common/Button/Button";
 import styles from "./PurchaseCard.module.css";
 
 interface PurchaseCardProps {
-  price: string;
+  price: string | number;
   onInscription: () => void;
+  actionLabel?: string;
 }
 
-const PurchaseCard: FC<PurchaseCardProps> = ({ price, onInscription }) => (
+const PurchaseCard: FC<PurchaseCardProps> = ({
+  price,
+  onInscription,
+  actionLabel = "S'inscrire à la formation",
+}) => (
   <div className={styles.card}>
     <p className={styles.from}>À partir de</p>
     <p className={styles.price}>{price} €</p>
@@ -23,7 +28,7 @@ const PurchaseCard: FC<PurchaseCardProps> = ({ price, onInscription }) => (
       onClick={onInscription}
     >
       <ShoppingBag size={16} />
-      S'inscrire à la formation
+      {actionLabel}
     </Button>
 
     <Link to="/contact" className={styles.quote}>
