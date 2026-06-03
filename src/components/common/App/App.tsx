@@ -1,4 +1,4 @@
-import {BrowserRouter as Router, Route, Routes, useNavigate} from "react-router-dom";
+import {BrowserRouter as Router, Navigate, Route, Routes, useNavigate} from "react-router-dom";
 import type {FC} from "react";
 import {useEffect} from "react";
 import "../../../style/index.css";
@@ -8,8 +8,9 @@ import {CguPage} from "../../../pages/cgu/CguPage";
 import MentionsLegales from "../../../pages/mentions-legales/MentionsLegales";
 import { LoginPage } from "../../../pages/login/LoginPage";
 import { SignupPage } from "../../../pages/signup/SignupPage";
-import FormationsPage from "../../../pages/formations/FormationsPage";
-import FormationDetail from "../../../pages/formations/formation-detail/FormationDetail.tsx";
+import BoutiquePage from "../../../pages/boutique/BoutiquePage";
+import AnimationDetail from "../../../pages/boutique/animation-detail/AnimationDetail";
+import FormationDetail from "../../../pages/boutique/formation-detail/FormationDetail";
 import {ForgotPasswordPage} from "../../../pages/forgot-password/ForgotPasswordPage";
 import {ResetPasswordPage} from "../../../pages/reset-password/ResetPasswordPage";
 import PolitiqueConfidentialite from "../../../pages/politique-confidentialite/PolitiqueConfidentialite";
@@ -25,8 +26,10 @@ import CheckoutPage from "../../../pages/checkout/CheckoutPage";
 import CheckoutSuccessPage from "../../../pages/checkout/CheckoutSuccessPage";
 import CheckoutCancelPage from "../../../pages/checkout/CheckoutCancelPage";
 import { ProtectedRoute } from "../ProtectedRoute/protected-route";
+import AdminRoute from "../AdminRoute/AdminRoute";
 import HomePageComponent from "../../../pages/home/HomePage";
 import ProfilePage from "../../../pages/profile/ProfilePage";
+import BackofficePage from "../../../pages/backoffice/BackofficePage";
 
 const VerifyEmailPendingPage: FC = () => {
 	const {email, handleResendEmail} = useVerifyEmail();
@@ -57,7 +60,9 @@ export const App: FC = () => {
 			<Navbar />
 			<Routes>
 				<Route path="/" element={<HomePageComponent />} />
-				<Route path="/formations" element={<FormationsPage />} />
+				<Route path="/boutique" element={<BoutiquePage />} />
+				<Route path="/boutique/animations/:id" element={<AnimationDetail />} />
+				<Route path="/formations" element={<Navigate to="/boutique" replace />} />
 				<Route path="/formations/:id" element={<FormationDetail />} />
 				<Route path="/contact" element={<ContactPage />} />
 				<Route path="/cgv" element={<CgvPage />} />
@@ -102,6 +107,14 @@ export const App: FC = () => {
 						<ProtectedRoute>
 							<ProfilePage />
 						</ProtectedRoute>
+					}
+				/>
+				<Route
+					path="/backoffice"
+					element={
+						<AdminRoute>
+							<BackofficePage />
+						</AdminRoute>
 					}
 				/>
 			</Routes>

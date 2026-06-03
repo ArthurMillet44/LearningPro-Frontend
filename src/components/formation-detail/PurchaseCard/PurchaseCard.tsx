@@ -5,26 +5,33 @@ import Button from "../../common/Button/Button";
 import styles from "./PurchaseCard.module.css";
 
 interface PurchaseCardProps {
-  price: string;
-  onInscription: () => void;
+  price: string | number;
+  onInscription?: () => void;
+  actionLabel?: string;
 }
 
-const PurchaseCard: FC<PurchaseCardProps> = ({ price, onInscription }) => (
+const PurchaseCard: FC<PurchaseCardProps> = ({
+  price,
+  onInscription,
+  actionLabel = "S'inscrire à la formation",
+}) => (
   <div className={styles.card}>
     <p className={styles.from}>À partir de</p>
     <p className={styles.price}>{price} €</p>
     <p className={styles.sub}>TVA non applicable</p>
 
-    <Button
-      variant="primary"
-      size="lg"
-      fullWidth
-      className={styles.btn}
-      onClick={onInscription}
-    >
-      <ShoppingBag size={16} />
-      S'inscrire à la formation
-    </Button>
+    {onInscription && (
+      <Button
+        variant="primary"
+        size="lg"
+        fullWidth
+        className={styles.btn}
+        onClick={onInscription}
+      >
+        <ShoppingBag size={16} />
+        {actionLabel}
+      </Button>
+    )}
 
     <Link to="/contact" className={styles.quote}>
       Demander un devis

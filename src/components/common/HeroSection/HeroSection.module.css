@@ -54,6 +54,7 @@
 /* Contenu texte */
 .content {
   animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -92,6 +93,8 @@
   color: var(--muted-foreground);
   line-height: 1.7;
   text-wrap: pretty;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .ctas {
