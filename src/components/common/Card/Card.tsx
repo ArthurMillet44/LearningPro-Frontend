@@ -7,6 +7,7 @@ interface CourseCardProps {
   price: string;
   duration?: string | null;
   targetAudience?: string | null;
+  badge?: string;
   onNavigate: () => void;
 }
 
@@ -15,6 +16,7 @@ const Card: FC<CourseCardProps> = ({
   price,
   duration,
   targetAudience,
+  badge = "Formation",
   onNavigate,
 }) => {
   return (
@@ -22,7 +24,7 @@ const Card: FC<CourseCardProps> = ({
       {/* Zone visuelle */}
       <div className={styles.visual}>
         <span className={styles.initial}>{title.charAt(0)}</span>
-        <span className={styles.badge}>Formation</span>
+        <span className={styles.badge}>{badge}</span>
       </div>
 
       {/* Contenu */}

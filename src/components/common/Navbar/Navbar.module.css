@@ -83,6 +83,11 @@
   font-weight: 500;
 }
 
+.adminLink {
+  color: var(--primary);
+  font-weight: 500;
+}
+
 .actions {
   display: flex;
   align-items: center;

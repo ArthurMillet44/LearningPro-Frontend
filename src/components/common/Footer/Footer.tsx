@@ -32,7 +32,7 @@ const Footer: FC = () => {
                 <Link to="/">Accueil</Link>
               </li>
               <li>
-                <Link to="/formations">Formations</Link>
+                <Link to="/boutique">Boutique</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>
