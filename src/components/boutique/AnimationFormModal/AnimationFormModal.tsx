@@ -77,8 +77,8 @@ const AnimationFormModal = ({ isOpen, initial, saving, onClose, onSubmit }: Prop
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose} role="dialog" aria-modal="true">
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+    <div className={styles.overlay} role="dialog" aria-modal="true">
+      <div className={styles.modal}>
         <div className={styles.header}>
           <h2 className={styles.title}>{initial ? "Modifier l'animation" : "Ajouter une animation"}</h2>
           <button className={styles.closeBtn} onClick={onClose} aria-label="Fermer">✕</button>
