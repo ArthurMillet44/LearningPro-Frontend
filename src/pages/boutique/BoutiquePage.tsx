@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { FC } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCourses } from "../../hooks/useCourses";
@@ -32,7 +32,7 @@ const BoutiquePage: FC = () => {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("default");
 
-  const applySearchAndSort = <
+  const applySearchAndSort = useCallback(<
     T extends { title: string; price: string | number },
   >(
     list: T[],
@@ -47,16 +47,16 @@ const BoutiquePage: FC = () => {
     if (sort === "price-desc")
       result = [...result].sort((a, b) => Number(b.price) - Number(a.price));
     return result;
-  };
+  }, [query, sort]);
 
   const filteredFormations = useMemo(
     () => applySearchAndSort(courses),
-    [courses, query, sort],
+    [courses, applySearchAndSort],
   );
 
   const filteredAnimations = useMemo(
     () => applySearchAndSort(animations),
-    [animations, query, sort],
+    [animations, applySearchAndSort],
   );
 
   const showFormations =
