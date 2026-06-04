@@ -30,17 +30,17 @@ cp .env.example .env
 
 ## Documentation
 
-La documentation est centralisée dans le dossier `docs/` :
-
-- `docs/INDEX.md` - Point d'entrée, lire en premier
-- `docs/guides/` - Guides par rôle (développeur, designer, PM)
-- `docs/technical/` - Architecture, sécurité, intégrations
-- `docs/features/` - Documentation par fonctionnalité
-- `docs/design/` - Charte graphique, composants UI, maquettes
+La documentation est centralisée dans le dossier `docs/`.
 
 La liste des composants React réutilisables et leur référence props se trouvent dans [`src/components/common/README.md`](./src/components/common/README.md).
 
 Voir aussi [`CHANGELOG.md`](./CHANGELOG.md) pour l'historique des versions et [`CONTRIBUTING.md`](./CONTRIBUTING.md) pour les conventions de contribution.
+
+Des documentations externes sont disponibles dans les wiki des différents projets :
+
+- [Frontend LearningPro](https://gitlab.com/learningpro1/learningpro/-/wikis/home)
+- [Backend Api LearningPro](https://gitlab.com/learningpro1/api/-/wikis/home)
+- [Moodle](https://gitlab.com/learningpro1/moodle/-/wikis/home)
 
 ## Projet
 
