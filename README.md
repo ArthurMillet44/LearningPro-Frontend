@@ -22,7 +22,7 @@ npm run dev
 
 Le serveur de développement démarre sur `http://localhost:5173`.
 
-Copier `.env.example` en `.env` et renseigner les valeurs :
+Copier [`.env.example`](./.env.example) en `.env` et renseigner les valeurs :
 
 ```bash
 cp .env.example .env
@@ -38,7 +38,9 @@ La documentation est centralisée dans le dossier `docs/` :
 - `docs/features/` - Documentation par fonctionnalité
 - `docs/design/` - Charte graphique, composants UI, maquettes
 
-Voir aussi `CHANGELOG.md` pour l'historique des versions et `CONTRIBUTING.md` pour les conventions de contribution.
+La liste des composants React réutilisables et leur référence props se trouvent dans [`src/components/common/README.md`](./src/components/common/README.md).
+
+Voir aussi [`CHANGELOG.md`](./CHANGELOG.md) pour l'historique des versions et [`CONTRIBUTING.md`](./CONTRIBUTING.md) pour les conventions de contribution.
 
 ## Projet
 
