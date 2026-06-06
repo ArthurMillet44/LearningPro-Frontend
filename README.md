@@ -42,6 +42,10 @@ Des documentations externes sont disponibles dans les wiki des différents proje
 - [Backend Api LearningPro](https://gitlab.com/learningpro1/api/-/wikis/home)
 - [Moodle](https://gitlab.com/learningpro1/moodle/-/wikis/home)
 
+## Déploiement
+
+Toutes les étapes pour mettre en production l'ensemble de la stack (frontend, backend, base de données et Moodle) : [Déploiement complet du projet](https://gitlab.com/learningpro1/learningpro/-/wikis/D%C3%A9ploiement-complet-du-projet)
+
 ## Périmètre du projet
 
 Fonctionnalités prévues au MVP, état de livraison et justification des éléments non réalisés : [Périmètre du projet](https://gitlab.com/learningpro1/learningpro/-/wikis/P%C3%A9rim%C3%A8tre-du-projet)
