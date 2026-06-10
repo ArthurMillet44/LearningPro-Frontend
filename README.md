@@ -54,6 +54,10 @@ Scores Lighthouse, Core Web Vitals et temps de déploiement CI/CD mesurés sur l
 
 Fonctionnalités prévues au MVP, état de livraison et justification des éléments non réalisés : [Périmètre du projet](https://gitlab.com/learningpro1/learningpro/-/wikis/P%C3%A9rim%C3%A8tre-du-projet)
 
+## Justification des choix techniques
+
+Motivations derrière les technologies retenues pour le frontend, le backend, l'hébergement et les intégrations tierces : [Justification des choix techniques](https://gitlab.com/learningpro1/learningpro/-/wikis/Justification-des-choix-techniques)
+
 ## Projet
 
 - Commanditaire : Latifa Lhami
