@@ -47,6 +47,7 @@ const AnimationFormModal = ({ isOpen, initial, saving, onClose, onSubmit }: Prop
 
   useEffect(() => {
     if (!isOpen) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm(initial ? fromAnimation(initial) : EMPTY);
   }, [isOpen, initial]);
 
