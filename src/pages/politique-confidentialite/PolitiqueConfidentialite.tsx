@@ -128,12 +128,18 @@ const PolitiqueConfidentialite: FC = () => {
           <section>
             <h3>Cookies</h3>
             <Paragraph>
-              Le Site peut utiliser des cookies afin d’améliorer l’expérience de
-              navigation et de réaliser des statistiques de visite.
+              Le Site utilise uniquement des cookies strictement nécessaires à
+              son fonctionnement. Ces cookies permettent de maintenir la session
+              de l’Utilisateur et d’assurer la sécurité de son authentification.
             </Paragraph>
             <Paragraph>
-              L’Utilisateur peut configurer son navigateur pour refuser les
-              cookies ou être informé de leur utilisation.
+              Ces cookies étant indispensables au fonctionnement du Site, ils
+              sont exemptés de recueil du consentement conformément aux
+              recommandations de la CNIL.
+            </Paragraph>
+            <Paragraph>
+              Leur désactivation via le navigateur entraînerait une
+              impossibilité de se connecter au Site.
             </Paragraph>
           </section>
 
