@@ -19,5 +19,15 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-unused-vars': ['error', {
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+        destructuredArrayIgnorePattern: '^_',
+      }],
+      'no-irregular-whitespace': ['error', { skipComments: true, skipStrings: true }],
+      'no-console': ['warn', { allow: ['log', 'error', 'warn', 'info'] }],
+    },
   },
 ])
