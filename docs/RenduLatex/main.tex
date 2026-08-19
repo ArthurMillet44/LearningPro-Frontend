@@ -1,0 +1,1848 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}  
+\usepackage{caption}  
+\usepackage{fancyhdr} 
+\usepackage{lipsum}    
+\usepackage{tocbibind} 
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,headheight=15pt]{geometry} 
+\usepackage[utf8]{inputenc}
+\usepackage{xparse}
+\usepackage[french]{babel}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Couleurs du projet
+\definecolor{primary}{HTML}{2C5F8A}
+
+% Configuration des en-têtes et pieds de page
+\fancypagestyle{plain}{
+    \fancyhf{}  
+    \fancyfoot[C]{\thepage} 
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{content}{
+    \fancyhf{}  
+    \fancyhead[L]{\includegraphics[width=2cm]{Images/Logos/supdevincilogo.png}}  
+    \fancyhead[C]{LearningPro \\ Sup de Vinci Nantes}  
+    \fancyhead[R]{\includegraphics[width=3cm]{Images/Logos/hero-pedagogy.jpg}}  
+    \fancyfoot[C]{\thepage} 
+    \renewcommand{\headrulewidth}{1pt}
+}
+
+
+
+\begin{document}
+
+% PAGE DE TITRE
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        
+        % Placeholder logos
+        \begin{minipage}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.4\linewidth]{Images/Logos/supdevincilogo.png} 
+        \end{minipage}%
+        \begin{minipage}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.7\linewidth]{Images/Logos/hero-pedagogy.jpg} 
+        \end{minipage}
+        
+        \vspace{2cm}
+        
+        {\color{primary}\rule{\linewidth}{1.5pt}}
+        \vspace{0.5cm}
+        
+        {\Huge \textbf{\color{primary}LearningPro}} \\
+        \vspace{0.4cm}
+        {\Large \textbf{Rendu final document technique}} \\
+        \vspace{0.3cm}
+        {\large M1 2025/2026}
+        
+        \vspace{0.5cm}
+        {\color{primary}\rule{\linewidth}{1.5pt}}
+        
+        \vspace{2cm}
+        
+        \begin{minipage}{0.6\textwidth}
+            \centering
+            \large
+            Arthur \textsc{Millet} \\[0.2cm]
+            Ugo \textsc{Simon} \\[0.2cm]
+            Alexis \textsc{Ballenghien} \\[0.2cm]
+            Adrien \textsc{Duval} \\[0.2cm]
+            Cheick \textsc{Samake} \\[0.2cm]
+            Elisabeth \textsc{Yansane} \\[0.2cm]
+            Alan \textsc{Meyer}
+        \end{minipage}
+        
+        \vspace{2cm}
+        
+        \begin{minipage}{0.6\textwidth}
+            \centering
+            \large
+            \textbf{Responsable universitaire :} Christophe \textsc{Herrou} \\[0.3cm]
+            \textbf{Cliente :} Latifa \textsc{Lhami} \\[0.3cm]
+            \textbf{Date :}  \today
+        \end{minipage}
+        
+    \end{center}
+\end{titlepage}
+
+\renewcommand{\chaptername}{Chapitre}
+
+% TABLE DES MATIÈRES
+\clearpage
+\pagestyle{plain}
+\renewcommand{\contentsname}{Table des matières}
+
+\tableofcontents
+\clearpage
+
+% CHAPITRE 1 : PRÉSENTATION ENTREPRISE & ÉQUIPE
+
+\chapter{Présentation de l'entreprise et de l'équipe projet}
+\thispagestyle{content}
+
+\section{Learning Pro : l'entreprise}
+
+Learning Pro est un organisme de formation spécialisé dans la digitalisation de la formation et l'ingénierie pédagogique. L'entreprise accompagne les professionnels et les structures dans la conception, la transformation et la diffusion de formations digitales efficaces, humaines et accessibles à travers des formations, du conseil et la production de contenus e-learning.
+\\
+
+Elle sera immatriculée en septembre 2026 et dirigée par Latifa Lhami. Son ambition est de devenir un acteur de référence du digital learning, alliant expertise pédagogique, innovation digitale et accompagnement personnalisé.
+
+\subsection*{Positionnement et offre}
+
+L'offre de Learning Pro s'articule autour de trois piliers complémentaires :
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Formations digitales :}Learning Pro proposera des dispositifs de formation e-learning et blended learning, combinant contenus en ligne et accompagnement humain. Ces formations auront pour objectif de favoriser l’autonomie des apprenants tout en garantissant un haut niveau de qualité pédagogique et d’engagement.
+    \item \textbf{Conseil et accompagnement:} L’entreprise accompagnera ses clients dans leurs projets de transformation pédagogique et digitale à travers des prestations de diagnostic et d’audit, la définition de stratégies pédagogiques, ainsi que l’optimisation ou la refonte de dispositifs de formation existants. Cet accompagnement vise à aider les structures à réussir leur transition vers des formats plus digitaux et hybrides. 
+    \item \textbf{Production de contenus e-learning:} Learning Pro assurera la conception et la production de contenus pédagogiques digitaux (modules e-learning, ressources interactives, kits pédagogiques, supports multimédias), adaptés aux objectifs pédagogiques, aux publics cibles et aux contraintes techniques des clients.
+\end{itemize}
+\vspace{0.4cm}
+
+L'entreprise s'adresse à une double cible :
+\begin{itemize}[label=\textbullet]
+    \item \textbf{B2B} :organismes de formation, entreprises, écoles, institutions publiques et associations souhaitant digitaliser ou moderniser leurs parcours de formation. 
+    \item \textbf{B2C} : formateurs, enseignants indépendants et personnes en reconversion professionnelle, désireux de concevoir, structurer ou digitaliser leurs propres contenus de formation. 
+\end{itemize}
+
+\subsection*{Certification Qualiopi}
+
+Learning Pro vise la certification Qualiopi, qui constitue une condition indispensable pour permettre aux apprenants de mobiliser leurs financements publics (CPF, OPCO, Pôle Emploi). Cette exigence a eu un impact direct sur les fonctionnalités développées : les pages de détail des formations affichent obligatoirement les informations réglementaires requises (objectifs, durée, public visé, modalités pédagogiques, prérequis, méthodes d'évaluation, accessibilité).
+
+\section{L'équipe projet}
+
+Le projet a été réalisé par sept étudiants en alternance du Mastère Développement Fullstack de Sup de Vinci Nantes, sur la période d'octobre 2025 à juin 2026.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+
+\textbf{Membre} & \textbf{Rôle principal} \\
+\hline
+Arthur \textsc{Millet} & Lead développeur fullstack \\
+\hline
+Ugo \textsc{Simon} & Développeur fullstack \\
+\hline
+Alexis \textsc{Ballenghien} & Développeur fullstack \\
+\hline
+Adrien \textsc{Duval} & Développeur fullstack \\
+\hline
+Cheick \textsc{Samake} & Développeur fullstack \\
+\hline
+Elisabeth \textsc{Yansane} & Scrum Master, Product Owner \\
+\hline
+Alan \textsc{Meyer} & Scrum Master, Product Owner \\
+\hline
+\end{tabularx}
+\caption{Composition de l'équipe projet}
+\end{table}
+
+\section{RACI}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Images/Chap1/RACI.png}
+    \caption{RACI}
+    \label{fig:Raci}
+\end{figure}
+
+
+% CHAPITRE 2 : ANALYSE PROBLÉMATIQUE & SOLUTION
+
+\chapter{Analyse de la problématique et introduction à la solution proposée}
+\thispagestyle{content}
+
+\section{Contexte et marché}
+
+\subsection{Un secteur en pleine transformation}
+
+Le marché de la formation professionnelle est aujourd'hui profondément reconfiguré par la montée en puissance du digital learning. La demande en formations e-learning et en accompagnement à la digitalisation pédagogique connaît une croissance soutenue, portée par plusieurs facteurs structurels~:
+
+\begin{itemize}[label=\textbullet]
+    \item La généralisation du télétravail et des modalités hybrides dans les entreprises ;
+    \item L'essor des financements publics (CPF, OPCO, France Travail) qui orientent les apprenants vers des organismes certifiés ;
+    \item La pression réglementaire autour de la qualité des formations, notamment via la certification \textbf{Qualiopi} ;
+    \item La demande croissante en compétences digitales de la part des formateurs eux-mêmes.
+\end{itemize}
+
+Dans ce contexte, de nombreux acteurs, organismes de formation, formateurs indépendants et consultants pédagogiques se trouvent démunis face à la complexité de la transition digitale. Ils disposent d'une expertise métier solide mais manquent d'outils, de méthodes et de visibilité pour commercialiser leurs formations en ligne.
+
+\subsection{Positionnement concurrentiel}
+
+Le marché du digital learning est occupé par des acteurs aux positionnements très différents. On distingue principalement les grandes plateformes grand public comme Udemy ou OpenClassrooms, qui proposent des catalogues standardisés à fort volume mais sans personnalisation, les LMS techniques comme Moodle utilisé seul, qui requièrent des compétences techniques élevées et ne proposent pas de vitrine commerciale intégrée, et les solutions d'entreprise comme 360Learning, puissantes mais hors de portée financièrement pour un indépendant.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\textbf{Acteur} & \textbf{Positionnement} & \textbf{Limite par rapport à LearningPro} \\
+\hline
+Udemy / Coursera & Marketplace grand public, catalogue standardisé & Pas d'accompagnement, pas de sur-mesure \\
+\hline
+OpenClassrooms & Formations certifiantes en ligne & Catalogue fermé, pas de personnalisation client \\
+\hline
+360Learning & LMS collaboratif pour grandes entreprises & Coût élevé, hors de portée des TPE/indépendants \\
+\hline
+Moodle seul & LMS open source technique & Nécessite des compétences techniques, pas de vitrine commerciale intégrée \\
+\hline
+\textbf{LearningPro} & \textbf{Accompagnement expert, sur-mesure, digital learning accessible} & \textbf{Différenciation par la proximité et l'ingénierie pédagogique} \\
+\hline
+\end{tabularx}
+\caption{Positionnement concurrentiel de LearningPro}
+\end{table}
+
+La valeur différenciante de LearningPro réside dans la combinaison d'une expertise pédagogique pointue, d'un accompagnement humain et d'une offre accessible aux structures qui n'ont pas les moyens d'une solution d'entreprise.
+
+\section{Problématique}
+
+\begin{center}
+\colorbox{primary!10}{
+\begin{minipage}{0.9\textwidth}
+\vspace{0.4cm}
+\centering
+\textit{\large Comment permettre à un organisme de formation émergent de commercialiser ses offres en ligne, d'automatiser l'accès aux contenus pédagogiques et de répondre aux exigences réglementaires, sans imposer une complexité technique à son administratrice~?}
+\vspace{0.4cm}
+\end{minipage}
+}
+\end{center}
+
+\vspace{0.5cm}
+
+Cette problématique se décline en quatre axes~:
+
+\begin{enumerate}
+    \item \textbf{Commercial} : comment présenter et vendre les formations en ligne avec un parcours d'achat fluide ?
+    \item \textbf{Technique} : comment connecter un site e-commerce à une plateforme LMS sans double saisie ni double authentification ?
+    \item \textbf{Réglementaire} : comment garantir la conformité Qualiopi et RGPD dès le lancement ?
+    \item \textbf{Opérationnel} : comment permettre à une administratrice non-développeuse de gérer le catalogue au quotidien ?
+\end{enumerate}
+
+\section{Besoin exprimé par la cliente}
+
+Latifa Lhami souhaitait disposer d'un site web opérationnel permettant de présenter et commercialiser les offres de formation de Learning Pro, avec une intégration fluide vers la plateforme LMS Moodle utilisée pour la diffusion des contenus pédagogiques.
+\\
+
+Ce site devait répondre à plusieurs enjeux~:
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Vitrine commerciale :} Présenter clairement les formations, animations et services, en répondant aux exigences Qualiopi.
+    \item \textbf{E-commerce :} Permettre l'achat en ligne des formations via un système de paiement sécurisé.
+    \item \textbf{Accès à la plateforme LMS :} Offrir aux apprenants un accès fluide à Moodle après paiement, sans double authentification.
+    \item \textbf{Gestion du contenu :} Permettre à l'administratrice de gérer le catalogue sans compétences techniques avancées.
+    \item \textbf{Conformité réglementaire :} Respecter le RGPD
+\end{itemize}
+
+\subsection{Personas}
+
+% --- Persona 1
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Images/Chap2/Persona1.png}
+    \caption{Persona1}
+    \label{fig:Persona1}
+\end{figure}
+
+% --- Persona 2 ---
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Images/Chap2/Persona2.png}
+    \caption{Persona2}
+    \label{fig:Persona2}
+\end{figure}
+
+\section{Analyse des risques}
+
+\subsection{Analyse SWOT}
+
+L'analyse SWOT suivante synthétise les forces et faiblesses internes du projet, ainsi que les opportunités et menaces liées à son environnement.
+
+\vspace{0.4cm}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Forces} & \textbf{Faiblesses} \\
+\hline
+\begin{minipage}[t]{\linewidth}
+\vspace{0.2cm}
+\begin{itemize}[label=\textbullet, nosep]
+    \item Expertise pédagogique et digitale combinées
+    \item Approche humaine et sur-mesure
+    \item Certification Qualiopi visée dès le lancement
+    \item Infrastructure technique complète (site + LMS + paiement)
+    \item Hébergement français, conformité RGPD facilitée
+\end{itemize}
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t]{\linewidth}
+\vspace{0.2cm}
+\begin{itemize}[label=\textbullet, nosep]
+    \item Entreprise en phase de lancement, notoriété faible
+    \item Dépendance technique à Moodle et Clever Cloud
+    \item Catalogue limité à court terme
+    \item SMTP Gmail limité à 500 emails par jour
+    \item Versions PHP et MySQL partiellement hors support
+\end{itemize}
+\vspace{0.2cm}
+\end{minipage}
+\\
+\hline
+\textbf{Opportunités} & \textbf{Menaces} \\
+\hline
+\begin{minipage}[t]{\linewidth}
+\vspace{0.2cm}
+\begin{itemize}[label=\textbullet, nosep]
+    \item Marché du digital learning en forte croissance
+    \item Financement CPF comme levier d'acquisition clients
+    \item Demande croissante en ingénierie pédagogique
+    \item Peu de concurrents sur le créneau sur-mesure accessible
+\end{itemize}
+\vspace{0.2cm}
+\end{minipage}
+&
+\begin{minipage}[t]{\linewidth}
+\vspace{0.2cm}
+\begin{itemize}[label=\textbullet, nosep]
+    \item Concurrence des grandes plateformes (Udemy, OC)
+    \item Évolution des réglementations Qualiopi
+    \item Risque de défaillance de Moodle lors d'un paiement
+\end{itemize}
+\vspace{0.2cm}
+\end{minipage}
+\\
+\hline
+\end{tabularx}
+\caption{Analyse SWOT du projet LearningPro}
+\end{table}
+
+\subsection{Principaux risques identifiés}
+
+Les risques ont été identifiés dès la phase de préprod et réévalués en cours de projet. Certains se sont effectivement réalisés.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|c|X|}
+\hline
+\textbf{Risque} & \textbf{Probabilité} & \textbf{Impact} & \textbf{Mitigation} \\
+\hline
+Failles de sécurité (paiement, accès aux contenus) & Modérée & Fort & Cookies httpOnly, signature HMAC-SHA256, Swagger désactivé en production, rotation des tokens \\
+\hline
+Architecture non scalable site $\leftrightarrow$ Moodle & Modérée & Fort & Architecture découplée définie en préprod, flux validés par POC, webhook + CRON pour la synchronisation \\
+\hline
+Vision projet insuffisamment définie côté client & Modérée & Fort & Maquette reçue tardivement (avril), refonte partielle absorbée ; démos régulières et spécifications formalisées \\
+\hline
+Retard de recrutement d'un UI/UX Designer & Modérée & Fort & \textbf{Risque réalisé} : maquette définitive reçue en avril, plusieurs pages ont dû être refondues \\
+\hline
+Indisponibilité de Moodle lors d'un paiement & Modérée & Fort & Statuts de transaction détaillés, reprise manuelle possible dans un délai légal de 30 jours \\
+\hline
+Webhook Moodle défaillant & Modérée & Modéré & CRON nocturne de synchronisation en filet de sécurité \\
+\hline
+Technologies partiellement hors support (PHP 8.1, MySQL 8.0) & Faible & Modéré & Support sécurité Moodle 4.5 assuré jusqu'en octobre 2027 ; migration à planifier avant cette échéance \\
+\hline
+\end{tabularx}
+\caption{Analyse des risques du projet}
+\end{table}
+
+\section{Solution proposée}
+
+\subsection{Vue d'ensemble}
+\label{2.5.1_vue_ensemble}
+
+La solution développée est une application web complète, composée de trois éléments interconnectés qui fonctionnent ensemble pour couvrir l'intégralité du parcours utilisateur.
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=6pt, draw=primary, fill=primary!10, minimum width=3.2cm, minimum height=1.4cm, text centered, font=\small\bfseries, text width=3cm},
+    arrow/.style={->, thick},
+    label/.style={font=\footnotesize, color=darkgray, text width=2.5cm, align=center}
+]
+    \node[box] (front) at (0,0) {Site web\\LearningPro\\{\footnotesize\normalfont React 19}};
+    \node[box] (back) at (5.5,0) {API Backend\\{\footnotesize\normalfont Node.js / Express}};
+    \node[box] (moodle) at (5.5,-3.5) {Moodle LMS\\{\footnotesize\normalfont PHP 8.1}};
+    \node[box] (stripe) at (0,-3.5) {Stripe\\{\footnotesize\normalfont Paiement}};
+    \node[box] (db) at (10.5,-1.75) {MySQL 8\\{\footnotesize\normalfont Base de données}};
+
+    \draw[arrow] (front) -- node[above, label] {HTTP + JWT} (back);
+    \draw[arrow] (back) -- node[right, label] {API REST} (moodle);
+    \draw[arrow, dashed] (moodle) -- node[left, label] {Webhooks\\cours} (back);
+    \draw[arrow] (back) -- node[right, label] {Requêtes SQL} (db);
+    \draw[arrow, dashed] (stripe) -- node[below, label] {Webhook\\HMAC-SHA256} (back);
+    \draw[arrow] (front) -- node[left, label] {Checkout\\redirect} (stripe);
+    \draw[arrow, dotted, thick] (front) to[bend left=20] node[above, font=\footnotesize] {SSO OAuth 2.0} (moodle);
+\end{tikzpicture}
+\end{center}
+\vspace{0.3cm}
+
+\begin{description}[leftmargin=1.5cm]
+    \item[Site web LearningPro :] Application React 19 constituant la vitrine commerciale, la boutique, l'espace apprenant et le back-office d'administration.
+    \item[API backend :] Serveur Node.js/Express jouant le rôle de pivot entre le site, Moodle et Stripe, et implémentant le serveur OAuth 2.0 pour le SSO.
+    \item[Instance Moodle :] Plateforme LMS hébergeant les contenus pédagogiques, intégrée via API REST et synchronisée en temps réel par webhook.
+\end{description}
+
+\subsection{Parcours utilisateur cible}
+
+\subsubsection{Formations}
+L'utilisateur commence par découvrir les formations sur le site et crée un compte. Il sélectionne ensuite une formation et procède au paiement via Stripe. Ce paiement déclenche automatiquement, via un webhook signé, la création de son compte Moodle et son inscription au cours sans aucune intervention manuelle.
+\\
+
+Enfin, depuis son espace personnel, il peut accéder directement à Moodle via un bouton de connexion SSO, sans saisir de mot de passe supplémentaire.
+
+\subsubsection{Animations}
+
+L'utilisateur commence par découvrir les animations sur le site et crée un compte. Il sélectionne ensuite une animation et remplit un formulaire de contact. Ce formulaire est transmis à Latifa Lhami pour une analyse plus poussée, qui revient ensuite vers le client avec une proposition adaptée à ses besoins. Ce parcours ne passe pas par Stripe.
+\\
+
+\subsection{Critères de succès}
+
+Le projet sera considéré comme un succès si les critères suivants sont atteints : 
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Compréhension rapide de l’offre :} Les utilisateurs doivent être en mesure de comprendre l’offre globale de Learning Pro et son positionnement en moins de 30 secondes après leur arrivée sur le site. 
+    \item \textbf{Parcours utilisateurs clairs et sans friction :} Les parcours de navigation (découverte de l’offre, inscription, prise de contact) doivent être fluides, cohérents et sans points de blocage, quel que soit le support utilisé (desktop, tablette, mobile). 
+    \item \textbf{Performance commerciale mesurable :} Le site doit permettre de mesurer précisément les indicateurs de performance (taux de conversion, nombre de leads, inscriptions), avec une progression observable dans le temps.
+    \item \textbf{Qualité technique et accessibilité :} Le site doit être responsive, rapide au chargement, conforme aux bonnes pratiques d’accessibilité numérique et offrir une expérience homogène sur tous les navigateurs et terminaux. 
+    \item \textbf{Cohérence entre le site vitrine et la plateforme Moodle :} La transition entre le site web et la plateforme LMS Moodle doit être fluide, tant sur le plan fonctionnel que visuel, afin de garantir une expérience utilisateur continue et rassurante.
+    \item \textbf{Capacité d’évolution du site :} Le site doit être facilement administrable et évolutif, permettant l’ajout autonome de nouvelles formations, de contenus éditoriaux, de partenaires ou de témoignages, sans refonte technique lourde. 
+\end{itemize}
+
+% CHAPITRE 3 : ORGANISATION, MÉTHODOLOGIE ET PLANIFICATION
+\chapter{Organisation de l'équipe, planification détaillée et méthodologies appliquées}
+\thispagestyle{content}
+
+\section{Méthodologie}
+
+\subsection{Choix de Scrum}
+
+Le projet sera conduit selon une méthodologie Agile Scrum, particulièrement adaptée aux projets digitaux comportant des incertitudes fonctionnelles, des besoins évolutifs et une forte dimension utilisateur. 
+\\
+
+Scrum repose sur des cycles courts appelés sprints, permettant de livrer régulièrement des incréments fonctionnels du produit, de recueillir des retours utilisateurs et d’ajuster les priorités en continu. 
+\\
+
+Plusieurs éléments justifient le choix de Scrum : 
+
+\begin{itemize}[label=\textbullet]
+    \item Le besoin client est susceptible d’évoluer (contenus, parcours utilisateurs, fonctionnalités). 
+    \item Le site web et l’intégration avec Moodle nécessitent des itérations progressives. 
+    \item L’objectif est de livrer rapidement une première version opérationnelle (MVP), puis d’améliorer. 
+\end{itemize}
+\vspace{0.4cm}
+
+Les Principes qu’on a appliqués : 
+\begin{itemize}[label=\textbullet]
+    \item Découpage du projet en sprints de 2 à 3 semaines
+    \item Priorisation des fonctionnalités via un Product Backlog 
+    \item Rédaction des besoins sous forme d'user stories 
+    \item Démos régulières auprès du client 
+    \item Rétrospectives pour amélioration continue 
+\end{itemize} 
+\vspace{0.4cm}
+
+En optant pour la méthodologie Agile Scrum, nous garantissons un développement progressif, centré utilisateur et orienté valeur, tout en sécurisant la qualité, les délais et l’adéquation du produit aux besoins réels de Learning Pro.
+
+\subsection{Rituels}
+ 
+Les sprints avaient une durée de deux à trois semaines. Les rituels suivants ont été mis en place~:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|c|X|}
+\hline
+\textbf{Rituel} & \textbf{Fréquence} & \textbf{Durée} & \textbf{Participants} \\
+\hline
+Backlog Refinement & 1/sprint & 2h & PO, Scrum Master, équipe \\
+\hline
+Sprint Planning & 1/sprint & 2h & PO, Scrum Master, équipe \\
+\hline
+Sprint Review & 1/sprint & 2h30 & PO, cliente \\
+\hline
+Sprint Retrospective & 1/sprint & 30min & PO, Scrum Master, équipe \\
+\hline
+Réunion d'équipe & Hebdomadaire & 1h & Toute l'équipe \\
+\hline
+\end{tabularx}
+\caption{Rituels Scrum appliqués}
+\end{table}
+
+\subsection{Definition of Ready}
+
+Une user story est considérée prête à être développée lorsque~:
+\begin{itemize}[label=\textbullet]
+    \item elle est clairement décrite dans Jira
+    \item ses critères d'acceptation sont définis
+    \item elle a été estimée en points via planning poker (base 100 = un sprint entier)
+    \item ses dépendances sont identifiées
+    \item les maquettes éventuellement nécessaires sont disponibles.
+\end{itemize}
+
+\subsection{Definition of Done}
+
+Une story est considérée terminée lorsque~:
+\begin{itemize}[label=\textbullet]
+    \item le code est revu et mergé sur la branche principale
+    \item les tests sont passants
+    \item la documentation est à jour
+    \item aucun bug bloquant connu n'est présent.
+\end{itemize}
+
+\section{Outils}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Outil} & \textbf{Usage} & \textbf{Justification} \\
+\hline
+Jira & Backlog et gestion des sprints & Référence du marché pour la gestion Agile, intégration native avec GitLab \\
+\hline
+GitLab & Versionning, CI/CD, wiki & Déjà utilisé par l'équipe ; CI intégrée évitant un outil externe comme Jenkins \\
+\hline
+Figma & Maquettes UI/UX & Standard du secteur, partage en temps réel avec le designer et la cliente \\
+\hline
+Clever Cloud & Hébergement & PaaS français, documentation officielle pour Moodle, déploiement automatisé depuis Git \\
+\hline
+Discord & Communication interne & Prise en main immédiate, canaux thématiques par sujet technique \\
+\hline
+Teams & Communication externe & Outil imposé par le contexte école/entreprise pour les échanges avec la cliente \\
+\hline
+\end{tabularx}
+\caption{Outils du projet et justifications}
+\end{table}
+
+\section{Conventions de développement}
+
+\subsection{Stratégie de branches Git}
+
+Deux branches permanentes protégées ont été utilisées tout au long du projet~:
+
+\begin{itemize}[label=\textbullet]
+    \item \texttt{main} : branche de production, stable. Aucun commit direct autorisé.
+    \item \texttt{develop} : branche d'intégration, dédiée aux validations préalables avant mise en production.
+\end{itemize}
+
+Tout passage vers ces branches se fait obligatoirement par une merge request, soumise à la revue d'au moins un autre développeur. Les feature branches respectent le pattern suivant~:
+
+\begin{center}
+\texttt{<type>/<description>/<ticket\_id>}
+\end{center}
+
+Les types autorisés sont~: \texttt{feature}, \texttt{hotfix}, \texttt{chore}, \texttt{docs}, \texttt{style}, \texttt{tests}, \texttt{ci}, \texttt{perf}. Tous les fichiers et dossiers suivent la convention kebab-case.
+
+\subsection{Pipeline CI/CD}
+
+Chaque merge request déclenche automatiquement un pipeline GitLab CI/CD comprenant~:
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Lint} : analyse statique du code TypeScript via ESLint
+    \item \textbf{Build} : compilation du projet
+    \item \textbf{Tests} : suite de tests unitaires avec génération de rapports JUnit et analyse SAST
+    \item \textbf{Déploiement} : déploiement automatique sur Clever Cloud si toutes les étapes précédentes sont passantes.
+\end{itemize}
+
+\subsection{Contraintes non fonctionnelles}
+
+Les contraintes suivantes ont été définies en début de projet et ont guidé les choix de développement~:
+
+\begin{itemize}[label=\textbullet]
+    \item Conformité RGPD (politique de confidentialité, anonymisation à la suppression, cookies documentés) ;
+    \item Conformité Qualiopi (informations réglementaires présentes sur toutes les pages de détail formation) ;
+    \item Performance : chargement de page inférieur à 3 secondes ;
+    \item Accessibilité WCAG 2.1 niveau AA ;
+    \item Code lisible et commenté.
+\end{itemize}
+
+\section{Décomposition du produit (PBS)}
+
+\section{Découpage des tâches (WBS)}
+
+\section{Planification}
+
+\subsection{Diagramme de Gantt prévisionnel}
+
+Le diagramme de Gantt a été construit à partir des épics présents dans Jira pour le projet Learning Pro. Ces épics correspondent aux grandes fonctionnalités du site. Ils ont été organisés en phases et placés sur la période de septembre à juin selon leur ordre logique et leurs dépendances, afin d’avoir un planning clair et cohérent avec le backlog du projet. 
+
+% --- Gantt Prévisionnel
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Chap3/Gantt.png}
+    \caption{Diagramme de gantt prévisionnel}
+    \label{fig:GanttPrévi}
+\end{figure}
+
+
+\section{Budget prévisionnel}
+
+Le budget suivant a été établi en phase de préprod dans l'hypothèse où l'ensemble du personnel serait rémunéré au tarif freelance. Il constitue une estimation du coût réel du projet pour un commanditaire externe.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|c|c|c|}
+\hline
+\textbf{Poste de dépense} & \textbf{Jours} & \textbf{TJM} & \textbf{Total} \\
+\hline
+Développement & 55j & 350\,€ & 19\,250\,€ \\
+\hline
+Charte graphique & 5j & 300\,€ & 1\,500\,€ \\
+\hline
+UI/UX Design & 45j & 300\,€ & 13\,500\,€ \\
+\hline
+RGPD & 12j & 350\,€ & 4\,200\,€ \\
+\hline
+Product Owner & 15j & 450\,€ & 6\,750\,€ \\
+\hline
+Juridique & 2j & 200\,€ & 400\,€ \\
+\hline
+\textbf{Total projet} & & & \textbf{45\,790\,€} \\
+\hline
+\end{tabularx}
+\caption{Budget prévisionnel -- coûts en ressources humaines}
+\end{table}
+
+À ces coûts s'ajoutent les charges fixes liées à l'infrastructure~:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Élément} & \textbf{Coût estimé} \\
+\hline
+Hébergement Clever Cloud (phase développement) & $\sim$20\,€/mois \\
+\hline
+Hébergement Clever Cloud (phase production) & $\sim$30\,€/mois minimum \\
+\hline
+Nom de domaine & 10--15\,€/an \\
+\hline
+\end{tabularx}
+\caption{Budget prévisionnel -- charges fixes d'infrastructure}
+\end{table}
+
+\chapter{Présentation de la solution technique}
+\thispagestyle{content}
+
+\section{Justification des choix technologiques}
+
+\subsection{Stack frontend}
+
+\subsubsection{React 19}
+
+React est le framework UI le plus répandu en production. Son architecture basée sur des composants réutilisables s'adapte bien à une première version d'un site vouée à évoluer comme LearningPro. Son écosystème large limite aussi le risque de se retrouver avec des dépendances abandonnées sur la durée du projet.
+\\
+
+Les alternatives Vue.js et Angular ont été envisagées puis écartées. Ce rejet n'est pas d'ordre technique. Ces frameworks auraient probablement permis d'atteindre le même résultat mais relève davantage d'une question de compétences au sein du groupe. Le manque de maîtrise de ces frameworks aurait probablement impacté la qualité finale du rendu.
+
+\subsubsection{TypeScript 5}
+
+TypeScript ajoute un typage statique sur JavaScript. Il détecte les erreurs à la compilation plutôt qu'à l'exécution, améliore l'auto-complétion dans les IDE et facilite la maintenance sur un projet d'équipe. Le typage partagé entre le frontend et le backend rend également les échanges API plus fiables.
+
+\subsubsection{Vite 7}
+
+Vite est la référence pour les projets React aujourd'hui. Son serveur de développement démarre très rapidement, ce qui rend le cycle de développement fluide. Aucune alternative n'a vraiment été envisagée car Vite correspondait parfaitement aux besoins du projet.
+
+\subsubsection{React Router 7}
+
+React Router est la solution de routage de référence pour React. Elle couvre largement les besoins de navigation d'un site e-commerce comme LearningPro, ce qui ne justifiait pas d'explorer des alternatives plus complexes.
+
+\subsection{Stack backend}
+
+\subsubsection{Node.js 22 + Express 5}
+
+Node.js permet d'utiliser le même langage côté serveur qu'en frontend, ce qui évite de jongler entre deux stacks. Express 5 a été choisi pour sa légèreté et parce que c'est la solution la plus répandue pour construire une API REST en Node.js.
+\\
+
+L'alternative C\# / .NET 8 a été envisagée. Elle aurait apporté de meilleures performances brutes et une sécurité d'entreprise intégrée par défaut, mais ce choix a été écarté pour plusieurs raisons.
+\\
+
+D'abord, l'équipe maîtrisait déjà l'écosystème JavaScript/TypeScript grâce au frontend React, et ajouter un nouveau langage côté backend aurait multiplié les inconnues techniques sur un projet où Moodle représentait déjà le plus grand défi. 
+\\
+
+Ensuite, garder TypeScript des deux côtés permet de partager des interfaces entre frontend et backend sans duplication ni génération de code supplémentaire.
+\\
+
+Enfin, les intégrations tierces critiques du projet: API Stripe, webhooks et OAuth2 Moodle disposent d'une documentation et d'exemples nettement plus abondants en Node.js, ce qui réduisait le risque sur ces parties sensibles.
+\subsubsection{TypeScript}
+
+Même raison qu'en frontend. Le typage des routes, middlewares et réponses évite les régressions lors des modifications. Les interfaces sont partagées entre frontend et backend pour garantir la cohérence.
+
+\subsubsection{Tokens JWT}
+
+JWT a été choisi pour l'authentification car c'est une solution stateless bien documentée. Les tokens d'accès ont une courte durée de vie, complétés par un refresh token en cookie httpOnly pour éviter de redemander la connexion trop souvent et empêcher l'accès direct depuis le JavaScript.
+
+\subsubsection{MySQL 8}
+
+Les données du projet sont relationnelles : utilisateurs, formations Moodle, transactions Stripe, animations. MySQL correspond bien à ce modèle de données.
+\\
+
+Le choix a aussi été contraint par Clever Cloud : MySQL est l'add-on base de données disponible sans surcoût sur leur offre, ce qui a fortement orienté la décision.
+
+\subsection{Infrastructure et hébergement}
+
+\subsubsection{Clever Cloud}
+
+Clever Cloud est un PaaS français. Il déploie automatiquement depuis un push Git, s'intègre avec GitLab CI/CD, et héberge nativement Node.js et MySQL. L'hébergement en France simplifie la conformité RGPD pour les données des apprenants.
+\\
+
+Un argument décisif dans le choix de Clever Cloud est qu'il dispose d'une documentation officielle pour déployer Moodle sur leur infrastructure. Moodle représentait le plus grand inconnu technique du projet ; avoir un guide de déploiement fourni par l'hébergeur a beaucoup pesé dans la décision.
+\\
+
+Clever Cloud couvrant les besoins du projet gratuitement dès le départ, l'équipe n'a pas eu à chercher d'autres solutions en détail. OVH Cloud ou Docker auraient pu être des pistes, mais elles n'ont pas été explorées.
+
+\subsubsection{GitLab CI/CD}
+
+L'équipe utilisait déjà GitLab pour le versioning. Utiliser sa CI intégrée était la suite logique. Ajouter un outil externe comme Jenkins n'aurait fait qu'alourdir la stack pour des besoins finalement simples : lint, build, tests et déploiement sur Clever Cloud.
+
+\subsection{Intégrations tierces}
+
+\subsubsection{Moodle (LMS)}
+
+Moodle est un choix imposé par la cliente, il n'y a pas de justification technique à apporter de la part de l'équipe.
+
+\subsubsection{Stripe}
+
+Stripe est une des références du paiement en ligne pour les projets web. L'équipe connaissait déjà son API, ce qui a naturellement orienté le choix. Son mode test complet et sans frais correspondait aussi aux contraintes du projet.
+
+\section{Architecture globale}
+
+\subsection{Vue d'ensemble}
+
+L'architecture du projet repose sur trois applications indépendantes communiquant entre elles par API REST et webhooks
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Chap4/VueEnsemble.png}
+    \caption{Vue d'ensemble}
+    \label{fig:vueEnsemble}
+\end{figure}
+\vspace{0.4cm}
+
+Le frontend ne communique jamais directement avec Moodle ou Stripe~: le backend joue systématiquement le rôle de pivot, ce qui centralise la sécurité (vérification des tokens, validation des signatures de webhook) et simplifie la gestion des CORS.
+
+\subsection{Flux d'authentification}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Chap4/SchemaTokens.png}
+    \caption{Flux d'authentification}
+    \label{fig:fluxAuthent}
+\end{figure}
+
+\subsection{Flux SSO Moodle}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Chap4/SchemaSso.png}
+    \caption{Flux SSO Moodle}
+    \label{fig:fluxSSO}
+\end{figure}
+
+\subsection{Flux Paiement}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Chap4/SchemaPaiement.png}
+    \caption{Flux Paiement}
+    \label{fig:fluxPaiement}
+\end{figure}
+
+\section{Schéma de base de données}
+
+\begin{figure}[H]
+    \centering    \includegraphics[width=1.1\linewidth]{Images/Chap4/schema_bdd.png}
+    \caption{Schéma de la base de données}
+    \label{fig:schema_bdd}
+\end{figure}
+
+Pour des raisons de lisibilité, seules les colonnes structurantes de chaque table sont représentées ci-dessous. L'Annexe \hyperref[Annexe1_Archi]{Annexe A - Schéma de la base de données} reprend l'intégralité du schéma, colonne par colonne, avec les types, valeurs par défaut et contraintes associées.
+
+\section{Sécurité et contraintes techniques}
+
+\subsection{Sécurité}
+
+\subsubsection{Stockage des tokens}
+
+En début de projet, les tokens d'authentification étaient stockés dans le \texttt{localStorage}, directement lisible par n'importe quel script JavaScript. Les tokens ont été migrés vers des cookies \texttt{httpOnly}, inaccessibles depuis le JavaScript du navigateur, réduisant fortement ce risque.
+
+\subsubsection{Sécurisation du webhook Stripe}
+
+Le endpoint \texttt{/api/webhook/stripe} vérifie systématiquement la signature HMAC-SHA256 fournie par Stripe dans le header \texttt{stripe-signature}. Toute requête sans signature valide est rejetée, ce qui empêche un tiers de déclencher artificiellement le provisioning d'un compte Moodle sans paiement réel.
+
+\subsubsection{Faille sur la mise à jour du statut de transaction}
+
+La route \texttt{PATCH /api/transactions/:id/status} permettait initialement à n'importe quel utilisateur authentifié ayant connaissance des routes de l'API de faire passer le statut de sa propre transaction à \texttt{succeed} sans paiement effectif. Cette route a été restreinte de sorte que seul le webhook Stripe, authentifié par sa signature, puisse déclencher ce changement de statut.
+
+\subsubsection{Mots de passe Moodle}
+
+L'objectif initial était de permettre à l'utilisateur d'accéder à Moodle avec son compte LearningPro, sans qu'il ait à gérer un second compte. La solution la plus directe aurait été de réutiliser son mot de passe du site pour créer son compte Moodle, mais cette pratique est à la fois illégale et non sécurisée. Moodle ne permet pas non plus de créer un compte sans mot de passe, ce qui aurait été une alternative acceptable.
+\\
+
+La solution retenue contourne cette contrainte par le SSO~: lors du premier paiement, le backend crée un compte Moodle pour l'utilisateur avec un mot de passe aléatoire généré côté serveur, que l'utilisateur ne connaît jamais et n'a jamais besoin de connaître. L'utilisateur n'accède ensuite à Moodle que via le flux OAuth 2.0, qui lui donne l'impression de se connecter avec son compte LearningPro, alors qu'en réalité le backend l'authentifie auprès de Moodle à sa place. Le SSO devient ainsi l'unique point d'entrée vers la plateforme LMS, le mot de passe Moodle généré n'étant jamais exposé ni utilisable directement.
+
+\subsubsection{CORS}
+
+L'API backend n'autorise que l'origine du frontend déployé via la variable d'environnement \texttt{FRONTEND\_URL}. Toute requête provenant d'une origine non autorisée est rejetée par la politique CORS, ce qui empêche un site tiers d'appeler l'API en exploitant la session d'un utilisateur connecté.
+
+\subsubsection{Rate limiting}
+
+Les endpoints sensibles comme l'authentification et les webhooks sont protégés par une limitation du nombre de requêtes par adresse IP sur une fenêtre de temps donnée. Cette mesure limite les risques de brute-force.
+
+\subsection{Contraintes techniques}
+
+\subsubsection{Couplage avec la disponibilité de Moodle}
+
+Le backend dépend entièrement de la disponibilité de l'API Moodle pour finaliser le flux post-paiement. Si Moodle est indisponible au moment du webhook Stripe, la transaction échoue sans mécanisme de relance automatique. L'absence de file d'attente impose une reprise manuelle, à effectuer dans le délai légal de 30 jours pour ne pas exposer la cliente à un remboursement obligatoire.
+
+\subsubsection{Synchronisation des cours}
+
+Le webhook Moodle permet une synchronisation quasi temps réel entre les deux bases de données, mais repose entièrement sur la fiabilité de Moodle pour déclencher l'appel. En cas d'échec (Moodle indisponible, erreur réseau), le CRON nocturne agit comme filet de sécurité, avec une fenêtre d'incertitude pouvant aller jusqu'à 24 heures entre une suppression de cours et sa disparition effective du site.
+
+\subsubsection{Réutilisation des identifiants Moodle}
+
+Pour des raisons légales, un cours ne peut pas être supprimé de la base de données du site dès lors qu'il est potentiellement référencé par une transaction d'achat. Pour répondre à cette contrainte, un cours supprimé dans Moodle est passé à \texttt{is\_valid = false}. Cela permet de le retirer de l'affichage tout en conservant la traçabilité des transactions associées.
+\\
+
+Cette approche a néanmoins soulevé une question~: si Moodle venait à réattribuer l'identifiant d'un cours supprimé à un nouveau cours, cela créerait une collision avec l'entrée conservée dans notre base. Les tests menés suggèrent que ce comportement ne se produit pas, Moodle ne réutilisant jamais l'identifiant d'un cours supprimé, mais cette garantie n'est documentée nulle part par l'éditeur et ne peut donc pas être considérée comme acquise de façon fiable.
+
+\subsubsection{Support des technologies}
+\label{supporttechno}
+
+Plusieurs composants de la stack reposent sur des versions partiellement ou totalement hors support~: PHP 8.1 n'est plus maintenu depuis le 31 décembre 2025, MySQL 8.0 ne l'est plus depuis avril 2026. Moodle 4.5 n'est plus couvert par le support des bugs depuis octobre 2025, le support de sécurité restant assuré jusqu'en octobre 2027.
+\\
+
+Ce choix de versions n'est pas dû à une méconnaissance des alternatives plus récentes, mais à une contrainte budgétaire de déploiement. Les versions de PHP et MySQL plus récentes, requises par les dernières versions de Moodle, n'étaient disponibles que sur des offres payantes de Clever Cloud. Pour rester dans le cadre d'un hébergement gratuit, l'équipe a donc opté pour une version antérieure de Moodle compatible avec la dernière version de PHP accessible gratuitement, en ajustant MySQL en conséquence.
+
+\section{Déploiement et CI/CD}
+
+\subsection{Stratégie de déploiement}
+
+\subsubsection{Environnements}
+
+Dans l'idéal, le projet aurait bénéficié de trois environnements distincts~: développement, préproduction et production, permettant de valider chaque évolution sur un environnement intermédiaire avant sa mise en ligne définitive. Pour des raisons budgétaires, l'hébergement d'un environnement de préproduction supplémentaire sur Clever Cloud n'a pas été retenu. Le projet repose donc sur un seul environnement de production, avec un déploiement automatique à chaque merge request validée sur la branche \texttt{main}.
+\subsubsection{Ordre de déploiement initial}
+
+Le déploiement complet du projet suit un ordre précis, chaque étape produisant des informations nécessaires à l'étape suivante~: Moodle doit être déployé en premier car son URL et son token API sont requis pour configurer le backend, qui doit lui-même être déployé avant le frontend puisque ce dernier a besoin de l'URL de l'API pour être buildé. Une fois les trois applications en ligne, les pipelines CI/CD peuvent être configurés, suivis de la configuration complète des intégrations Moodle (API, webhook, OAuth2, SMTP) puis de Stripe.
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[
+    deploystep/.style={rectangle, rounded corners=5pt, draw=primary, fill=primary!10, minimum width=2.6cm, minimum height=1.3cm, text centered, font=\small\bfseries, text width=2.4cm},
+    arrow/.style={->, very thick, color=primary},
+    num/.style={circle, fill=primary, text=white, font=\bfseries\small, minimum size=0.55cm},
+    note/.style={font=\tiny, color=darkgray, text width=2.4cm, align=center}
+]
+    \node[deploystep] (s1) at (0,0) {Déploiement\\Moodle};
+    \node[deploystep] (s2) at (3.2,0) {Déploiement\\Backend};
+    \node[deploystep] (s3) at (6.4,0) {Déploiement\\Frontend};
+    \node[deploystep] (s4) at (9.6,0) {Pipelines\\CI/CD};
+    \node[deploystep] (s5) at (12.8,0) {Configuration\\Moodle};
+    \node[deploystep] (s6) at (16,0) {Configuration\\Stripe};
+
+    \draw[arrow] (s1) -- (s2);
+    \draw[arrow] (s2) -- (s3);
+    \draw[arrow] (s3) -- (s4);
+    \draw[arrow] (s4) -- (s5);
+    \draw[arrow] (s5) -- (s6);
+
+    \node[num] at (0, 1.1) {1};
+    \node[num] at (3.2, 1.1) {2};
+    \node[num] at (6.4, 1.1) {3};
+    \node[num] at (9.6, 1.1) {4};
+    \node[num] at (12.8, 1.1) {5};
+    \node[num] at (16, 1.1) {6};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+Une dernière étape de vérification finale consiste à s'assurer que l'ensemble des variables d'environnement de chaque application Clever Cloud sont correctement valorisées, certaines ne pouvant être renseignées qu'une fois toutes les étapes précédentes terminées (\texttt{MOODLE\_TOKEN}, \texttt{STRIPE\_WEBHOOK\_SECRET}, etc.).
+
+\subsection{Pipeline CI/CD}
+
+Chaque merge request déclenche automatiquement un pipeline GitLab CI/CD comprenant quatre étapes~: le lint (analyse statique ESLint), le build (compilation du projet), les tests (suite de tests unitaires avec rapport JUnit et analyse SAST), et le déploiement automatique sur Clever Cloud si toutes les étapes précédentes sont passantes.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Étape} & \textbf{Frontend} & \textbf{Backend} \\
+\hline
+Lint & Oui & Oui \\
+\hline
+Build & Oui & Oui \\
+\hline
+Tests & - & Oui \\
+\hline
+Déploiement Clever Cloud & Oui & Oui \\
+\hline
+\end{tabular}
+\caption{Étapes du pipeline CI/CD par application}
+\end{table}
+
+Le détail des durées mesurées pour chaque étape de la CI/CD est disponible dans l'\hyperref[AnnexeCICD]{Annexe A - Déploiement et CI/CD}.
+
+\chapter{Qualité et tests}
+\thispagestyle{content}
+
+\section{Stratégie de tests}
+
+La stratégie de tests du projet combine plusieurs niveaux de validation~: des tests unitaires automatisés sur le backend, des tests de charge pour valider la tenue en production, des audits de performance front-end, et des tests manuels sur les flux critiques difficiles à automatiser de façon fiable.
+
+\subsection{Tests unitaires backend}
+
+Le backend dispose d'une suite de 120 tests unitaires écrits avec Jest, intégrés au pipeline CI/CD et exécutés à chaque merge request.
+
+\subsubsection{Stratégie de mock}
+
+Chaque route est testée de manière isolée, sans dépendance à une base de données ou un service externe réel. Les modèles d'accès aux données (\texttt{UserModel}, \texttt{RefreshTokenModel}, etc.) sont mockés avec \texttt{jest.mock}, de même que la configuration de connexion à la base et les middlewares non pertinents pour le test (comme le rate limiter, contourné pour éviter des erreurs 429 lors d'appels répétés). 
+\\
+
+Cette approche permet de tester uniquement la logique de la route, lavalidation des entrées, l'enchaînement des appels et les codes de réponse sans dépendre de l'état d'une vraie base de données ni de la disponibilité de Moodle ou Stripe.
+\\
+
+Pour chaque endpoint, les cas testés couvrent systématiquement~:
+
+\begin{itemize}[label=\textbullet]
+    \item le cas nominal (succès, format de réponse attendu)
+    \item les cas d'erreur métier (identifiants incorrects, ressource introuvable...)
+    \item la validation du corps de requête (champs manquants, format invalide)
+\end{itemize}
+\vspace{0.4cm}
+
+À titre d'exemple, les tests de la route \texttt{POST /api/auth/login} couvrent huit scénarios~: l'ajout correct des cookies \texttt{accessToken} et \texttt{refreshToken} en cas de succès, l'absence du \texttt{passwordHash} dans la réponse, le rejet avec 401 pour un email inconnu, un mot de passe incorrect ou un compte supprimé, et le rejet avec 400 pour un corps de requête incomplet ou un email mal formé.
+
+\subsection{Tests de charge}
+
+Des tests de charge ont été réalisés avec k6 sur deux scénarios~: 20 et 50 utilisateurs virtuels simultanés, sur une durée de 3 minutes 30, ciblant les endpoints de la boutique (\texttt{GET /api/courses/db/active} et \texttt{GET /api/animations}). Ces tests ont été exécutés à la fois en développement local et en production sur Clever Cloud, afin de comparer la tenue en charge réelle. Les résultats détaillés sont présentés dans \hyperref[AnnexeBTestCharge]{l'Annexe B - Tests de charge}.
+
+\subsection{Tests de performance Lighthouse}
+
+Des audits Lighthouse ont été menés sur les pages principales du site (accueil, boutique, détail formation), en mode développement et en mode production, afin de mesurer les scores de performance, d'accessibilité, de bonnes pratiques et de SEO ainsi que les Core Web Vitals. \hyperref[AnnexeBTestPerf]{l'Annexe B - Tests de performance}.
+
+\subsection{Tests manuels des flux critiques}
+
+Certains flux, en particulier le parcours de paiement, impliquent des services externes (Stripe, Moodle) et des comportements asynchrones difficiles à automatiser de façon fiable. Cinq scénarios ont été testés manuellement : 
+\begin{itemize}[label=\textbullet]
+    \item le paiement réussi avec un cours valide dans Moodle
+    \item le paiement échoué avec un cours valide dans Moodle
+    \item le paiement réussi avec un cours invalide dans Moodle
+    \item le flux nominal complet (paiement, création de compte, inscription au cours)
+    \item le rejet des appels directs au webhook Stripe sans signature valide
+\end{itemize}
+\vspace{0.4cm}
+
+Le détail de ces scénarios, avec les étapes et résultats
+attendus, est disponible dans \hyperref[AnnexeBTestManuel]{l'Annexe B - Tests manuels des flux critiques}.
+
+\section{Rapport de tests et couverture}
+
+Le rapport de couverture est généré automatiquement par Jest à chaque exécution de la suite de tests dans le pipeline CI/CD, et publié sous forme de rapport JUnit dans GitLab.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
+\textbf{Module} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} & \textbf{Lines} \\
+\hline
+\texttt{src} & 86,84\,\% & 50\,\% & 0\,\% & 89,18\,\% \\
+\hline
+\texttt{src/config} & 35,21\,\% & 16,66\,\% & 0\,\% & 36,76\,\% \\
+\hline
+\texttt{src/controllers} & 61,50\,\% & 64,88\,\% & 63,63\,\% & 61,51\,\% \\
+\hline
+\texttt{src/crons} & 0\,\% & 100\,\% & 0\,\% & 0\,\% \\
+\hline
+\texttt{src/crons/scripts} & 0\,\% & 0\,\% & 0\,\% & 0\,\% \\
+\hline
+\texttt{src/middleware} & 89,18\,\% & 69,23\,\% & 100\,\% & 87,87\,\% \\
+\hline
+\texttt{src/models} & 10,79\,\% & 0\,\% & 0\,\% & 13,86\,\% \\
+\hline
+\texttt{src/routes} & 100\,\% & 100\,\% & 100\,\% & 100\,\% \\
+\hline
+\texttt{src/services} & 20,00\,\% & 4,16\,\% & 0\,\% & 18,01\,\% \\
+\hline
+\texttt{src/utils} & 39,28\,\% & 33,33\,\% & 40,00\,\% & 40,00\,\% \\
+\hline
+\end{tabularx}
+\caption{Couverture de tests backend par module}
+\end{table}
+
+\subsection{Interprétation}
+
+La couverture est très inégale selon les modules. Les \texttt{routes} (100\,\%) et le \texttt{middleware} ($\sim$88\,\%) sont les mieux couverts, ce qui reflète la priorité donnée aux tests de validation des entrées et de contrôle d'accès des endpoints car c'est la partie la plus exposée aux risques.
+\\
+
+À l'inverse, les \texttt{models} ($\sim$11--14\,\%) et les \texttt{crons} (0\,\%) restent largement non couverts. Pour les \texttt{models}, cela s'explique par le choix de mocker systématiquement la couche d'accès aux données dans les tests de contrôleurs plutôt que de tester les requêtes SQL elles-mêmes. Le \texttt{cron} n'a quant à lui fait l'objet d'aucun test automatisé, la validation s'est faite uniquement sur l'observation du comportement.
+\\
+
+Les \texttt{controllers} (61--65\,\%) et \texttt{services} ($\sim$20\,\%) représentent la marge de progression la plus significative pour une prochaine itération, notamment sur les branches conditionnelles non couvertes (64,88\,\% de couverture de branches sur les contrôleurs).
+
+\section{Dette technique}
+
+Cette section identifie les points de fragilité technique connus du projet, qu'il s'agisse de limitations héritées de contraintes budgétaires, de mécanismes absents par manque de temps, ou de zones non couvertes par les tests automatisés.
+
+\subsection{Support des technologies}
+
+Plusieurs composants de la stack reposent sur des versions partiellement ou totalement hors support (PHP 8.1, MySQL 8.0, Moodle 4.5), pour des raisons budgétaires détaillées à la partie~\hyperref[supporttechno]{4.4.2 -- Support des technologies}.
+
+\subsection{Absence de mécanisme de retry}
+
+Le traitement post-paiement dépend entièrement de la disponibilité de Moodle au moment précis du webhook Stripe. Si Moodle est indisponible à cet instant, la transaction échoue sans nouvelle tentative automatique~: il n'existe pas de file d'attente ni de mécanisme de retry, la reprise devant être effectuée manuellement.
+
+\subsection{Limite d'envoi SMTP}
+
+Le serveur SMTP de Moodle repose sur un compte Google limité à 500 emails par jour, suffisant en phase de développement mais potentiellement insuffisant à l'échelle.
+
+\subsection{Absence de tests automatisés côté frontend}
+
+Le frontend ne dispose d'aucun test unitaire ni test d'intégration. La validation du frontend repose uniquement sur des tests fonctionnels manuels, complétés par des audits de performance (Lighthouse) et des tests de montée en charge (k6) qui couvrent la robustesse de l'API sollicitée par le frontend, mais pas le comportement des composants eux-mêmes. Cette absence de couverture automatisée constitue un risque de régression lors de futures évolutions.
+
+\chapter{Conduite du changement}
+\thispagestyle{content}
+
+\section{Documentation produite}
+
+Cette section recense l'ensemble de la documentation rédigée tout au long du projet.
+
+\subsection{Wiki GitLab}
+
+L'essentiel de la documentation technique a été centralisé dans le wiki GitLab du projet, organisé par thématique~:
+
+\begin{itemize}[label=\textbullet]
+    \item Guides de déploiement (Moodle, backend, frontend, déploiement complet ordonné)
+    \item Configuration des intégrations Moodle (API REST, webhook de synchronisation, service OAuth 2.0, serveur SMTP)
+    \item Intégration Stripe (architecture des paiements, endpoints, flux complet, configuration du webhook, tests via Stripe CLI)
+    \item Architecture globale du projet, stack technique, diagrammes de flux
+    \item Schéma de la base de données
+    \item Tests manuels des flux critiques et mesures de performance (Lighthouse, k6)
+    \item Guide administrateur destiné à la cliente.
+\end{itemize}
+
+\subsection{Documentation du code source}
+
+Chaque dépôt GitLab dispose d'un README décrivant le contexte, l'installation et le lancement du projet, d'un CHANGELOG tenu à jour à chaque livraison, et d'un fichier CONTRIBUTING précisant les conventions de contribution (Gitflow, nommage des branches, processus de revue, rédaction des commits, des tests et de la documentation).
+
+\subsection{Rapports générés par la CI}
+
+Les rapports de tests et de couverture sont générés automatiquement par la pipeline GitLab CI/CD à chaque exécution et intégrés directement dans l'interface GitLab, sans nécessiter de consultation manuelle de fichiers de log.
+
+\section{Guide administrateur}
+
+Cette section synthétise les procédures destinées à Latifa Lhami pour administrer la plateforme au quotidien.
+
+\subsection{Attribution du rôle admin}
+
+Pour des raisons de sécurité, il n'existe pas d'interface dans l'application pour créer un compte administrateur, l'attribution se fait directement en base de données, en mettant à jour le champ \texttt{role} de l'utilisateur concerné dans la table \texttt{users}.
+
+\subsection{Gestion du catalogue d'animations}
+
+Depuis le backoffice accessible uniquement aux comptes avec le rôle \texttt{Admin}, la cliente peut créer, modifier et supprimer des animations. La route est protégée à la fois côté frontend (\texttt{AdminRoute}) et côté backend (\texttt{requireAdmin}), toute tentative d'accès sans le rôle requis étant rejetée avec un code 403.
+\\
+
+Les formations, à l'inverse, proviennent de Moodle et doivent être créées et modifiées depuis l'interface d'administration Moodle~: leur création y intègre directement les champs requis par la norme Qualiopi synchronisés ensuite automatiquement vers le site.
+
+\subsection{Procédure en cas de transaction en échec}
+
+Les transactions ne disposent d'aucune interface d'administration dédiée sur le site~: elles sont consultables uniquement via la base de données. En cas de statut \texttt{moodle\_user\_creation\_failed} ou \texttt{user\_course\_affectation\_failed}, la cliente doit identifier la transaction concernée et procéder à une reprise manuelle de Moodle dans le délai légal de 30 jours.
+
+\section{Points d'attention pour la continuité}
+
+Cette section identifie les éléments nécessitant une attention particulière après la livraison du projet, afin d'assurer une transition vers l'utilisation autonome de la plateforme par la cliente.
+
+\subsection{Surveillance des transactions en statut d'erreur}
+
+La cliente doit vérifier régulièrement les transactions présentant un statut invalide via l'endpoint \texttt{GET /api/transactions/user/:userId} ou directement en base de données. En l'absence de mécanisme de relance automatique (voir chapitre 5.3), ces transactions nécessitent une reprise manuelle à effectuer impérativement dans le délai légal de 30 jours pour ne pas exposer la cliente à un remboursement obligatoire.
+
+\subsection{Vérification de la synchronisation après suppression d'un cours}
+
+Le webhook Moodle assure une synchronisation quasi temps réel entre Moodle et la base du site, mais repose sur la fiabilité de Moodle pour déclencher l'appel. Lorsque la cliente supprime un cours dans Moodle, elle doit vérifier que ce cours disparaît effectivement du site dans les minutes qui suivent. En cas d'échec du webhook (Moodle indisponible, erreur réseau), le CRON nocturne assure la synchronisation au plus tard le lendemain matin, ce qui laisse une fenêtre d'incertitude pouvant aller jusqu'à 24 heures durant laquelle le cours resterait visible et achetable sur le site. Il serait donc préférable de supprimer des cours pas longtemps avant 1 heure du matin pour limiter cette période d'incertitude.
+
+\subsection{Migrations techniques à planifier}
+
+Plusieurs composants de la stack approchent ou ont dépassé la fin de leur support~: le support de sécurité de Moodle 4.5 reste assuré jusqu'en octobre 2027, tandis que PHP 8.1 et MySQL 8.0 ne sont déjà plus maintenus depuis respectivement décembre 2025 et avril 2026. Une migration de ces composants devrait idéalement être planifiée au plus vite, avant l'expiration du support de sécurité de Moodle. L'idéal serait d'accompagner cette migration d'une montée en gamme de l'offre d'hébergement Clever Cloud pour lever la contrainte budgétaire qui a initialement motivé ces choix de versions.
+
+\chapter{Bilan du projet}
+\thispagestyle{content}
+
+\section{Périmètre livré vs prévu}
+
+\subsection{Contenu pages}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Page d'accueil & \textbf{Livré} & \\
+\hline
+Boutique (formations + animations) & \textbf{Livré} & \\
+\hline
+Services & \textbf{Non livré} & Contenu métier non finalisé côté client \\
+\hline
+Produits digitaux & \textbf{Non livré} & Reporté à une prochaine itération \\
+\hline
+Blog & \textbf{Non livré} & Déprioritisé au profit des fonctionnalités essentielles \\
+\hline
+Page contact & \textbf{Livré} & \\
+\hline
+Pages légales (CGV, CGU, mentions légales, politique de confidentialité) & \textbf{Livré} & \\
+\hline
+\end{tabularx}
+\caption{Contenu pages -- livré vs prévu}
+\end{table}
+
+\subsection{Back-office}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Gestion des animations & \textbf{Livré} & CRUD depuis l'interface admin \\
+\hline
+Gestion des paiements & \textbf{Partiel} & Intégration Stripe fonctionnelle, pas d'interface admin de suivi \\
+\hline
+Dashboard & \textbf{Non livré} & Déprioritisé \\
+\hline
+Gestion des utilisateurs (admin) & \textbf{Non livré} & Gérable directement en base de données \\
+\hline
+Suivi et statistiques des ventes & \textbf{Non livré} & Dépend de Google Analytics \\
+\hline
+\end{tabularx}
+\caption{Back-office -- livré vs prévu}
+\end{table}
+
+\clearpage
+\subsection{Front-office}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Gestion du compte utilisateur & \textbf{Livré} & \\
+\hline
+Historique des achats & \textbf{Livré} & Visible dans la page profil \\
+\hline
+Accès Moodle via SSO & \textbf{Livré} & Via OAuth 2.0 \\
+\hline
+\end{tabularx}
+\caption{Front-office -- livré vs prévu}
+\end{table}
+
+\subsection{Fonctionnalités}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Paiement en ligne & \textbf{Livré} & Stripe \\
+\hline
+Recherche et filtres catalogue & \textbf{Livré} & Recherche par titre, tri par prix, filtres par catégorie \\
+\hline
+Automatisation post-paiement & \textbf{Livré} & Création compte Moodle + inscription au cours \\
+\hline
+Newsletter & \textbf{Non livré} & Reporté \\
+\hline
+\end{tabularx}
+\caption{Fonctionnalités -- livré vs prévu}
+\end{table}
+
+\subsection{Intégrations et transversal}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Google Analytics & \textbf{Non livré} & Reporté \\
+\hline
+Optimisation SEO & \textbf{Livré} & Score 100 Lighthouse \\
+\hline
+RGPD & \textbf{Livré} & Politique de confidentialité, anonymisation, cookies documentés \\
+\hline
+Conformité Qualiopi & \textbf{Livré} & Informations réglementaires présentes sur les pages de détail \\
+\hline
+\end{tabularx}
+\caption{Intégrations et transversal -- livré vs prévu}
+\end{table}
+
+\subsection{Moodle}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|X|c|X|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Statut} & \textbf{Note} \\
+\hline
+Mise en place de l'infrastructure d'hébergement & \textbf{Livré} & Instance opérationnelle sur Clever Cloud \\
+\hline
+Configuration des champs supplémentaires des cours & \textbf{Livré} & Synchronisés via webhook \\
+\hline
+Personnalisation de l'identité visuelle & \textbf{Non livré} & Reporté à une prochaine itération \\
+\hline
+\end{tabularx}
+\caption{Moodle -- livré vs prévu}
+\end{table}
+
+\section{Difficultés rencontrées et leçons apprises}
+
+\subsection{Maquette tardive et refontes forcées}
+
+La maquette définitive a été reçue en avril, alors que plusieurs pages étaient déjà développées. Cela a contraint l'équipe à retravailler des composants déjà intégrés, supprimer des pages devenues inutiles et prendre le risque de régression sur des fonctionnalités qui fonctionnaient. Durant la première partie du projet, sans maquette, il était difficile de se projeter sur l'ensemble du site et l'équipe avançait partiellement à l'aveugle.
+\\
+
+\textbf{Leçon apprise :} Bloquer le démarrage du développement des pages à fort impact visuel tant que les maquettes ne sont pas validées, et formaliser contractuellement une date limite de livraison des maquettes avec le client.
+
+\subsection{Délais de review des merge requests}
+
+Le délai entre l'ouverture d'une merge request et sa validation était très variable. En période de cours les reviews pouvaient être traitées en quelques heures, mais en période d'alternance elles pouvaient s'étaler sur plusieurs semaines. Cela a eu pour effet d'accumuler des branches inutilement et de retarder des travaux dépendant de la validation d'une merge request antérieure.
+\\
+
+\textbf{Leçon apprise :} Organiser une réunion dédiée à chaque merge request avec au moins un reviewer, ou définir un délai maximum de review (48h en période de cours, une semaine en période d'alternance).
+
+\subsection{Coordination entre cours et alternance}
+
+L'une des difficultés les plus constantes a été de maintenir un rythme de développement régulier malgré le calendrier d'alternance. Les périodes en entreprise n'étaient pas toujours alignées avec les jalons du projet, rendant difficile le travail en soirée après une journée complète.
+\\
+
+\textbf{Leçon apprise :} Planifier les sprints en tenant compte explicitement des périodes d'alternance et réduire les ambitions des sprints coïncidant avec des semaines chargées en entreprise.
+
+\subsection{Complexité de l'intégration Moodle}
+
+Moodle était inconnu de l'ensemble du groupe. Le déploiement sur Clever Cloud a nécessité d'aligner les versions de PHP et MySQL avec les contraintes de l'offre gratuite. La configuration de l'API REST, des webhooks et du SSO OAuth 2.0 a demandé un important travail de recherche, la documentation officielle étant peu explicite sur plusieurs points clés.
+\\
+\textbf{Leçon apprise :} Anticiper les inconnus techniques majeurs dès le début du projet en réalisant des POC (proof of concept) dédiés, et documenter systématiquement chaque étape de configuration pour faciliter la maintenance future.
+
+
+\section{Contributions individuelles détaillées}
+
+\subsection{Arthur Millet - Lead développeur fullstack}
+
+Arthur a occupé le rôle de lead développeur sur l'ensemble du projet, avec une intervention sur les trois couches : frontend, backend et Moodle. Ses contributions couvrent~:
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Initialisation et architecture :} Mise en place de la structure initiale du projet, définition de l'architecture globale et des conventions de développement.
+    \item \textbf{Synchronisation Moodle :} Implémentation du CRON nocturne de synchronisation des cours et du webhook temps réel via le plugin \texttt{local\_webhooks}, garantissant la cohérence entre la base Moodle et la base du site.
+    \item \textbf{Flux post-paiement :} Développement du traitement asynchrone déclenché par le webhook Stripe : création du compte Moodle, inscription au cours, mise à jour des statuts de transaction.
+    \item \textbf{SSO OAuth 2.0 :} Implémentation complète du serveur OAuth 2.0 côté backend et configuration du service côté Moodle.
+    \item \textbf{Sécurité :} Migration des tokens du localStorage vers les cookies httpOnly, correction de la faille sur la route de mise à jour de statut de transaction, désactivation du Swagger en production.
+    \item \textbf{Pages formations et animations :} Développement des pages de liste et de détail des formations et animations côté frontend et backend.
+    \item \textbf{Refonte graphique :} Intégration de la refonte complète du site d'après les maquettes validées en avril.
+    \item \textbf{Tests et CI :} Intégration d'une suite de 120 tests unitaires, mise en place de la CI GitLab (ESLint, SAST, rapports JUnit), tests de charge k6 et audits Lighthouse.
+    \item \textbf{Infrastructure Moodle :} Déploiement de l'instance Moodle sur Clever Cloud, gestion des contraintes de version (PHP, MySQL), configuration de l'API REST, du webhook et du serveur SMTP.
+    \item \textbf{Documentation :} Rédaction de l'ensemble de la documentation Moodle dans le wiki GitLab, maintenance du CHANGELOG, du CONTRIBUTING et du README.
+\end{itemize}
+
+\subsection{Alexis Ballenghien - Développeur fullstack}
+
+Alexis a contribué au développement du projet sur les trois couches : frontend et backend. Ses contributions couvrent~:
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Page de vérification d'email :} Développement de la page de vérification d'email après inscription, avec gestion des tokens et redirection vers la page de connexion.
+    \item \textbf{Pages CGU et CGV :} Développement des pages de conditions générales d'utilisation et de vente, avec intégration dans le menu et le footer.
+    \item \textbf{Page de contact :} Développement de la page de contact avec formulaire.
+    \item \textbf{Page de récupération de mot de passe :} Développement de la page de récupération de mot de passe avec envoi d'email et gestion des tokens.
+    \item \textbf{Récupération de mot de passe côté backend :} Implémentation des routes pour la récupération de mot de passe, avec validation des tokens, ajout de service d'envoie d'email et mise à jour du mot de passe.
+\end{itemize}
+
+\subsection{SAMAKE Cheick Oumarou - Développeur fullstack}
+
+Sur le projet LearningPro, Cheick a pris en charge l'authentification et la gestion utilisateur , côté backend et frontend :
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Backend :} inscription et connexion sécurisées (hashage bcrypt, JWT, refresh tokens), middleware de vérification des tokens, modélisation des schémas (User, tokens de réinitialisation).
+    \item \textbf{Frontend :} pages de connexion/inscription, AuthContext + hook useAuth(), protection des routes, service authService centralisant les appels API.
+    \item \textbf{Profil utilisateur :} modification des informations, changement de mot de passe sécurisé, hook useProfil().
+    \item \textbf{Pages légales :} mentions légales pour la conformité RGPD. 
+    \item \textbf{Revues de code :} Revues de code occasionnelle sur les contributions de l'équipe.
+\end{itemize}
+
+\appendix
+
+\chapter{Architecture globale}
+\label{Annexe1_Archi}
+
+\section{Schéma de base de données détaillé}
+\subsection{users}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{user\_id} & \texttt{char(36)} & Non & \texttt{uuid()} & Identifiant unique (UUID) \\
+\hline
+\texttt{first\_name} & \texttt{varchar(100)} & Non & - & Prénom \\
+\hline
+\texttt{last\_name} & \texttt{varchar(100)} & Non & - & Nom \\
+\hline
+\texttt{email} & \texttt{varchar(255)} & Non & - & Email (unique) \\
+\hline
+\texttt{password\_hash} & \texttt{varchar(255)} & Non & - & Mot de passe hashé (bcrypt) \\
+\hline
+\texttt{phone} & \texttt{varchar(20)} & Oui & \texttt{NULL} & Téléphone \\
+\hline
+\texttt{address} & \texttt{varchar(255)} & Oui & \texttt{NULL} & Adresse \\
+\hline
+\texttt{role} & \texttt{enum('User','Admin')} & Oui & \texttt{'User'} & Rôle de l'utilisateur \\
+\hline
+\texttt{moodle\_user\_id} & \texttt{int} & Oui & \texttt{NULL} & ID du compte Moodle associé (créé après paiement) \\
+\hline
+\texttt{deleted\_at} & \texttt{datetime} & Oui & \texttt{NULL} & Date de suppression RGPD (soft delete) \\
+\hline
+\texttt{created\_at} & \texttt{timestamp} & Oui & \texttt{CURRENT\_TIMESTAMP} & Date de création \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{users}}
+\end{table}
+
+\textbf{Contraintes :} \texttt{email} unique
+
+\subsection{courses}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{moodle\_course\_id} & \texttt{int} & Non & - & ID Moodle (clé primaire) \\
+\hline
+\texttt{title} & \texttt{varchar(255)} & Non & - & Titre du cours \\
+\hline
+\texttt{price} & \texttt{decimal(10,2)} & Non & - & Prix \\
+\hline
+\texttt{is\_active} & \texttt{tinyint(1)} & Oui & \texttt{1} & Cours actif (affiché sur la plateforme) \\
+\hline
+\texttt{is\_valid} & \texttt{tinyint(1)} & Non & \texttt{1} & Cours valide (non supprimé de Moodle) \\
+\hline
+\texttt{objectives} & \texttt{text} & Oui & \texttt{NULL} & Objectifs pédagogiques \\
+\hline
+\texttt{duration} & \texttt{decimal(5,2)} & Oui & \texttt{NULL} & Durée \\
+\hline
+\texttt{target\_audience} & \texttt{text} & Oui & \texttt{NULL} & Public cible \\
+\hline
+\texttt{prerequisites} & \texttt{text} & Oui & \texttt{NULL} & Prérequis \\
+\hline
+\texttt{teaching\_method} & \texttt{text} & Oui & \texttt{NULL} & Méthode pédagogique \\
+\hline
+\texttt{teaching\_team} & \texttt{text} & Oui & \texttt{NULL} & Équipe pédagogique \\
+\hline
+\texttt{accessibility\_info} & \texttt{text} & Oui & \texttt{NULL} & Informations accessibilité \\
+\hline
+\texttt{course\_version} & \texttt{varchar(50)} & Oui & \texttt{NULL} & Version du cours \\
+\hline
+\texttt{certificate\_delivered} & \texttt{text} & Oui & \texttt{NULL} & Certificat délivré \\
+\hline
+\texttt{evaluation\_methods} & \texttt{text} & Oui & \texttt{NULL} & Méthodes d'évaluation \\
+\hline
+\texttt{last\_update} & \texttt{timestamp} & Non & \texttt{CURRENT\_TIMESTAMP} & Dernière mise à jour (auto) \\
+\hline
+\texttt{created\_at} & \texttt{timestamp} & Oui & \texttt{CURRENT\_TIMESTAMP} & Date de création \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{courses}}
+\end{table}
+
+\subsection{animations}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{id} & \texttt{int} & Non & \texttt{AUTO\_INCREMENT} & Identifiant unique \\
+\hline
+\texttt{title} & \texttt{varchar(255)} & Non & - & Titre \\
+\hline
+\texttt{price} & \texttt{decimal(10,2)} & Non & - & Prix \\
+\hline
+\texttt{duration} & \texttt{varchar(100)} & Oui & \texttt{NULL} & Durée (ex : ``2 jours'') \\
+\hline
+\texttt{targetAudience} & \texttt{text} & Oui & \texttt{NULL} & Public visé \\
+\hline
+\texttt{programme} & \texttt{text} & Oui & \texttt{NULL} & Programme (une entrée par ligne) \\
+\hline
+\texttt{teachingMethod} & \texttt{text} & Oui & \texttt{NULL} & Méthode pédagogique \\
+\hline
+\texttt{modality} & \texttt{varchar(100)} & Oui & \texttt{NULL} & Modalité (ex : ``Présentiel \& Distanciel'') \\
+\hline
+\texttt{cpfEligible} & \texttt{tinyint(1)} & Non & \texttt{0} & Éligibilité CPF \\
+\hline
+\texttt{maxParticipants} & \texttt{varchar(50)} & Oui & \texttt{NULL} & Effectif maximum (ex : ``Jusqu'à 30 pers.'') \\
+\hline
+\texttt{sessions} & \texttt{varchar(100)} & Oui & \texttt{NULL} & Sessions (ex : ``Sur demande'') \\
+\hline
+\texttt{reference} & \texttt{varchar(50)} & Oui & \texttt{NULL} & Référence (ex : ``A-001'') \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{animations}}
+\end{table}
+
+\subsection{transactions}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{transaction\_id} & \texttt{char(36)} & Non & \texttt{uuid()} & Identifiant unique (UUID) \\
+\hline
+\texttt{user\_id} & \texttt{char(36)} & Non & --- & Référence vers \texttt{users.user\_id} \\
+\hline
+\texttt{moodle\_course\_id} & \texttt{int} & Non & - & Référence vers \texttt{courses.moodle\_course\_id} \\
+\hline
+\texttt{price} & \texttt{decimal(10,2)} & Non & - & Prix payé \\
+\hline
+\texttt{status} & \texttt{varchar(50)} & Non & \texttt{'in\_treatment'} & Statut (voir \texttt{transaction\_status}) \\
+\hline
+\texttt{payment\_provider} & \texttt{varchar(50)} & Oui & \texttt{NULL} & Fournisseur (ex : \texttt{stripe}) \\
+\hline
+\texttt{payment\_id} & \texttt{varchar(255)} & Oui & \texttt{NULL} & ID de session Stripe \\
+\hline
+\texttt{created\_at} & \texttt{timestamp} & Oui & \texttt{CURRENT\_TIMESTAMP} & Date de création \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{transactions}}
+\end{table}
+
+\textbf{Clés étrangères :}
+\begin{itemize}[label=\textbullet]
+    \item \texttt{user\_id} $\rightarrow$ \texttt{users.user\_id} (CASCADE DELETE)
+    \item \texttt{moodle\_course\_id} $\rightarrow$ \texttt{courses.moodle\_course\_id} (RESTRICT DELETE)
+    \item \texttt{status} $\rightarrow$ \texttt{transaction\_status.libelle} (CASCADE UPDATE)
+\end{itemize}
+
+\textbf{Index :} \texttt{idx\_transactions\_user}, \texttt{idx\_transactions\_course}
+
+\subsection{transaction\_status}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Description} \\
+\hline
+\texttt{libelle} & \texttt{varchar(50)} & Identifiant du statut (clé primaire) \\
+\hline
+\texttt{description} & \texttt{varchar(255)} & Description lisible \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{transaction\_status}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{libelle} & \textbf{Description} \\
+\hline
+\texttt{in\_treatment} & Session créée, paiement en attente \\
+\hline
+\texttt{succeed} & Paiement confirmé, utilisateur inscrit dans Moodle \\
+\hline
+\texttt{expired} & Session Stripe expirée sans paiement \\
+\hline
+\texttt{payment\_failed} & Paiement refusé \\
+\hline
+\texttt{moodle\_user\_creation\_failed} & Paiement OK, création du compte Moodle échouée \\
+\hline
+\texttt{user\_course\_affectation\_failed} & Paiement OK, inscription au cours Moodle échouée \\
+\hline
+\end{tabularx}
+\caption{Valeurs possibles de \texttt{transaction\_status}}
+\end{table}
+
+\subsection{refresh\_tokens}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{id} & \texttt{char(36)} & Non & \texttt{uuid()} & Identifiant unique \\
+\hline
+\texttt{user\_id} & \texttt{char(36)} & Non & - & Référence vers \texttt{users.user\_id} \\
+\hline
+\texttt{token} & \texttt{varchar(255)} & Non & - & Valeur du token (unique) \\
+\hline
+\texttt{expires\_at} & \texttt{timestamp} & Non & - & Date d'expiration \\
+\hline
+\texttt{revoked} & \texttt{tinyint(1)} & Oui & \texttt{0} & Token révoqué \\
+\hline
+\texttt{created\_at} & \texttt{timestamp} & Oui & \texttt{CURRENT\_TIMESTAMP} & Date de création \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{refresh\_tokens}}
+\end{table}
+
+\textbf{Clés étrangères :} \texttt{user\_id} $\rightarrow$ \texttt{users.user\_id} (CASCADE DELETE)
+
+\subsection{oauth\_auth\_codes}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{code} & \texttt{varchar(128)} & Non & - & Code d'autorisation (clé primaire) \\
+\hline
+\texttt{user\_id} & \texttt{char(36)} & Non & - & Référence vers \texttt{users.user\_id} \\
+\hline
+\texttt{expires\_at} & \texttt{datetime} & Non & - & Date d'expiration \\
+\hline
+\texttt{used} & \texttt{tinyint(1)} & Non & \texttt{0} & Code déjà utilisé \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{oauth\_auth\_codes}}
+\end{table}
+
+\textbf{Clés étrangères :} \texttt{user\_id} $\rightarrow$ \texttt{users.user\_id} (CASCADE DELETE)
+
+\subsection{oauth\_access\_tokens}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|c|l|X|}
+\hline
+\textbf{Colonne} & \textbf{Type} & \textbf{Nullable} & \textbf{Défaut} & \textbf{Description} \\
+\hline
+\texttt{token} & \texttt{varchar(128)} & Non & - & Token (clé primaire) \\
+\hline
+\texttt{user\_id} & \texttt{char(36)} & Non & - & Référence vers \texttt{users.user\_id} \\
+\hline
+\texttt{expires\_at} & \texttt{datetime} & Non & - & Date d'expiration \\
+\hline
+\end{tabularx}
+\caption{Table \texttt{oauth\_access\_tokens}}
+\end{table}
+
+\textbf{Clés étrangères :} \texttt{user\_id} $\rightarrow$ \texttt{users.user\_id} (CASCADE DELETE)
+
+\section{Durées des étapes CI/CD}
+\label{AnnexeCICD}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Étape} & \textbf{Durée} \\
+\hline
+Lint & 24 s \\
+\hline
+Build & 33 s \\
+\hline
+Déploiement Clever Cloud & 1 min 47 s \\
+\hline
+\end{tabular}
+\caption{Temps de build et déploiement - Frontend}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Étape} & \textbf{Durée} \\
+\hline
+Lint & 29 s \\
+\hline
+Build & 37 s \\
+\hline
+Tests & 44 s \\
+\hline
+Déploiement Clever Cloud & 1 min 48 s \\
+\hline
+\end{tabular}
+\caption{Temps de build et déploiement - Backend}
+\end{table}
+
+\chapter{Qualité et Tests}
+
+\section{Tests de charge k6}
+\label{AnnexeBTestCharge}
+
+\subsection{Scénario}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Paramètre} & \textbf{Valeur} \\
+\hline
+Utilisateurs virtuels & 20 \\
+\hline
+Utilisateurs virtuels & 50 \\
+\hline
+Durée totale & 3 min 30 s \\
+\hline
+Endpoints testés & \texttt{GET /api/courses/db/active}, \texttt{GET /api/animations} \\
+\hline
+\end{tabular}
+\caption{Scénario des tests de charge k6}
+\end{table}
+
+\subsection{Résultats}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Métrique} & \textbf{Développement} & \textbf{Production} \\
+\hline
+Latence moyenne & 152 ms & 88 ms \\
+\hline
+Latence médiane & 95 ms & 57 ms \\
+\hline
+p(90) & 308 ms & 169 ms \\
+\hline
+p(95) & 388 ms & 268 ms \\
+\hline
+Taux d'erreur & 15,23\,\% & 1,82\,\% \\
+\hline
+Débit & $\sim$26 req/s & $\sim$28 req/s \\
+\hline
+\end{tabular}
+\caption{Résultats des tests de charge k6}
+\end{table}
+
+\subsection{Interprétation}
+
+En production, les latences sont nettement inférieures à celles mesurées en développement~: la médiane passe de 95 ms à 57 ms, le percentile 95 de 388 ms à 268 ms.
+\\
+
+Sous une charge de 50 utilisateurs virtuels simultanés, le taux d'erreur atteint 1,82\,\% (19 échecs sur 5\,822 requêtes), ce qui est légèrement supérieur à l'objectif de 1\,\%. Dans des conditions plus représentatives de l'usage réel (20 utilisateurs virtuels simultanés), le taux d'erreur tombe à 0\,\%, confirmant la robustesse de l'application pour une charge nominale.
+
+\section{Tests de performance Lighthouse}
+\label{AnnexeBTestPerf}
+
+\subsection{Scores Lighthouse - Production}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Métrique} & \textbf{Cible} & \textbf{Accueil} & \textbf{Boutique} & \textbf{Détail formation} \\
+\hline
+Performance & $\geq$ 75 & 99 & 99 & 98 \\
+\hline
+Accessibility & $\geq$ 90 & 100 & 100 & 100 \\
+\hline
+Best Practices & $\geq$ 90 & 100 & 100 & 100 \\
+\hline
+SEO & $\geq$ 90 & 100 & 100 & 100 \\
+\hline
+\end{tabular}
+\caption{Scores Lighthouse en production}
+\end{table}
+
+\subsection{Scores Lighthouse - Développement }
+
+Mesures réalisées en mode développement pour comparaison. Les écarts de performance s'expliquent par la taille du bundle non optimisé.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Métrique} & \textbf{Accueil} & \textbf{Boutique} & \textbf{Détail formation} \\
+\hline
+Performance & 63 & 63 & 63 \\
+\hline
+Accessibility & 98 & 98 & 100 \\
+\hline
+Best Practices & 100 & 100 & 100 \\
+\hline
+SEO & 92 & 92 & 91 \\
+\hline
+\end{tabular}
+\caption{Scores Lighthouse en développement}
+\end{table}
+
+\subsection{Core Web Vitals - Développement}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Métrique} & \textbf{Cible} & \textbf{Accueil} & \textbf{Boutique} & \textbf{Détail formation} \\
+\hline
+First Contentful Paint (FCP) & $<$ 1.8 s & 2.6 s & 2.6 s & 2.3 s \\
+\hline
+Largest Contentful Paint (LCP) & $<$ 2.5 s & 4.5 s & 4.5 s & 4.5 s \\
+\hline
+Total Blocking Time (TBT) & $<$ 200 ms & 10 ms & 0 ms & 0 ms \\
+\hline
+Cumulative Layout Shift (CLS) & $<$ 0.1 & 0.005 & 0.026 & 0.076 \\
+\hline
+Speed Index & $<$ 3.4 s & 2.6 s & 2.6 s & 2.5 s \\
+\hline
+\end{tabular}
+\caption{Core Web Vitals en développement}
+\end{table}
+
+
+\section{Tests manuels des flux critiques}
+\label{AnnexeBTestManuel}
+
+Quatre cas de test ont été définis pour valider le flux de paiement de bout en bout.
+
+\subsection{Cas 1 - Paiement réussi, Moodle indisponible}
+
+\textbf{Objectif :} vérifier que le statut de la transaction reflète l'échec de création de compte Moodle sans planter le webhook.
+\\
+
+\textbf{Prérequis :} Moodle arrêté ou \texttt{MOODLE\_URL} pointant vers un serveur injoignable.
+\\
+
+\textbf{Étapes :}
+\begin{itemize}[label=\textbullet]
+    \item \texttt{POST /api/auth/register} : créer un compte utilisateur
+    \item \texttt{POST /api/auth/login} : récupérer le token
+    \item \texttt{GET /api/courses/db/active} : récupérer un \texttt{moodleCourseId} valide
+    \item \texttt{POST /api/payments/create-checkout-session} : créer la session Stripe
+    \item Ouvrir l'URL retournée, payer avec la carte \texttt{4242 4242 4242 4242}
+    \item \texttt{GET /api/transactions/user/<userId>} : vérifier le statut
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Résultat attendu :} statut = \texttt{moodle\_user\_creation\_failed}
+
+\subsection{Cas 2 - Paiement réussi, cours invalide dans Moodle}
+
+\textbf{Objectif :} vérifier que la création du compte Moodle réussit mais que l'inscription au cours échoue proprement si le cours n'existe plus dans Moodle.
+\\
+
+\textbf{Prérequis :} Moodle démarré. Utiliser un \texttt{moodleCourseId} présent en base de données locale mais absent dans Moodle.
+\\
+
+\textbf{Étapes :}
+\begin{itemize}[label=\textbullet]
+    \item \texttt{POST /api/auth/register} : créer un nouveau compte utilisateur
+    \item \texttt{POST /api/auth/login} : récupérer le token
+    \item \texttt{POST /api/payments/create-checkout-session} avec un \texttt{moodleCourseId} invalide côté Moodle
+    \item Payer avec la carte \texttt{4242 4242 4242 4242}
+    \item \texttt{GET /api/transactions/user/<userId>} : vérifier le statut
+    \item Vérifier dans Moodle que l'utilisateur a bien été créé (Administration $\rightarrow$ Utilisateurs)
+\end{itemize}
+\vspace{0.4cm}
+
+\textbf{Résultat attendu :} statut = \texttt{user\_course\_affectation\_failed}, compte Moodle créé, pas d'inscription au cours
+
+\subsection{Cas 3 - Flux complet nominal}
+
+\textbf{Objectif :} vérifier le flux de bout en bout~: paiement, création de compte Moodle, inscription au cours.
+\\
+
+\textbf{Prérequis :} Moodle démarré, cours valide et mail utilisateur existant.
+\\
+
+\textbf{Étapes :}
+\begin{itemize}[label=\textbullet]
+    \item \texttt{POST /api/auth/register} : créer un compte utilisateur
+    \item \texttt{POST /api/auth/login} : récupérer le token
+    \item \texttt{GET /api/courses/db/active} : récupérer un \texttt{moodleCourseId} valide
+    \item \texttt{POST /api/payments/create-checkout-session} : créer la session Stripe
+    \item Ouvrir l'URL retournée, payer avec la carte \texttt{4242 4242 4242 4242}
+    \item \texttt{GET /api/transactions/user/<userId>} : vérifier le statut
+    \item Se connecter à Moodle : vérifier que l'utilisateur apparaît inscrit au cours
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Résultat attendu :} statut = \texttt{succeed}, utilisateur inscrit au cours dans Moodle
+
+\subsection{Cas 4 - Appel direct au webhook sans passer par Stripe}
+
+\textbf{Objectif :} vérifier que le endpoint \texttt{/api/webhook/stripe} rejette toute requête ne provenant pas de Stripe.
+\\
+
+\textbf{Outil :} Postman
+
+\subsubsection*{4.1 - Aucun header \texttt{stripe-signature}}
+\textbf{Requête :} \texttt{POST /api/webhook/stripe}, body JSON quelconque, sans header \texttt{stripe-signature}.
+\\
+
+\textbf{Résultat attendu :} \texttt{400 Configuration Stripe manquante.}
+\\
+
+\subsubsection*{4.2 - Header \texttt{stripe-signature} mal formaté}
+\textbf{Requête :} \texttt{POST /api/webhook/stripe}, body \texttt{\{"type":"checkout.session.completed"\}}, header \texttt{stripe-signature: fakesig}.
+\\
+
+\textbf{Résultat attendu :} \texttt{400 Webhook Error: Unable to extract timestamp and signatures from header}
+
+\subsubsection*{4.3 - Header \texttt{stripe-signature} bien formaté mais signature incorrecte}
+\textbf{Requête :} \texttt{POST /api/webhook/stripe}, body \texttt{\{"type":"checkout.session.completed"\}}, header \texttt{stripe-signature: t=1234,v1=aaaa...aaaa}.
+\\
+
+\textbf{Résultat attendu :} \texttt{400 Webhook Error: No signatures found matching the expected signature for payload}
+
+\end{document}

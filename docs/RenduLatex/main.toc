@@ -1,0 +1,149 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Table des matières}{1}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Présentation de l'entreprise et de l'équipe projet}{4}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Learning Pro : l'entreprise}{4}{section.1.1}%
+\contentsline {section}{\numberline {1.2}L'équipe projet}{5}{section.1.2}%
+\contentsline {section}{\numberline {1.3}RACI}{5}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Analyse de la problématique et introduction à la solution proposée}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Contexte et marché}{6}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Un secteur en pleine transformation}{6}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Positionnement concurrentiel}{6}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Problématique}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Besoin exprimé par la cliente}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Personas}{8}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Analyse des risques}{9}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Analyse SWOT}{9}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Principaux risques identifiés}{9}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Solution proposée}{10}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Vue d'ensemble}{10}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Parcours utilisateur cible}{11}{subsection.2.5.2}%
+\contentsline {subsubsection}{Formations}{11}{section*.11}%
+\contentsline {subsubsection}{Animations}{11}{section*.12}%
+\contentsline {subsection}{\numberline {2.5.3}Critères de succès}{11}{subsection.2.5.3}%
+\contentsline {chapter}{\numberline {3}Organisation de l'équipe, planification détaillée et méthodologies appliquées}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Méthodologie}{12}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Choix de Scrum}{12}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Rituels}{12}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Definition of Ready}{13}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Definition of Done}{13}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Outils}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Conventions de développement}{14}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Stratégie de branches Git}{14}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Pipeline CI/CD}{14}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Contraintes non fonctionnelles}{14}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Décomposition du produit (PBS)}{14}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Découpage des tâches (WBS)}{14}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Planification}{14}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Diagramme de Gantt prévisionnel}{14}{subsection.3.6.1}%
+\contentsline {section}{\numberline {3.7}Budget prévisionnel}{15}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Présentation de la solution technique}{16}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Justification des choix technologiques}{16}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Stack frontend}{16}{subsection.4.1.1}%
+\contentsline {subsubsection}{React 19}{16}{section*.18}%
+\contentsline {subsubsection}{TypeScript 5}{16}{section*.19}%
+\contentsline {subsubsection}{Vite 7}{16}{section*.20}%
+\contentsline {subsubsection}{React Router 7}{16}{section*.21}%
+\contentsline {subsection}{\numberline {4.1.2}Stack backend}{17}{subsection.4.1.2}%
+\contentsline {subsubsection}{Node.js 22 + Express 5}{17}{section*.22}%
+\contentsline {subsubsection}{TypeScript}{17}{section*.23}%
+\contentsline {subsubsection}{Tokens JWT}{17}{section*.24}%
+\contentsline {subsubsection}{MySQL 8}{17}{section*.25}%
+\contentsline {subsection}{\numberline {4.1.3}Infrastructure et hébergement}{17}{subsection.4.1.3}%
+\contentsline {subsubsection}{Clever Cloud}{17}{section*.26}%
+\contentsline {subsubsection}{GitLab CI/CD}{18}{section*.27}%
+\contentsline {subsection}{\numberline {4.1.4}Intégrations tierces}{18}{subsection.4.1.4}%
+\contentsline {subsubsection}{Moodle (LMS)}{18}{section*.28}%
+\contentsline {subsubsection}{Stripe}{18}{section*.29}%
+\contentsline {section}{\numberline {4.2}Architecture globale}{18}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Vue d'ensemble}{18}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Flux d'authentification}{19}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Flux SSO Moodle}{20}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Flux Paiement}{20}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Schéma de base de données}{21}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Sécurité et contraintes techniques}{21}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Sécurité}{21}{subsection.4.4.1}%
+\contentsline {subsubsection}{Stockage des tokens}{21}{section*.35}%
+\contentsline {subsubsection}{Sécurisation du webhook Stripe}{22}{section*.36}%
+\contentsline {subsubsection}{Faille sur la mise à jour du statut de transaction}{22}{section*.37}%
+\contentsline {subsubsection}{Mots de passe Moodle}{22}{section*.38}%
+\contentsline {subsubsection}{CORS}{22}{section*.39}%
+\contentsline {subsubsection}{Rate limiting}{22}{section*.40}%
+\contentsline {subsection}{\numberline {4.4.2}Contraintes techniques}{22}{subsection.4.4.2}%
+\contentsline {subsubsection}{Couplage avec la disponibilité de Moodle}{22}{section*.41}%
+\contentsline {subsubsection}{Synchronisation des cours}{23}{section*.42}%
+\contentsline {subsubsection}{Réutilisation des identifiants Moodle}{23}{section*.43}%
+\contentsline {subsubsection}{Support des technologies}{23}{section*.44}%
+\contentsline {section}{\numberline {4.5}Déploiement et CI/CD}{23}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Stratégie de déploiement}{23}{subsection.4.5.1}%
+\contentsline {subsubsection}{Environnements}{23}{section*.45}%
+\contentsline {subsubsection}{Ordre de déploiement initial}{24}{section*.46}%
+\contentsline {subsection}{\numberline {4.5.2}Pipeline CI/CD}{24}{subsection.4.5.2}%
+\contentsline {chapter}{\numberline {5}Qualité et tests}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Stratégie de tests}{25}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Tests unitaires backend}{25}{subsection.5.1.1}%
+\contentsline {subsubsection}{Stratégie de mock}{25}{section*.48}%
+\contentsline {subsection}{\numberline {5.1.2}Tests de charge}{26}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Tests de performance Lighthouse}{26}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Tests manuels des flux critiques}{26}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Rapport de tests et couverture}{26}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Interprétation}{27}{subsection.5.2.1}%
+\contentsline {section}{\numberline {5.3}Dette technique}{27}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Support des technologies}{27}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Absence de mécanisme de retry}{27}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Limite d'envoi SMTP}{27}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Absence de tests automatisés côté frontend}{27}{subsection.5.3.4}%
+\contentsline {chapter}{\numberline {6}Conduite du changement}{28}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Documentation produite}{28}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Wiki GitLab}{28}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Documentation du code source}{28}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Rapports générés par la CI}{28}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Guide administrateur}{28}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Attribution du rôle admin}{29}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Gestion du catalogue d'animations}{29}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Procédure en cas de transaction en échec}{29}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Points d'attention pour la continuité}{29}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Surveillance des transactions en statut d'erreur}{29}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Vérification de la synchronisation après suppression d'un cours}{29}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Migrations techniques à planifier}{30}{subsection.6.3.3}%
+\contentsline {chapter}{\numberline {7}Bilan du projet}{31}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Périmètre livré vs prévu}{31}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Contenu pages}{31}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Back-office}{31}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}Front-office}{32}{subsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.1.4}Fonctionnalités}{32}{subsection.7.1.4}%
+\contentsline {subsection}{\numberline {7.1.5}Intégrations et transversal}{32}{subsection.7.1.5}%
+\contentsline {subsection}{\numberline {7.1.6}Moodle}{32}{subsection.7.1.6}%
+\contentsline {section}{\numberline {7.2}Difficultés rencontrées et leçons apprises}{32}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Maquette tardive et refontes forcées}{32}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Délais de review des merge requests}{33}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Coordination entre cours et alternance}{33}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Complexité de l'intégration Moodle}{33}{subsection.7.2.4}%
+\contentsline {section}{\numberline {7.3}Contributions individuelles détaillées}{33}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Arthur Millet - Lead développeur fullstack}{33}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Alexis Ballenghien - Développeur fullstack}{34}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}SAMAKE Cheick Oumarou - Développeur fullstack}{34}{subsection.7.3.3}%
+\contentsline {chapter}{\numberline {A}Architecture globale}{36}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Schéma de base de données détaillé}{36}{section.A.1}%
+\contentsline {subsection}{\numberline {A.1.1}users}{36}{subsection.A.1.1}%
+\contentsline {subsection}{\numberline {A.1.2}courses}{37}{subsection.A.1.2}%
+\contentsline {subsection}{\numberline {A.1.3}animations}{38}{subsection.A.1.3}%
+\contentsline {subsection}{\numberline {A.1.4}transactions}{38}{subsection.A.1.4}%
+\contentsline {subsection}{\numberline {A.1.5}transaction\_status}{39}{subsection.A.1.5}%
+\contentsline {subsection}{\numberline {A.1.6}refresh\_tokens}{39}{subsection.A.1.6}%
+\contentsline {subsection}{\numberline {A.1.7}oauth\_auth\_codes}{39}{subsection.A.1.7}%
+\contentsline {subsection}{\numberline {A.1.8}oauth\_access\_tokens}{40}{subsection.A.1.8}%
+\contentsline {section}{\numberline {A.2}Durées des étapes CI/CD}{40}{section.A.2}%
+\contentsline {chapter}{\numberline {B}Qualité et Tests}{41}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Tests de charge k6}{41}{section.B.1}%
+\contentsline {subsection}{\numberline {B.1.1}Scénario}{41}{subsection.B.1.1}%
+\contentsline {subsection}{\numberline {B.1.2}Résultats}{41}{subsection.B.1.2}%
+\contentsline {subsection}{\numberline {B.1.3}Interprétation}{41}{subsection.B.1.3}%
+\contentsline {section}{\numberline {B.2}Tests de performance Lighthouse}{42}{section.B.2}%
+\contentsline {subsection}{\numberline {B.2.1}Scores Lighthouse - Production}{42}{subsection.B.2.1}%
+\contentsline {subsection}{\numberline {B.2.2}Scores Lighthouse - Développement }{42}{subsection.B.2.2}%
+\contentsline {subsection}{\numberline {B.2.3}Core Web Vitals - Développement}{42}{subsection.B.2.3}%
+\contentsline {section}{\numberline {B.3}Tests manuels des flux critiques}{42}{section.B.3}%
+\contentsline {subsection}{\numberline {B.3.1}Cas 1 - Paiement réussi, Moodle indisponible}{42}{subsection.B.3.1}%
+\contentsline {subsection}{\numberline {B.3.2}Cas 2 - Paiement réussi, cours invalide dans Moodle}{43}{subsection.B.3.2}%
+\contentsline {subsection}{\numberline {B.3.3}Cas 3 - Flux complet nominal}{43}{subsection.B.3.3}%
+\contentsline {subsection}{\numberline {B.3.4}Cas 4 - Appel direct au webhook sans passer par Stripe}{44}{subsection.B.3.4}%
